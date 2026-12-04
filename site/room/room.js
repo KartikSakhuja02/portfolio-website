@@ -9,10 +9,14 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { createRadio } from './radio.js';
 
 const params = new URLSearchParams(location.search);
 const SHOT = params.has('shot');
-const DPR = Math.min(devicePixelRatio, 2);
+// The room is a 2800 px render: past roughly 1560 canvas pixels of height there is no more detail to show, only more
+// work for the graphics card (a 4K or Retina screen would otherwise draw three to four times the pixels for nothing).
+const pickDpr = () => (SHOT ? Math.min(devicePixelRatio, 2) : Math.min(devicePixelRatio, 2, Math.max(0.75, 1560 / innerHeight)));
+let DPR = pickDpr();
 const MAX_FOV = 67;                                   // the seat render covers 72°, so every screen shape stays inside it
 const B = (a) => new THREE.Vector3(a[0], a[2], -a[1]); // Blender (x, y, z-up) -> three (x, y-up, z)
 // a personal link (/hi/<slug>, made on the admin page) greets one recruiter by name and opens what they should see first
@@ -61,14 +65,14 @@ const roomMat = new THREE.ShaderMaterial({
   uniforms: { tA: { value: texA }, tAoff: { value: texA }, tB: { value: texA }, uVPa: { value: projA.vp }, uVPb: { value: projB.vp }, tDa: { value: null }, tDb: { value: null },
               uCa: { value: projA.cam.position.clone() }, uCb: { value: projB.cam.position.clone() },
               uMixB: { value: 0 }, uHasB: { value: 0 }, uLamp: { value: 1 }, uHasOff: { value: 0 },
-              uHot: { value: 0 }, uHotMin: { value: new THREE.Vector3() }, uHotMax: { value: new THREE.Vector3() },
+              uLip: { value: 0 }, uScrC: { value: new THREE.Vector3() }, uScrH: { value: new THREE.Vector2(1, 1) },
               uB0: { value: Number(params.get('b0') || 0.004) }, uBs: { value: Number(params.get('bs') || 1.1) } },
   vertexShader: `
     uniform mat4 uVPa, uVPb; varying vec4 vPa, vPb; varying vec3 vW;
     void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vPa = uVPa * w; vPb = uVPb * w; gl_Position = projectionMatrix * viewMatrix * w; }`,
   fragmentShader: `
-    uniform sampler2D tA, tAoff, tB, tDa, tDb; uniform float uMixB, uHasB, uLamp, uHasOff, uHot, uB0, uBs;
-    uniform vec3 uCa, uCb, uHotMin, uHotMax; varying vec4 vPa, vPb; varying vec3 vW;
+    uniform sampler2D tA, tAoff, tB, tDa, tDb; uniform float uMixB, uHasB, uLamp, uHasOff, uLip, uB0, uBs;
+    uniform vec3 uCa, uCb, uScrC; uniform vec2 uScrH; varying vec4 vPa, vPb; varying vec3 vW;
     float lin(float d){ return (2.0 * ${PN.toFixed(2)} * ${PF.toFixed(1)}) / (${(PF + PN).toFixed(2)} - (d * 2.0 - 1.0) * ${(PF - PN).toFixed(2)}); }
     // how much depth slack a surface needs: more when the projector sees it at a grazing angle, hardly any when face-on
     // (a small slack keeps thin things like the lamp arm and the lanyard from being painted onto whatever is behind them)
@@ -121,7 +125,13 @@ const roomMat = new THREE.ShaderMaterial({
       col = mix(col, cb, inb * uMixB * (1.0 - smoothstep(0.003, 0.02, distance(cameraPosition, uCb))));
       ${params.get('only') === 'a' ? 'col = ia > 0.5 ? ca : vec3(1.0, 0.0, 1.0);' : params.get('only') === 'b' ? 'col = ib > 0.5 ? cb : vec3(1.0, 0.0, 1.0);' : ''}
       ${params.has('dbg') ? 'if (ia + ib < 0.02) col = vec3(1.0, 0.0, 1.0); else if (ia < 0.5) col *= vec3(0.6, 1.0, 0.6); else if (ib < 0.5) col *= vec3(1.0, 0.7, 0.7);' : ''}
-      if (uHot > 0.001) { vec3 q = step(uHotMin, vW) * step(vW, uHotMax); col *= 1.0 + 0.30 * uHot * q.x * q.y * q.z; }
+      // The render was made with the tube lit, so the recessed rim around the glass glows. Once the live site is on the
+      // glass that glow no longer matches what is on screen and reads as light leaking past the bezel: take it down.
+      if (uLip > 0.001) {
+        vec2 dd = abs(vW.xy - uScrC.xy) - uScrH; float o = max(dd.x, dd.y);
+        float k = (1.0 - smoothstep(0.007, 0.019, o)) * (1.0 - smoothstep(0.03, 0.07, abs(vW.z - uScrC.z)));
+        col *= 1.0 - uLip * 0.80 * k;
+      }
       gl_FragColor = vec4(col, 1.0);
     }`,
   side: THREE.DoubleSide,
@@ -206,6 +216,7 @@ function depthFrom(cam) {
 }
 roomMat.uniforms.tDa.value = depthFrom(projA.cam); roomMat.uniforms.tDb.value = depthFrom(projB.cam);
 const screenCenter = B(meta.screen.center), screenNormal = new THREE.Vector3(0, 0, 1), screenH = meta.screen.h;
+roomMat.uniforms.uScrC.value.copy(screenCenter); roomMat.uniforms.uScrH.value.set(meta.screen.w / 2, meta.screen.h / 2);
 
 // ---------------------------------------------------------------- live atmosphere: sun shaft, dust in the beam, fairy-light glow
 const SUN = B(meta.sunDir).normalize();
@@ -424,9 +435,11 @@ const ART = [
   { src: 'mag-5-start-small', t: 'Start small', d: 'Slide from the Destress campaign' },
   { src: 'mag-6-not-alone', t: 'Not alone', d: 'Slide from the Destress campaign' },
 ];
+// the radio plays in the room (it does not send you to the computer): clips of my playlist, out of the left speaker
+const radio = createRadio({ say: (m) => toast(m) });
 const ACT = {
   computer: { tip: COARSE ? 'Tap to power on' : 'Power on the computer', run: () => enter(false) },
-  boombox: { tip: 'Play my playlist', run: () => enter(false, { id: 'music', args: { shuffle: true } }) },
+  boombox: { tip: () => (radio.on ? 'Turn the radio off' : 'Turn the radio on'), run: () => { if (!radio.toggle()) toast('Radio off.'); hover = null; } },
   lanyard: { tip: 'Students’ Union: see my résumé', run: () => enter(false, { id: 'resume' }) },
   note0: { tip: 'Get in touch', run: () => enter(false, { id: 'contact' }) },
   note1: { tip: 'call mum', run: () => toast('Done. She says hi.') },
@@ -477,15 +490,15 @@ function pick(cx, cy) {
   const h = hotBoxes.find((b) => b.box.containsPoint(hit.point));
   return h ? h.k : null;
 }
-let hover = null, hotCur = 0, pendingMove = null;
+// hovering something you can click changes the pointer and shows a label; the room itself is left alone (lighting the
+// object up put a bright box around it that no real lamp would cast)
+let hover = null, pendingMove = null;
+const tipOf = (k) => { const t = ACT[k].tip; return typeof t === 'function' ? t() : t; };
 function setHover(k, x, y) {
   if (k !== hover) {
     hover = k;
     document.body.style.cursor = k ? 'pointer' : 'default';
-    const hb = k && hotBoxes.find((b) => b.k === k);
-    if (hb) { roomMat.uniforms.uHotMin.value.copy(hb.box.min); roomMat.uniforms.uHotMax.value.copy(hb.box.max); }
-    tip.textContent = k ? ACT[k].tip : ''; tip.classList.toggle('on', !!k && !COARSE);
-    kick();
+    tip.textContent = k ? tipOf(k) : ''; tip.classList.toggle('on', !!k && !COARSE);
   }
   if (k) { tip.style.left = Math.min(innerWidth - 12, x + 16) + 'px'; tip.style.top = (y + 18) + 'px'; }
 }
@@ -641,7 +654,10 @@ function reveal() {     // the live site goes on the glass only once it has draw
 addEventListener('message', (e) => {
   if (e.origin !== location.origin || !e.data || typeof e.data !== 'object') return;
   if (e.data.kz === 'ready') { siteReady = true; reveal(); }
-  else if (e.data.kz === 'app' && typeof e.data.id === 'string') seen(e.data.id.slice(0, 60));
+  else if (e.data.kz === 'app' && typeof e.data.id === 'string') {
+    seen(e.data.id.slice(0, 60));
+    if (e.data.id === 'music' || e.data.id === 'media') radio.stop();      // the computer is about to play something itself
+  }
 });
 function enter(fast, target) {
   if (zoom) return;
@@ -650,7 +666,7 @@ function enter(fast, target) {
   if (zoomed) { ensureIframe(target); return; }
   closeLane(); closeArt(); setHover(null);
   if (bootT < 0) { bootT = 0; power = 0.001; }
-  hint.classList.remove('on'); lampTarget = 1;
+  hint.classList.remove('on'); lampTarget = 1; radio.duck(0.35);
   const p = parkPose();
   // size the glass area first (as it will be once parked), so the site inside loads at its real desktop size
   const sp = camera.position.clone(), sq = camera.quaternion.clone(), su = camera.up.clone(), sf = camera.fov;
@@ -664,7 +680,7 @@ function enter(fast, target) {
 }
 function leave() {
   if (zoom || !zoomed) return;
-  zoomed = false; document.body.classList.remove('zoomed'); crt.classList.remove('on'); crtMat.uniforms.uBlank.value = 0;
+  zoomed = false; document.body.classList.remove('zoomed'); crt.classList.remove('on'); crtMat.uniforms.uBlank.value = 0; radio.duck(1);
   const f = ZF ? null : startFilm('out', 1.3);
   zoom = { t0: performance.now(), dur: 1500, from: camera.position.clone(), fromLook: screenCenter.clone(), to: camPos0.clone(), toLook: lookTarget.clone(), upFrom: UP, upTo: camUp.clone(), fovFrom: camera.fov, fovTo: roomFov(), dir: 'out', film: f };
   kick();
@@ -702,6 +718,8 @@ addEventListener('keydown', (e) => {
   else if (!zoomed && !lane.classList.contains('on') && (e.key === 'Enter' || e.key === ' ')) enter(false);
 });
 addEventListener('resize', () => {
+  const d = pickDpr();
+  if (d !== DPR) { DPR = d; renderer.setPixelRatio(d); composer.setPixelRatio(d); dustMat.uniforms.uDpr.value = d; glowMat.uniforms.uDpr.value = d; }
   renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight);
   bloom.setSize(innerWidth / 2, innerHeight / 2); finish.uniforms.uRes.value.set(innerWidth, innerHeight); fitFov();
   if (zoomed) { const p = parkPose(); camera.up.copy(UP); setFov(p.fov); camera.position.copy(p.pos); camera.lookAt(p.look); camera.updateMatrixWorld(); placeCrt(); crtMat.uniforms.uBlank.value = 0; revealAt = performance.now() - 500; }
@@ -712,7 +730,8 @@ addEventListener('resize', () => {
 loadTex('/room/projB.jpg').then((t) => { roomMat.uniforms.tB.value = t; roomMat.uniforms.uHasB.value = 1; kick(); }).catch(() => {});
 setTimeout(loadOff, 4000);
 setTimeout(loadFilm, 1200);
-window.__kzRoom = { get film() { return film.visible; }, get ready() { return Object.fromEntries(Object.entries(films).map(([k, f]) => [k, f.v.readyState])); } };   // for tests
+setTimeout(() => radio.warm(), 6000);      // fetch the station list ahead of the first click on the radio
+window.__kzRoom = { get radio() { return radio.state; }, get dpr() { return DPR; }, get film() { return film.visible; }, get ready() { return Object.fromEntries(Object.entries(films).map(([k, f]) => [k, f.v.readyState])); } };   // for tests
 
 // ---------------------------------------------------------------- who came by (no cookies, no IP kept): shown on the admin page
 const sid = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
@@ -749,12 +768,15 @@ linkP.then((l) => {
 const ZF = Number(params.get('zf') || 0);   // debugging: hold the zoom part-way
 const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 const t0 = performance.now();
-let last = t0, running = false, firstFrame = true;
+let last = t0, running = false, firstFrame = true, halfTick = false, lipCur = 0;
 const look = new THREE.Vector3(), par = new THREE.Vector3();
 setTimeout(() => { if (bootT < 0) { bootT = 0; power = 0.001; } }, SHOT ? 0 : 900);
 setTimeout(() => { if (!zoom && !zoomed) hint.classList.add('on'); }, 2400);
 function kick() { if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); } }
 function frame(now) {
+  // while the room just sits there (no pointer movement, no camera move) the slow drift, dust and twinkle are drawn at
+  // half rate: it looks the same and halves the load
+  if (!SHOT && !firstFrame && !zoom && !zoomed && now - lastInput > 1500 && (halfTick = !halfTick)) { requestAnimationFrame(frame); return; }
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   const t = (now - t0) / 1000;
   if (bootT >= 0) { bootT += SHOT ? 6 : dt; power = Math.min(1, power + dt * 1.6); if (SHOT) power = 1; }
@@ -764,7 +786,6 @@ function frame(now) {
   crtMat.uniforms.uTime.value = t; crtMat.uniforms.uPower.value = power;
   beamMat.uniforms.uTime.value = t; dustMat.uniforms.uTime.value = t; glowMat.uniforms.uTime.value = t; finish.uniforms.uTime.value = t;
   if (pendingMove) { setHover(pick(pendingMove[0], pendingMove[1]), pendingMove[0], pendingMove[1]); pendingMove = null; }
-  hotCur += ((hover ? 1 : 0) - hotCur) * Math.min(1, dt * 12); roomMat.uniforms.uHot.value = hotCur;
   lampCur += (lampTarget - lampCur) * Math.min(1, dt * 14); if (Math.abs(lampTarget - lampCur) < 0.002) lampCur = lampTarget;
   roomMat.uniforms.uLamp.value = lampCur;
   if (zoom) {
@@ -806,6 +827,9 @@ function frame(now) {
   }
   const live = zoomed && !zoom && crt.classList.contains('on');
   crtMat.uniforms.uBlank.value = live && now - revealAt > 560 ? 1 : 0;      // once the live site has faded in, the tube behind it goes dark
+  lipCur += ((live ? 1 : 0) - lipCur) * Math.min(1, dt * 7);                // and so does the lit rim around the glass
+  if (live && now - revealAt > 560) lipCur = 1; else if (!live && lipCur < 0.004) lipCur = 0;
+  roomMat.uniforms.uLip.value = lipCur;
   composer.render();
   if (firstFrame) { firstFrame = false; poster.classList.add('gone'); document.getElementById('loadbar').classList.add('gone'); window.__ready = true; hit('open'); }
   if (live && now - revealAt > 700) { running = false; return; }

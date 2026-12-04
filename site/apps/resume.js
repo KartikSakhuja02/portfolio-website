@@ -6,6 +6,7 @@ const PAGE_W = 794, PAGE_H = 1123; // A4 @ 96 dpi
 const PAD = 22;                     // grey margin around pages (CSS px, unscaled)
 const ZOOMS = [0.5, 0.67, 0.75, 0.9, 1, 1.25, 1.5, 2];
 const CSS_URL = new URL('./resume.css', import.meta.url).href;
+const PDF_URL = new URL('../data/Kshitiz_Mittal_CV.pdf', import.meta.url).href;   // the two-page PDF, unless the admin page names another
 
 const ICON = {
   pin: '<svg viewBox="0 0 12 12" width="10" height="10"><path d="M6 11.4S1.8 7.2 1.8 4.6a4.2 4.2 0 0 1 8.4 0C10.2 7.2 6 11.4 6 11.4z" fill="#2457c9"/><circle cx="6" cy="4.6" r="1.5" fill="#fff"/></svg>',
@@ -16,89 +17,81 @@ const ICON = {
 function bullets(list) {
   return h('ul', { class: 'rs-bullets' }, list.map((b) => h('li', { text: b })));
 }
+// one role: dates and place in a narrow left rail (quick to scan down), everything else in the reading column
 function entry(e) {
   return h('div', { class: 'rs-entry' },
-    h('div', { class: 'rs-row' }, h('span', { class: 'rs-title', text: e.title }), h('span', { class: 'rs-dates', text: e.dates })),
-    h('div', { class: 'rs-row rs-orgrow' }, h('span', { class: 'rs-org', text: e.org }), h('span', { class: 'rs-loc', text: e.location })),
-    e.note ? h('p', { class: 'rs-note', text: e.note }) : null,
-    e.bullets ? bullets(e.bullets) : null);
+    h('div', { class: 'rs-rail' }, h('span', { class: 'rs-dates', text: e.dates }), e.location ? h('span', { class: 'rs-loc', text: e.location }) : null),
+    h('div', { class: 'rs-body' },
+      h('div', { class: 'rs-title', text: e.title }),
+      h('div', { class: 'rs-org', text: e.org }),
+      e.note ? h('p', { class: 'rs-note', text: e.note }) : null,
+      e.bullets ? bullets(e.bullets) : null));
 }
-const mainHead = (t) => h('h2', { class: 'rs-h', text: t });
-const sideHead = (t) => h('h2', { class: 'rs-sh', text: t });
+const head = (t) => h('h2', { class: 'rs-h', text: t });
 
 function prettyUrl(u) { return String(u || '').replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''); }
 
-/** Build the résumé pages into `host` (must be in the DOM, unscaled layout). */
-export function buildPages(host, settings) {
+/**
+ * Build the résumé pages into `host` (must be in the DOM, unscaled layout).
+ * One reading column, set large for the screen; `compact: true` builds the same pages at print size (two A4 sheets).
+ */
+export function buildPages(host, settings, opts = {}) {
   host.textContent = '';
   const email = settings.contactEmail || '';
   const linkedin = settings.linkedin || '';
   const name = settings.displayName || resume.name;
 
-  // ---- blocks
-  const contact = h('div', { class: 'rs-block' }, sideHead('Contact'),
-    h('p', { class: 'rs-contact' }, h('span', { html: ICON.pin }), h('span', { text: settings.location || resume.location })),
-    email ? h('p', { class: 'rs-contact' }, h('span', { html: ICON.mail }), h('a', { href: 'mailto:' + email, text: email })) : null,
-    linkedin ? h('p', { class: 'rs-contact' }, h('span', { html: ICON.web }), h('a', { href: linkedin, target: '_blank', rel: 'noopener', text: prettyUrl(linkedin) })) : null);
-  const sideBlocks = [contact];
-  resume.skills.forEach((g, i) => sideBlocks.push(h('div', { class: 'rs-block rs-skill' },
-    i === 0 ? sideHead('Skills') : null,
-    h('h3', { class: 'rs-sk', text: g.label }),
-    h('p', { class: 'rs-sktext', text: g.items.join(' · ') }))));
-  sideBlocks.push(h('div', { class: 'rs-block' }, sideHead('Tools'), h('ul', { class: 'rs-taglist' }, resume.tools.map((t) => h('li', { text: t })))));
-  sideBlocks.push(h('div', { class: 'rs-block' }, sideHead('Languages'), h('p', { class: 'rs-sktext', text: resume.languages.join(', ') })));
-  sideBlocks.push(h('div', { class: 'rs-block' }, sideHead('Interests'), h('p', { class: 'rs-sktext', text: resume.interests.join(', ') + '.' })));
-
-  const mainBlocks = [];
-  mainBlocks.push(h('div', { class: 'rs-block' }, mainHead('Summary'), h('p', { class: 'rs-summary', text: resume.summary })));
-  resume.experience.forEach((e, i) => mainBlocks.push(h('div', { class: 'rs-block' }, i === 0 ? mainHead('Work Experience') : null, entry(e))));
-  resume.education.forEach((e, i) => mainBlocks.push(h('div', { class: 'rs-block' }, i === 0 ? mainHead('Education') : null, entry(e))));
-  resume.projects.forEach((e, i) => mainBlocks.push(h('div', { class: 'rs-block' }, i === 0 ? mainHead('Freelance and Campaign Projects') : null, entry(e))));
+  // ---- blocks, in the order a recruiter reads: who, the numbers, the work, then the detail
+  const blocks = [];
+  const block = (...kids) => { blocks.push(h('div', { class: 'rs-block' }, ...kids)); };
+  const section = (title, list) => (list || []).forEach((e, i) => block(i === 0 ? head(title) : null, entry(e)));
+  block(head('Profile'), h('p', { class: 'rs-summary', text: resume.summary }),
+    h('div', { class: 'rs-stats' }, (resume.stats || []).map((s) => h('div', { class: 'rs-stat' }, h('strong', { text: s.n }), h('span', { text: s.l })))));
+  section('Experience', resume.experience);
+  section('Brands I co-founded', resume.ventures);
+  section('Campaigns and freelance work', resume.projects);
+  if (resume.earlier && resume.earlier.length) block(h('p', { class: 'rs-earlier' }, h('b', { text: 'Earlier roles: ' }), resume.earlier.join('  ·  ')));
+  section('Education', resume.education);
+  block(head('Skills'), h('dl', { class: 'rs-skills' }, resume.skills.flatMap((g) => [h('dt', { text: g.label }), h('dd', { text: g.items.join(' · ') })])));
 
   // ---- pages
   const pages = [];
   function newPage() {
     const n = pages.length + 1;
-    const side = h('aside', { class: 'rs-side' });
-    const main = h('div', { class: 'rs-main' });
-    const head = n === 1
+    const flowEl = h('div', { class: 'rs-flow' });
+    const top = n === 1
       ? h('header', { class: 'rs-header' },
         h('h1', { class: 'rs-name', text: name }),
-        h('p', { class: 'rs-tagline', text: resume.tagline.replace(/\s*\|\s*/g, '  |  ') }))
+        h('p', { class: 'rs-tagline', text: resume.tagline.replace(/\s*\|\s*/g, '  |  ') }),
+        h('div', { class: 'rs-contacts' },
+          h('span', { class: 'rs-contact' }, h('span', { html: ICON.pin }), h('span', { text: settings.location || resume.location })),
+          email ? h('span', { class: 'rs-contact' }, h('span', { html: ICON.mail }), h('a', { href: 'mailto:' + email, text: email })) : null,
+          linkedin ? h('span', { class: 'rs-contact' }, h('span', { html: ICON.web }), h('a', { href: linkedin, target: '_blank', rel: 'noopener', text: prettyUrl(linkedin) })) : null))
       : h('header', { class: 'rs-header rs-header-cont' },
         h('span', { class: 'rs-name-sm', text: name }), h('span', { class: 'rs-pageno', text: 'Page ' + n }));
-    const page = h('article', { class: 'rs-page' + (n === 1 ? ' first' : ''), 'aria-label': 'Résumé page ' + n },
-      head, h('div', { class: 'rs-accent' }), h('div', { class: 'rs-cols' }, side, main));
+    const page = h('article', { class: 'rs-page' + (n === 1 ? ' first' : '') + (opts.compact ? ' rs-compact' : ''), 'aria-label': 'Résumé page ' + n },
+      top, h('div', { class: 'rs-accent' }), flowEl);
     host.append(page);
-    pages.push({ page, side, main });
+    pages.push({ page, flow: flowEl });
     return pages[pages.length - 1];
   }
-  function flow(blocks, key) {
-    let pi = 0;
-    for (const b of blocks) {
-      let p = pages[pi] || newPage();
-      p[key].append(b);
-      if (p[key].scrollHeight > p[key].clientHeight + 1 && p[key].childElementCount > 1) {
-        b.remove();
-        pi++;
-        p = pages[pi] || newPage();
-        p[key].append(b);
-      }
+  let p = newPage();
+  for (const b of blocks) {
+    p.flow.append(b);
+    if (p.flow.scrollHeight > p.flow.clientHeight + 1 && p.flow.childElementCount > 1) {
+      b.remove();
+      p = newPage();
+      p.flow.append(b);
     }
   }
-  newPage();
-  flow(mainBlocks, 'main');
-  flow(sideBlocks, 'side');
-  // continuation pages with nothing in the sidebar: give the main column the full width
-  pages.forEach((p, i) => { if (i > 0 && !p.side.childElementCount) p.page.classList.add('rs-noside'); });
-  return pages.map((p) => p.page);
+  return pages.map((x) => x.page);
 }
 
 export default {
   id: 'resume',
   title: 'My Resume',
   icon: 'resume',
-  size: [700, 640],
+  size: [940, 780],          // opens big: the page is set in large type and read at close to full size
   minSize: [380, 320],
   single: true,
   resizable: true,
@@ -110,7 +103,7 @@ export default {
     // ---- chrome
     const menus = menubar([
       { label: '&File', items: [
-        { label: '&Save a Copy...', action: () => save(), disabled: () => !settings.resumePdfUrl },
+        { label: '&Save a Copy...', action: () => save() },
         { label: '&Print...', shortcut: 'Ctrl+P', action: () => print() },
         { sep: true },
         { label: 'E&xit', action: () => ctx.close() },
@@ -133,8 +126,6 @@ export default {
       '|',
       { id: 'contact', icon: 'contact', label: 'Contact Me', action: () => ctx.openApp('contact') },
     ]);
-    tools.btns.save.hidden = true;
-
     const pagesHost = h('div', { class: 'rs-pages' });
     const stage = h('div', { class: 'rs-stage' }, pagesHost);
     const canvas = h('div', { class: 'rs-canvas', tabindex: '0', role: 'document', 'aria-label': 'Résumé document' }, stage);
@@ -145,7 +136,7 @@ export default {
     function scaleNow() { return fit ? fitScale() : zoom; }
     function fitScale() {
       const avail = Math.max(120, canvas.clientWidth - PAD * 2);
-      return Math.min(1.25, avail / PAGE_W);
+      return Math.min(1.6, avail / PAGE_W);
     }
     function layout(anchor) {
       const s = scaleNow();
@@ -242,17 +233,21 @@ export default {
 
     // ---- actions
     function save() {
-      const url = settings.resumePdfUrl;
-      if (!url) return;
+      const url = settings.resumePdfUrl || PDF_URL;
       const a = h('a', { href: url, download: 'Kshitiz_Mittal_CV.pdf', target: '_blank', rel: 'noopener', style: { display: 'none' } });
       document.body.append(a); a.click(); a.remove();
       status.set(0, 'Downloading Kshitiz_Mittal_CV.pdf');
     }
     function print() {
       if (!pages.length) return;
+      // the screen copy is set large for reading; paper gets the same layout at print size (two A4 sheets)
+      const tmp = h('div', { class: 'rs-pages rs-measure', 'aria-hidden': 'true' });
+      stage.append(tmp);
+      const sheets = buildPages(tmp, settings, { compact: true }).map((p) => p.outerHTML).join('');
+      tmp.remove();
       const frame = h('iframe', { class: 'rs-printframe', title: 'Print résumé', 'aria-hidden': 'true', tabindex: '-1' });
       const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(settings.displayName || resume.name)} - CV</title>
-        <link rel="stylesheet" href="${CSS_URL}"><style>@page{size:A4;margin:0}html,body{margin:0;background:#fff}</style></head><body><div class="app-resume rs-print">${pages.map((p) => p.outerHTML).join('')}</div></body></html>`;
+        <link rel="stylesheet" href="${CSS_URL}"><style>@page{size:A4;margin:0}html,body{margin:0;background:#fff}</style></head><body><div class="app-resume rs-print">${sheets}</div></body></html>`;
       frame.srcdoc = html;
       frame.addEventListener('load', () => {
         try {
@@ -278,7 +273,6 @@ export default {
     ctx.site.then((site) => {
       if (!alive) return;
       settings = (site && site.settings) || {};
-      tools.btns.save.hidden = !settings.resumePdfUrl;
       render();
     }).catch(() => {});
 

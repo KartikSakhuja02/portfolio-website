@@ -107,7 +107,7 @@ export default {
     // ---------------------------------------------------------------- load
     function clearStage() {
       if (video) { try { video.pause(); } catch (_) { /* */ } video.removeAttribute('src'); video.load(); }
-      video = null; frame = null; img = null;
+      video = null; frame = null; img = null; soundChip = null;
       stage.textContent = '';
     }
     function load(item) {
@@ -132,11 +132,14 @@ export default {
         img.addEventListener('error', () => { stage.textContent = ''; stage.append(errorEl('Media Player can\'t show this picture.')); }, { once: true });
         lcdSet('Picture', '');
       } else if (item.kind === 'file') {
-        video = h('video', { class: 'mp-video', src: item.src, preload: 'metadata', playsinline: true });
+        // a video file plays in our own player: it fills the window at any size and starts by itself
+        video = h('video', { class: 'mp-video', src: item.src, preload: 'auto', playsinline: true });
+        if (item.poster) video.poster = item.poster;
         video.volume = vol.value / 100;
         stage.append(video);
         wireVideo(video);
         lcdSet('Ready', '0:00');
+        autoplay(video);
       } else {
         frame = h('iframe', { class: 'xp-iframe mp-frame', src: item.src, title: item.title || 'Video', allow: 'autoplay; fullscreen; encrypted-media; picture-in-picture', allowfullscreen: true, referrerpolicy: 'strict-origin-when-cross-origin' });
         const spin = h('div', { class: 'mp-buffer' }, h('span', { class: 'mp-buffer-ring' }), h('span', { text: 'Connecting to media...' }));
@@ -162,8 +165,30 @@ export default {
       v.addEventListener('ended', () => { updatePlayBtn(); lcdSet('Finished', `${fmt(v.duration)} / ${fmt(v.duration)}`); });
       v.addEventListener('waiting', () => lcdSet('Buffering...', lcd.lastChild.textContent));
       v.addEventListener('error', () => { if (video !== v) return; stage.textContent = ''; stage.append(errorEl('Media Player can\'t play this file.')); video = null; updatePlayBtn(); lcdSet('Error', ''); });
-      v.addEventListener('click', () => toggle());
+      v.addEventListener('click', () => { if (soundChip && v.muted && !v.paused) unmute(v); else toggle(); });
       v.addEventListener('dblclick', () => fullscreen());
+    }
+    // Start straight away. A browser that will not play sound before the visitor has clicked anything gets the picture
+    // now, muted, with a chip to turn the sound on (the first click on the video does the same).
+    let soundChip = null;
+    function unmute(v) {
+      if (video === v) { v.muted = false; bMute.innerHTML = iconSVG('volume', 18); }
+      if (soundChip) { soundChip.remove(); soundChip = null; }
+    }
+    function autoplay(v) {
+      if (soundChip) { soundChip.remove(); soundChip = null; }
+      const p = v.play();
+      if (!p || !p.catch) return;
+      p.catch(() => {
+        if (video !== v) return;
+        v.muted = true; bMute.innerHTML = iconSVG('mute', 18);
+        v.play().then(() => {
+          if (video !== v || !v.muted) return;
+          soundChip = h('button', { class: 'mp-unmute', type: 'button' }, h('span', { html: iconSVG('mute', 16) }), 'Click for sound');
+          soundChip.addEventListener('click', (e) => { e.stopPropagation(); unmute(v); });
+          stage.append(soundChip);
+        }).catch(() => { v.muted = false; bMute.innerHTML = iconSVG('volume', 18); lcdSet('Click play to start', ''); });
+      });
     }
     function paintSeek() { seek.style.setProperty('--p', (seek.value / 10) + '%'); vol.style.setProperty('--p', vol.value + '%'); }
     function updatePlayBtn() {
@@ -180,6 +205,7 @@ export default {
     function stopPlay() { if (!video) return; video.pause(); video.currentTime = 0; seek.value = '0'; paintSeek(); lcdSet('Stopped', `0:00 / ${fmt(video.duration)}`); }
     function mute() {
       if (!video) return;
+      if (soundChip) { soundChip.remove(); soundChip = null; }
       video.muted = !video.muted;
       bMute.innerHTML = iconSVG(video.muted ? 'mute' : 'volume', 18);
     }
@@ -261,7 +287,7 @@ export default {
     function itemFor(p, mode) {
       const t = mode || (detectType(p) === 'image' ? 'image' : undefined);
       const r = resolveMedia(p.url, t);
-      return { ...r, id: p.id, title: p.title, sub: [p.category, p.year].filter(Boolean).join(' · ') };
+      return { ...r, id: p.id, title: p.title, sub: [p.category, p.year].filter(Boolean).join(' · '), poster: r.kind === 'file' ? (p.cover || '') : '' };
     }
     function step(d) {
       if (list.length < 2 || !current) return;
@@ -270,6 +296,8 @@ export default {
       load(itemFor(p, current.kind === 'image' ? 'image' : undefined));
     }
 
+    // opened by itself at start-up: a generous window, so the video is big without hiding the desktop
+    if (args.large && !ctx.isMobile && ctx.resize) ctx.resize(Math.round(Math.max(480, Math.min(1120, innerWidth * 0.54))), Math.round(Math.max(340, Math.min(820, (innerHeight - 40) * 0.58))));
     // initial: direct URL or project
     paintSeek();
     if (args.url) {

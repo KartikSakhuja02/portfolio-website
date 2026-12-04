@@ -518,9 +518,20 @@ export function createShell(stage, wm) {
     tellParent({ kz: 'app', id: id === 'browser' && args && args.projectId ? 'project:' + args.projectId : id });
     return wm.open(id, args, opts);
   }
+  // open one project by its id in the right program: videos and pictures in Media Player, pages in the browser
+  function openProjectById(pid, opts = {}, extra = {}) {
+    return Promise.resolve(stage.site()).catch(() => null).then((site) => {
+      const p = ((site && site.projects) || []).find((x) => x && x.id === pid && x.visible !== false);
+      const t = p ? (p.type || 'page') : 'page';
+      if (t === 'video') return openApp('media', { projectId: pid, ...extra }, opts);
+      if (t === 'image') return openApp('media', { projectId: pid, mode: 'image', ...extra }, opts);
+      return openApp('browser', { projectId: pid }, opts);
+    });
+  }
   addEventListener('message', (e) => {
     const d = e.data;
     if (e.origin !== location.origin || !d || d.kz !== 'open' || typeof d.id !== 'string' || !desktopOn) return;
+    if (d.id === 'browser' && d.args && typeof d.args.projectId === 'string') { openProjectById(d.args.projectId.slice(0, 80)); return; }
     if (!APPS.includes(d.id) && !['games', 'welcome'].includes(d.id)) return;
     openApp(d.id, d.args || undefined);
     if (d.id === 'music' && d.args && d.args.shuffle) setTimeout(() => dispatchEvent(new CustomEvent('kz-music-shuffle')), 300);
@@ -651,12 +662,23 @@ export function createShell(stage, wm) {
       off.onclick = () => { tile.removeEventListener('click', go); turnOff(true); };
     });
   }
-  let balloonShown = false;
+  let balloonShown = false, featuredShown = false;
   function enterDesktop({ deep } = {}) {
     desktopOn = true;
     bar.classList.add('on');
     document.documentElement.classList.add('kz-desktop');
-    if (!deep && store.get('kz.welcome', '1') !== '0' && !wm.list().some((w) => w.id === 'welcome')) wm.openInternal('welcome', { silent: true });
+    if (!deep) {
+      const welcome = () => { if (desktopOn && store.get('kz.welcome', '1') !== '0' && !wm.list().some((w) => w.id === 'welcome')) wm.openInternal('welcome', { silent: true }); };
+      // A project chosen on the admin page ("When the computer starts") opens by itself the first time the desktop
+      // appears, so a visitor has something to watch straight away. With none chosen, the Welcome window shows as before.
+      Promise.resolve(stage.site()).then((site) => {
+        if (!desktopOn) return;
+        const id = site && site.settings && site.settings.featured;
+        const p = id && !featuredShown && ((site.projects || []).find((x) => x && x.id === id && x.visible !== false));
+        // placed right of My Projects and below My Resume, so both icons stay in view beside it
+        if (p) { featuredShown = true; openProjectById(id, mobile ? {} : { rect: { x: Math.round(stage.view.w * 0.265), y: Math.round(stage.view.h * 0.318) } }, { large: true }); } else welcome();
+      }).catch(welcome);
+    }
     if (!deep && !balloonShown) {
       balloonShown = true;
       setTimeout(() => {
@@ -712,7 +734,7 @@ export function createShell(stage, wm) {
     const v = params.get('open');
     if (!v) return null;
     const m = /^project:(.+)$/.exec(v);
-    if (m) return { id: 'browser', args: { projectId: m[1] } };
+    if (m) return { id: 'browser', project: m[1], args: { projectId: m[1] } };
     const id = v.toLowerCase();
     return { id, args: id === 'music' && params.has('shuffle') ? { shuffle: true } : undefined };
   }
@@ -730,7 +752,8 @@ export function createShell(stage, wm) {
         await hideScreen(direct, true);
         tellParent({ kz: 'ready' });
         if (target) {
-          if (!APPS.includes(target.id) && !['games', 'welcome', 'display', 'run'].includes(target.id)) wm.showError(`Kayzee XP cannot find '${target.id}'. Make sure you typed the name correctly, and then try again.`, 'Check the link you followed.');
+          if (target.project) openProjectById(target.project, {}, { large: true });      // a video project opens in Media Player, not as a web page
+          else if (!APPS.includes(target.id) && !['games', 'welcome', 'display', 'run'].includes(target.id)) wm.showError(`Kayzee XP cannot find '${target.id}'. Make sure you typed the name correctly, and then try again.`, 'Check the link you followed.');
           else openApp(target.id, target.args);
         }
         return;

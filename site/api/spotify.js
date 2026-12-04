@@ -69,7 +69,11 @@ async function viaEmbed(id) {
     name: nbsp(e.name || e.title),
     owner: nbsp(e.subtitle || e.authors?.[0]?.name),
     cover,
-    tracks: e.trackList.filter((t) => t && t.uri).map((t) => ({ title: nbsp(t.title), artists: nbsp(t.subtitle), ms: t.duration | 0, uri: t.uri })),
+    // preview = Spotify's own 30-second MP3 clip of the track (the radio in the room plays these)
+    tracks: e.trackList.filter((t) => t && t.uri).map((t) => ({
+      title: nbsp(t.title), artists: nbsp(t.subtitle), ms: t.duration | 0, uri: t.uri,
+      ...(typeof t.audioPreview?.url === 'string' && t.audioPreview.url.startsWith('https://') ? { preview: t.audioPreview.url } : {}),
+    })),
     source: 'embed',
   };
 }
@@ -83,12 +87,15 @@ export default async function handler(req, res) {
   const id = spotifyPlaylistId(raw);
   if (!id) return send(res, 400, { error: 'bad_playlist', message: 'Give a Spotify playlist id, link, URI or embed code.' });
 
-  const hit = cache.get(id);
+  // ?previews=1: the caller needs the 30-second clips, which only the embed page lists (the Web API no longer does)
+  const previews = query(req).previews === '1';
+  const key = previews ? id + ':p' : id;
+  const hit = cache.get(key);
   const cacheHeaders = { 'Cache-Control': 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800' };
   if (hit && Date.now() - hit.at < DAY) return send(res, 200, hit.data, cacheHeaders);
 
   let data = null, err = null;
-  if (process.env.SPOTIFY_CLIENT_ID && process.env.SPOTIFY_CLIENT_SECRET) {
+  if (!previews && process.env.SPOTIFY_CLIENT_ID && process.env.SPOTIFY_CLIENT_SECRET) {
     try { data = await viaWebApi(id); } catch (e) { err = e; console.warn('[api/spotify] web api failed, trying embed:', e.message); }
   }
   if (!data) {
@@ -100,6 +107,6 @@ export default async function handler(req, res) {
     return send(res, 502, { error: 'spotify_unavailable', fallback: '/data/playlist-snapshot.json' });
   }
   if (cache.size > 50) cache.clear();
-  cache.set(id, { at: Date.now(), data });
+  cache.set(key, { at: Date.now(), data });
   send(res, 200, data, cacheHeaders);
 }

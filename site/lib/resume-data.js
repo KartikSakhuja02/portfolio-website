@@ -1,5 +1,5 @@
-// Structured résumé data for Kayzee XP.
-// Source: the master CV (~/skill/cv/Kshitiz_Mittal_CV.tex). Only facts from that file.
+// Structured résumé data for Kayzee XP (the on-screen CV and the About Me window).
+// Kept in step with the master CV (~/skill/cv/Kshitiz_Mittal_CV.tex). Only facts Kshitiz has given or published.
 // Deliberately excluded: phone number, any visa / immigration information.
 // Email and LinkedIn are NOT stored here: apps read them from ctx.site settings
 // (contactEmail, linkedin) so the admin panel stays the single source for contact details.
@@ -11,58 +11,44 @@ export const resume = {
   location: 'Dundalk, Co. Louth, Ireland',
 
   summary:
-    "PR and content graduate (BA Hons Digital Marketing and Public Relations, DkIT) and Vice President of " +
-    "DkIT Students' Union. Former co-founder of two local brands, doubling bookings at Sharpz Studio and growing Canopy " +
-    "Coffee's average daily sales 48% in its second month. Writes press releases and campaign copy, shoots and " +
-    'edits short-form and drone video, and presented research to a national panel in Dublin.',
+    "PR and content graduate (BA Hons Digital Marketing and Public Relations, DkIT) and full-time Vice President for " +
+    "Student Engagement at DkIT Students' Union, representing 7,000 students. Sold 1,000 Freshers' Week tickets across " +
+    'four venues and raised student engagement 22% since July 2026. Plans the campaign, writes the copy, then shoots, ' +
+    'edits and colour grades the video.',
+
+  // the numbers a reader should leave with (a strip under the summary)
+  stats: [
+    { n: '7,000', l: 'students represented' },
+    { n: '1,000', l: "Freshers' Week tickets sold" },
+    { n: '+22%', l: 'student engagement since July 2026' },
+    { n: '600', l: 'Christmas party tickets on day one' },
+  ],
 
   experience: [
     {
-      title: 'Vice President',
+      title: 'Vice President for Student Engagement',
       org: "DkIT Students' Union",
       location: 'Dundalk, Ireland',
       dates: 'Jul 2026 - Present',
-      note: 'Previously International Officer (part-time), Sep 2025 - Jun 2026',
+      note: 'Full-time. Previously International Officer (part-time), Sep 2025 - Jun 2026.',
       bullets: [
-        'Advocated for international students through casework, raising their issues directly with DkIT management.',
-        'Organised orientation and welcome events for incoming international students, plus cultural events all year.',
-        "Produced Students' Union communications and social media content for the student body.",
-        "Represented students on college and Students' Union committees and boards.",
+        'Lead student engagement for 7,000 students as DkIT moves towards university status; engagement is up 22% since July 2026.',
+        "Ran Freshers' Week across four venues on four dates and sold 1,000 tickets, from week passes to single-event tickets.",
+        'Sold 600 tickets on the first day of sales for the Christmas party and organised the DkIT Christmas Market with 30 vendors.',
+        'Planned and ran Destress, the pre-exam stress campaign, and No Means No, a consent campaign on sexual health and gender-based violence.',
+        "Shot and edited videos for DkIT Pastoral Care, the Health Unit and the mental health service, and produce the Students' Union's social content.",
+        "Sit on the institute's governing body and represent DkIT at AMLÉ, the national students' union.",
       ],
     },
     {
-      title: 'Former Co-Founder',
-      org: 'Canopy Coffee',
-      location: 'Newry, Northern Ireland',
-      dates: 'Jul 2026 - Oct 2026',
-      bullets: [
-        'Launched a roadside coffee trailer brand in Newry, opening for daily trading in Jul 2026.',
-        'Tracked daily takings against break-even targets; average daily sales rose 48% from Aug to Sep 2026.',
-        "Automated daily sales reports from SumUp till data to the team's WhatsApp group, showing peak and dead hours.",
-        'Listed the brand on Google Business Profile and local directories, and shot its Instagram and TikTok content.',
-        'Pitched a Newry influencer agency and scoped a gifted collaboration with 5-10 local food and drink micro-creators.',
-      ],
-    },
-    {
-      title: 'Former Co-Founder',
-      org: 'Sharpz Studio',
-      location: 'Crossmaglen and Dundalk',
-      dates: 'Jan 2025 - Oct 2026',
-      bullets: [
-        'Doubled bookings across the Crossmaglen and Dundalk barbershops and increased the repeat-customer rate.',
-        "Streamlined the content pipeline and hired external content creators to scale the brand's social output.",
-        "Positioned the brand around men's mental health, running community events to build local engagement.",
-        "Shot and edited the studio's photo and video content, including promotional and barber training-course shoots.",
-      ],
-    },
-    {
-      title: 'Marketing and Student Incubation',
+      title: 'Marketing and Student Incubation Intern',
       org: 'Regional Development Centre, DkIT',
       location: 'Dundalk, Ireland',
       dates: 'Jan 2025 - Aug 2025',
+      note: 'Eight-month third-year placement.',
       bullets: [
-        'Launched the marketing phase of a new student incubation programme, interviewing 25+ student applicants.',
-        'Selected 5 student founders for a 12-week incubation phase; two later placed in the national top seven.',
+        "Helped organise DkIT's student incubation programme and launched its marketing, interviewing 25+ student applicants.",
+        'Worked with five student businesses through a 12-week incubation phase and brought the teams to Cork; two went on to place in the national top seven.',
       ],
     },
     {
@@ -71,30 +57,71 @@ export const resume = {
       location: 'Dundalk, Ireland',
       dates: 'Jun 2024 - Dec 2024',
       bullets: [
-        'Researched the digital transformation of teaching and learning through surveys and case studies.',
-        'Presented findings to a national panel in Dublin.',
+        'Researched the digital transformation of teaching and learning through surveys and case studies, and presented the findings to a national panel in Dublin.',
+      ],
+    },
+  ],
+
+  ventures: [
+    {
+      title: 'Former Co-Founder',
+      org: 'Sharpz Studio',
+      location: 'Crossmaglen and Dundalk',
+      dates: 'Jan 2025 - Oct 2026',
+      bullets: [
+        'Doubled bookings across two barbershops and raised the repeat-customer rate.',
+        "Positioned the brand around men's mental health and ran community events to build its local profile.",
+        "Shot and edited the studio's photo and video content, and hired outside creators to scale its social output.",
       ],
     },
     {
-      title: 'Content Creator and Drone Pilot',
-      org: 'Eco Energy Improvements',
+      title: 'Former Co-Founder',
+      org: 'Canopy Coffee',
+      location: 'Newry, Northern Ireland',
+      dates: 'Jul 2026 - Oct 2026',
+      bullets: [
+        'Launched a roadside coffee trailer brand; average daily sales rose 48% from August to September 2026.',
+        'Pitched a Newry influencer agency and scoped a gifted collaboration with 5-10 local food and drink creators.',
+        "Automated daily sales reports from till data to the team's WhatsApp group, showing peak and dead hours.",
+      ],
+    },
+  ],
+
+  projects: [
+    {
+      title: 'Ribbon Runway PR Campaign',
+      org: 'Breastcare by Alison',
+      location: 'Dundalk, Ireland',
+      dates: 'Mar 2024 - May 2024',
+      bullets: ['Wrote the press releases and promotional material, and planned ticket sales for the Ribbon Runway event.'],
+    },
+    {
+      title: 'SEO and Content',
+      org: 'Visit Things to Do',
       location: 'Ireland',
-      dates: 'Feb 2023 - Oct 2023',
-      bullets: [
-        "Filmed drone and ground showcase videos of every completed installation for the company's marketing.",
-        'Wrote marketing copy to accompany the installation showcases.',
-      ],
+      dates: 'May 2024 - Nov 2024',
+      bullets: ['Moved the site from page three to page one of Google through on-page SEO and keyword work; produced drone footage and ran lead generation.'],
     },
     {
-      title: 'Marketing Communications Consultant',
-      org: 'Mini India',
-      location: 'Dublin, Ireland',
-      dates: 'Feb 2023 - Oct 2023',
-      bullets: [
-        'Advised on marketing communications for an Indian grocery retailer operating three locations.',
-        'Managed inventory for 4,000+ products across all three locations.',
-      ],
+      title: 'Campaign Intern',
+      org: 'Muchgrange Farm',
+      location: 'Greenore, Co. Louth',
+      dates: 'Feb 2026 - May 2026',
+      bullets: ["Campaign content and photography for the farm's open day."],
     },
+    {
+      title: 'Freelance Photographer and Videographer',
+      org: 'LéFotugrapher',
+      location: 'Ireland',
+      dates: '2013 - Present',
+      bullets: ['Event and brand shoots, including the JP Morgan x DkIT Business Society session, a Belfast barber conference, the DkIT 10K and Park Street Bistro.'],
+    },
+  ],
+
+  // older roles, one line each
+  earlier: [
+    'Content Creator and Drone Pilot, Eco Energy Improvements (Feb 2023 - Oct 2023)',
+    'Marketing Communications Consultant, Mini India, Dublin (Feb 2023 - Oct 2023)',
   ],
 
   education: [
@@ -103,71 +130,38 @@ export const resume = {
       org: 'Dundalk Institute of Technology (DkIT)',
       location: 'Dundalk, Ireland',
       dates: 'Sep 2022 - Oct 2026',
-      note:
-        'Second Class Honours (69%) at Level 8; First Class Honours (77%) at Level 7. ' +
-        'Began in Computer Engineering at DkIT before moving into marketing and PR.',
+      note: 'Second Class Honours (69%) at Level 8; First Class Honours (77%) at Level 7.',
     },
     {
       title: 'Senior Secondary Certificate (CBSE Class XII)',
       org: 'Kendriya Vidyalaya Dirang',
       location: 'Arunachal Pradesh, India',
       dates: 'May 2021',
-      note: 'Physics, Chemistry, Mathematics, Computer Science, English, Hindi (Leaving Certificate equivalent).',
     },
   ],
 
   skills: [
-    { label: 'PR and Communications', items: ['press releases', 'media relations', 'press kits', 'influencer outreach', 'event PR', 'campaign strategy', 'stakeholder engagement'] },
-    { label: 'Content and Social Media', items: ['short-form video (Instagram Reels, TikTok)', 'video scripting', 'social hooks', 'UGC direction', 'brand storytelling', 'photography', 'drone piloting and aerial videography'] },
-    { label: 'Digital Marketing and SEO', items: ['on-page SEO', 'keyword clustering', 'backlinks', 'Google Business Profile', 'lead funnels', 'paid social', 'CRM and email journeys', 'funnel analytics'] },
-    { label: 'Research and Strategy', items: ['primary interviews', 'surveys', 'case studies', 'competitor analysis', 'SWOT', 'CAGE', 'Ansoff'] },
-    { label: 'AI and Automation', items: ['prompt design', 'content agents', 'Google Sheets automations', 'content repurposing workflows', 'automated sales reporting'] },
+    { label: 'PR and campaigns', items: ['press releases', 'media relations', 'campaign planning', 'event PR and ticketed events', 'influencer outreach', 'stakeholder engagement'] },
+    { label: 'Content and video', items: ['short-form video (Reels, TikTok)', 'filming and editing', 'colour grading in DaVinci Resolve', 'photography', 'drone filming', 'poster and carousel design'] },
+    { label: 'Digital and social', items: ['Meta Ads Manager', 'LinkedIn Ads', 'on-page SEO', 'Google Analytics', 'Google Search Console', 'Google Business Profile', 'Mailchimp'] },
+    { label: 'AI and automation', items: ['prompt design', 'AI-assisted content workflows', 'automated reporting', 'web tools built with AI coding agents (this site included)'] },
+    { label: 'Tools and languages', items: ['DaVinci Resolve', 'Adobe Creative Suite', 'Procreate', 'Notion', 'English', 'Hindi'] },
   ],
+  // kept for older callers
   tools: ['DaVinci Resolve (colour grading)', 'Adobe Creative Suite', 'Meta Ads Manager', 'LinkedIn Ads', 'Google Analytics', 'Google Search Console', 'Mailchimp', 'Notion', 'Procreate'],
   languages: ['English', 'Hindi'],
-
-  projects: [
-    {
-      title: 'Ribbon Runway PR Campaign',
-      org: 'Breastcare by Alison',
-      location: 'Dundalk, Ireland',
-      dates: 'Mar 2024 - May 2024',
-      bullets: [
-        'Wrote press releases and promotional material for the Ribbon Runway event.',
-        'Planned ticket sales tactics and produced the visual media used to promote the event.',
-      ],
-    },
-    {
-      title: 'SEO and Content',
-      org: 'Visit Things to Do',
-      location: 'Ireland',
-      dates: 'May 2024 - Nov 2024',
-      bullets: [
-        'Moved the site from page three to page one of Google search results through on-page SEO and keyword work.',
-        'Produced drone footage and design work, and ran lead generation for the business.',
-      ],
-    },
-    {
-      title: 'Freelance Photographer and Videographer',
-      org: 'LéFotugrapher',
-      location: 'Ireland',
-      dates: '2013 - Present',
-      bullets: ['Shot photo, video and drone work for local brands, including Visit Things to Do, Sharpz and Canopy Coffee.'],
-    },
-  ],
-
-  interests: ['Drone piloting and aerial filming', 'photography', 'running', 'calisthenics', 'crisis communication', 'new technology'],
+  interests: [],
 
   // Short, CV-backed highlight cards (About Me window)
   highlights: [
-    { key: 'su', title: "Vice President, DkIT Students' Union", text: 'VP since Jul 2026, after a year as International Officer. Produces SU communications and social content.' },
+    { key: 'su', title: "Vice President, DkIT Students' Union", text: "Leads engagement for 7,000 students. Sold 1,000 Freshers' Week tickets; engagement up 22% since July 2026." },
     { key: 'canopy', title: 'Former co-founder, Canopy Coffee', text: 'Roadside coffee trailer in Newry. Average daily sales up 48% from August to September 2026.' },
     { key: 'sharpz', title: 'Former co-founder, Sharpz Studio', text: 'Doubled bookings across two barbershops and grew the repeat-customer rate.' },
     { key: 'research', title: 'Presented to a national panel', text: 'N-TUTORR student researcher on the digital transformation of teaching, presented in Dublin.' },
   ],
 
   // Chips for the About Me window (all from the CV skills section)
-  chips: ['Press releases', 'Media relations', 'Campaign strategy', 'Event PR', 'Influencer outreach', 'Short-form video', 'Brand storytelling', 'Photography', 'Drone video', 'On-page SEO', 'Paid social', 'DaVinci Resolve', 'Adobe Creative Suite', 'Meta Ads Manager'],
+  chips: ['Press releases', 'Media relations', 'Campaign planning', 'Event PR', 'Ticketed events', 'Influencer outreach', 'Short-form video', 'Video editing', 'Colour grading', 'Photography', 'Drone filming', 'On-page SEO', 'Paid social', 'DaVinci Resolve', 'Adobe Creative Suite', 'Meta Ads Manager'],
 };
 
 export default resume;

@@ -33,7 +33,8 @@ const VW = SHOT ? Number(params.get('w') || 1600) : innerWidth;
 const VH = SHOT ? Number(params.get('h') || 1000) : innerHeight;
 // pixel-mapped desktop plane: at z = 0, 1 world unit == 1 CSS px
 const D = (VH / 2) / Math.tan(THREE.MathUtils.degToRad(FOV / 2));
-const DPR_CAP = 1.25;
+const ROOM = !SHOT && params.has('room');  // running on the CRT inside the room page
+const DPR_CAP = ROOM ? 1 : 1.25;           // the tube is small and soft by nature: extra pixels there are wasted work
 let DPR = SHOT ? Number(params.get('dpr') || 2) : Math.min(devicePixelRatio, DPR_CAP);
 const SUN = (params.get('sun') ? new THREE.Vector3(...params.get('sun').split(',').map(Number)) : new THREE.Vector3(-0.80, 0.58, 0.17)).normalize(); // toward the sun: upper-left-front
 const T_SHOT = 4.2;
@@ -197,24 +198,26 @@ const cssScene = new THREE.Scene();
 // ------------------------------------------------------------------ desktop icons
 // at = screen px of the icon centre in the hero frame; px = on-screen width.
 // Sky icons give a view depth L; ground-level icons give a clearance above the turf and the depth is solved.
+// My Resume and My Projects are the two things a recruiter came for, so they are the biggest icons on the hill;
+// the rest are a little smaller than they were so those two read first.
 const ICONS_HERO = [
-  { key: 'music', label: 'My Music', at: [296, 230], L: D + 900, px: 182, rot: [0.16, -0.42, -0.12] },
-  { key: 'resume', label: 'My Resume', at: [1058, 166], L: D + 560, px: 128, rot: [0.10, -0.42, 0.07], sel: true },
-  { key: 'games', label: 'Games', at: [1312, 176], L: D + 720, px: 150, rot: [0.42, -0.62, 0.02] },
-  { key: 'contact', label: 'Contact Me', at: [1384, 380], L: D + 380, px: 150, rot: [0.12, -0.45, 0.10] },
-  { key: 'projects', label: 'My Projects', at: [300, 548], clear: 150, px: 146, rot: [0.12, -0.40, -0.04] },
-  { key: 'about', label: 'About Me', at: [1306, 708], clear: 34, px: 184, rot: [0.10, -0.62, 0.0] },
-  { key: 'bin', label: 'Recycle Bin', at: [190, 914], ground: true, px: 190, rot: [0.03, -0.30, 0.0] },
+  { key: 'music', label: 'My Music', at: [296, 222], L: D + 900, px: 156, rot: [0.16, -0.42, -0.12] },
+  { key: 'resume', label: 'My Resume', at: [1050, 150], L: D + 560, px: 172, rot: [0.10, -0.42, 0.07], sel: true },
+  { key: 'games', label: 'Games', at: [1330, 172], L: D + 720, px: 138, rot: [0.42, -0.62, 0.02] },
+  { key: 'contact', label: 'Contact Me', at: [1392, 384], L: D + 380, px: 138, rot: [0.12, -0.45, 0.10] },
+  { key: 'projects', label: 'My Projects', at: [292, 540], clear: 150, px: 216, rot: [0.12, -0.40, -0.04] },
+  { key: 'about', label: 'About Me', at: [1306, 708], clear: 34, px: 164, rot: [0.10, -0.62, 0.0] },
+  { key: 'bin', label: 'Recycle Bin', at: [190, 914], ground: true, px: 170, rot: [0.03, -0.30, 0.0] },
 ];
 // portrait / phone: two columns the thumb can reach (authored in a 390 x 844 frame)
 const ICONS_GRID = [
-  { key: 'music', label: 'My Music', at: [98, 150], L: D + 700, px: 104, rot: [0.16, -0.42, -0.12] },
-  { key: 'resume', label: 'My Resume', at: [292, 140], L: D + 500, px: 78, rot: [0.10, -0.42, 0.07], sel: true },
-  { key: 'games', label: 'Games', at: [98, 318], L: D + 600, px: 96, rot: [0.42, -0.62, 0.02] },
-  { key: 'contact', label: 'Contact Me', at: [292, 322], L: D + 420, px: 92, rot: [0.12, -0.45, 0.10] },
-  { key: 'projects', label: 'My Projects', at: [98, 520], clear: 120, px: 92, rot: [0.12, -0.40, -0.04] },
-  { key: 'about', label: 'About Me', at: [292, 540], clear: 40, px: 104, rot: [0.10, -0.62, 0.0] },
-  { key: 'bin', label: 'Recycle Bin', at: [96, 772], ground: true, px: 112, rot: [0.03, -0.30, 0.0] },
+  { key: 'music', label: 'My Music', at: [98, 150], L: D + 700, px: 92, rot: [0.16, -0.42, -0.12] },
+  { key: 'resume', label: 'My Resume', at: [292, 136], L: D + 500, px: 102, rot: [0.10, -0.42, 0.07], sel: true },
+  { key: 'games', label: 'Games', at: [98, 318], L: D + 600, px: 88, rot: [0.42, -0.62, 0.02] },
+  { key: 'contact', label: 'Contact Me', at: [292, 326], L: D + 420, px: 86, rot: [0.12, -0.45, 0.10] },
+  { key: 'projects', label: 'My Projects', at: [98, 516], clear: 120, px: 116, rot: [0.12, -0.40, -0.04] },
+  { key: 'about', label: 'About Me', at: [292, 540], clear: 40, px: 94, rot: [0.10, -0.62, 0.0] },
+  { key: 'bin', label: 'Recycle Bin', at: [96, 772], ground: true, px: 102, rot: [0.03, -0.30, 0.0] },
 ];
 const ICON_APP = { music: 'music', resume: 'resume', games: 'games', contact: 'contact', projects: 'projects', about: 'about', bin: 'recycle' };
 const ICONS = (GRID ? ICONS_GRID.map((ic) => {
@@ -513,11 +516,14 @@ function renderFx() {
   }
 }
 let fxRenders = 0, shadowRenders = 0;
-function render() {
-  sky.position.copy(camera.position);
-  renderer.info.reset();
-  if (shadowDirty) { renderer.shadowMap.needsUpdate = true; shadowDirty = false; shadowRenders++; }
-  composer.render();
+// skipWorld: leave the hill as it was last drawn (it is hidden behind a full-size window, or this is an idle half-rate frame)
+function render(skipWorld) {
+  if (!skipWorld) {
+    sky.position.copy(camera.position);
+    renderer.info.reset();
+    if (shadowDirty) { renderer.shadowMap.needsUpdate = true; shadowDirty = false; shadowRenders++; }
+    composer.render();
+  }
   if (cssDirty) { cssDirty = false; labelRenderer.render(labelScene, camera); cssRenderer.render(cssScene, camera); }
   if (fxDirty) { renderFx(); fxRenders++; }
 }
@@ -877,13 +883,35 @@ if (FPS) {
   document.body.appendChild(stats.el);
 }
 let adaptT = 0;
+// Slower machines: if frames stay slow, step the 3D resolution down (the windows, text and icons are DOM and stay
+// sharp), drop the film-grain overlay on the page, and draw the hill at half rate while nobody is moving the pointer.
+// A machine that keeps up never takes a step, so it looks exactly as before. The grass itself is never touched.
+const LADDER = [1, 0.85, 0.72];
+let slowLevel = 0;
+// How long one frame of the hill really takes on this graphics card (waits for the card to finish). Slow frames alone do
+// not prove a slow card: a browser in low-power mode, or a window in the background, also ticks slowly.
+function gpuCost() {
+  const gl = renderer.getContext(), t = performance.now(), px = new Uint8Array(4);
+  composer.render(); gl.finish(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+  return performance.now() - t;
+}
 function trackFrame(now, dt) {
   stats.win.push(dt); if (stats.win.length > 120) stats.win.shift();
-  // adaptive: average frame > 20 ms for ~2 s -> drop to DPR 1.0
   adaptT += dt;
-  if (!SHOT && DPR > 1 && adaptT > 3000 && stats.win.length >= 120) {
+  if (!SHOT && slowLevel < 4 && adaptT > 3000 && stats.win.length >= 120) {
     const avg = stats.win.reduce((a, b) => a + b, 0) / stats.win.length;
-    if (avg > 20) { setDPR(1); stats.dropped = true; stats.win.length = 0; }
+    // slow on average AND hardly ever on time (a throttled tab still has bursts of on-time frames) AND the card itself is slow
+    const onTime = stats.win.filter((d) => d < 20).length / stats.win.length;
+    if (avg > 21) {
+      stats.cost = onTime < 0.25 ? Math.min(gpuCost(), gpuCost()) : 0;
+      if (stats.cost > 17) {
+        const next = LADDER.find((d) => d < DPR - 0.01);
+        if (next) setDPR(next);
+        slowLevel++; stats.dropped = true;
+        document.documentElement.classList.add('kz-lite');
+      }
+      stats.win.length = 0; adaptT = 0;      // look again in a few seconds either way
+    }
   }
   if (stats.el && now - stats.lastShow > 500) {
     const n = stats.win.length, avg = n ? stats.win.reduce((a, b) => a + b, 0) / n : 0;
@@ -940,8 +968,17 @@ function loop(now) {
   }
   if (ptr.moved || camMoving) setHover(ptr.has && !ptr.overUI && !ptr.touch ? pickIcon(ptr.x, ptr.y) : null);
   ptr.moved = false;
-  render();
+  // Where the hill is not seen, or need not move at full speed, it is not drawn:
+  //  - a full-size window covers it (someone is watching a video or reading): nothing to draw at all
+  //  - on the CRT in the room, on a machine that is struggling, or while a video plays in a window: half rate once the
+  //    pointer has been still for two seconds
+  if (now - mediaCheck > 500) { mediaCheck = now; mediaOn = false; for (const v of document.getElementsByTagName('video')) if (!v.paused && !v.ended) { mediaOn = true; break; } }
+  const covered = !camMoving && !todFrom && wm.coversDesktop();
+  const eco = (ROOM || slowLevel > 0 || mediaOn) && !camMoving && !todFrom && now - ptr.t > 2000;
+  halfTick = !halfTick;
+  render(covered || (eco && halfTick));
 }
+let halfTick = false, mediaCheck = 0, mediaOn = false;
 
 // ------------------------------------------------------------------ start
 async function start() {

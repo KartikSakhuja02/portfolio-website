@@ -23,6 +23,8 @@ body { font-family: var(--ui-font); -webkit-font-smoothing: antialiased; }
   position: fixed; inset: 0; z-index: 6; pointer-events: none;
   opacity: .11; mix-blend-mode: overlay; background-repeat: repeat;
 }
+/* a machine that cannot keep up drops the page-wide grain blend first (main.js adds .kz-lite); it costs a full-screen pass per frame */
+.kz-lite #grain { display: none; }
 
 .px-icon { image-rendering: pixelated; display: block; }
 

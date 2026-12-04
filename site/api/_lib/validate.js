@@ -109,6 +109,10 @@ export function validateSite(input) {
     });
   });
 
+  // The project that opens by itself when the desktop starts ('' = none: the Welcome window shows instead).
+  const feat = slugify(clean(sIn.featured));
+  settings.featured = feat && projects.some((p) => p.id === feat) ? feat : '';
+
   return errors.length ? { ok: false, errors } : { ok: true, site: { settings, projects } };
 }
 

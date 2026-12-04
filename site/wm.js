@@ -191,7 +191,7 @@ export function createWM(stage) {
       const win = this;
       const ctx = this.ctx = {
         args,
-        openApp: (id, a) => open(id, a, { fromWin: win }),
+        openApp: (id, a, o) => open(id, a, { fromWin: win, ...(o || {}) }),
         setTitle: (t) => win.setTitle(t),
         close: () => win.close(),
         toggleMaximize: () => win.toggleMax(),
@@ -628,6 +628,8 @@ export function createWM(stage) {
     setTaskRect(fn) { taskRect = fn; },
     shield: setShield,
     blocksParallax: () => holdN > 0 || wins.some((w) => w.shown && !w.closing && w.state === 'max'),
+    // a settled full-size window hides the whole desktop, so the 3D world behind it need not be drawn
+    coversDesktop: () => wins.some((w) => w.shown && !w.closing && !w.anim && w.state === 'max'),
     fxGroups() {
       const vis = wins.filter((w) => w.shown || w.anim);
       vis.sort((a, b) => (a.pose.pos.z - b.pose.pos.z) || (wins.indexOf(a) - wins.indexOf(b)));

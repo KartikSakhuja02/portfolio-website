@@ -8,7 +8,7 @@
   import { buildPages } from '/apps/resume.js';
   const site = await fetch('/api/site').then((r) => r.json()).catch(() => fetch('/data/site.json').then((r) => r.json()));
   if (document.fonts && document.fonts.ready) await document.fonts.ready;
-  const pages = buildPages(document.getElementById('host'), site.settings || {});
+  const pages = buildPages(document.getElementById('host'), site.settings || {}, { compact: !new URLSearchParams(location.search).has('screen') });
   document.title = 'pages:' + pages.length;
   window.__cvReady = true;
 </script></body></html>

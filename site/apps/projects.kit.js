@@ -392,7 +392,7 @@ export function visibleProjects(site) {
 
 export function openProject(ctx, p) {
   const t = detectType(p);
-  if (t === 'video') ctx.openApp('media', { projectId: p.id });
+  if (t === 'video') ctx.openApp('media', { projectId: p.id }, { maximized: true }); // videos open filling the tab
   else if (t === 'image') ctx.openApp('media', { projectId: p.id, mode: 'image' });
   else ctx.openApp('browser', { projectId: p.id });
 }

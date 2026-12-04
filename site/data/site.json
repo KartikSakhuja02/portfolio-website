@@ -4,13 +4,25 @@
   "nickname": "Kayzee",
   "role": "PR & Communications · Content & Social Media · Brand Storytelling",
   "location": "Dundalk, Co. Louth, Ireland",
-  "about": "PR and content graduate (BA Hons Digital Marketing and Public Relations, DkIT) and Vice President of DkIT Students' Union. Former co-founder of two local brands, doubling bookings at Sharpz Studio and growing Canopy Coffee's average daily sales 48% in its second month. Writes press releases and campaign copy, shoots and edits short-form and drone video, and presented research to a national panel in Dublin.",
+  "about": "PR and content graduate (BA Hons Digital Marketing and Public Relations, DkIT) and full-time Vice President for Student Engagement at DkIT Students' Union, representing 7,000 students. Sold 1,000 Freshers' Week tickets across four venues and raised student engagement 22% since July 2026. Plans the campaign, writes the copy, then shoots, edits and colour grades the video. Former co-founder of two local brands, Sharpz Studio and Canopy Coffee.",
   "contactEmail": "mittalkshitiz13@gmail.com",
   "linkedin": "https://www.linkedin.com/in/lefotugrapher",
   "resumePdfUrl": "",
-  "spotifyPlaylist": "https://open.spotify.com/playlist/6rmbRweMbmm9Ne6DOQiwm6"
+  "spotifyPlaylist": "https://open.spotify.com/playlist/6rmbRweMbmm9Ne6DOQiwm6",
+  "featured": "russell-s-saloon-halloween"
  },
  "projects": [
+  {
+   "id": "russell-s-saloon-halloween",
+   "title": "Russell's Saloon Halloween",
+   "category": "Video",
+   "year": "2026",
+   "description": "Shot, Cut and Graded by Kayzee\nCo-Writter Oliver Gormley",
+   "url": "https://kayzee-xp.vercel.app/media/russells-saloon-halloween.mp4",
+   "type": "video",
+   "cover": "https://kayzee-xp.vercel.app/data/covers/russell-s-saloon-halloween.jpg",
+   "visible": true
+  },
   {
    "id": "jp-morgan-x-dkit",
    "title": "JP Morgan x DkIT Business Society",

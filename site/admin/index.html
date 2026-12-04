@@ -130,6 +130,12 @@
               <label>Résumé PDF URL <small>(optional, leave empty to hide the download)</small><input class="xp-input" name="resumePdfUrl" type="url" inputmode="url" placeholder="https://…/cv.pdf"></label>
             </fieldset>
             <fieldset class="groupbox">
+              <legend>When the computer starts</legend>
+              <label>Open by itself <small>(so a visitor has something to watch straight away)</small>
+                <select class="xp-select" id="st-featured" name="featured"></select></label>
+              <p class="hint">A video starts playing in a large window. To open something different for one company, set "Open first" on the Recruiter links tab.</p>
+            </fieldset>
+            <fieldset class="groupbox">
               <legend>Music</legend>
               <label>Spotify playlist <small>(link, spotify: URI, or the embed code from Share → Embed)</small>
                 <input class="xp-input" name="spotifyPlaylist" placeholder="https://open.spotify.com/playlist/…"></label>
@@ -228,7 +234,7 @@
           <label class="paste">Link or embed code
             <textarea class="xp-textarea" name="url" rows="2" required placeholder="https://www.playbook.com/s/kayzeem/…  or  <iframe src=…>"></textarea>
           </label>
-          <p class="hint">Paste a Playbook published page link (Share → Publish) or any embed code.</p>
+          <p class="hint">Paste a Playbook published page link (Share → Publish) or any embed code. For a video, a YouTube or Vimeo link, or a direct link to an .mp4 file, plays in the built-in player and fills the window at any size.</p>
           <p class="detect" id="pd-detect"></p>
           <label>Title<input class="xp-input" name="title" maxlength="140" required></label>
           <div class="grid2">

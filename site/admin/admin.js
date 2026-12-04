@@ -192,6 +192,7 @@ function normalizeLocal(d) {
       about: s.about || '', contactEmail: s.contactEmail || '', linkedin: s.linkedin || '',
       resumePdfUrl: s.resumePdfUrl || '', spotifyPlaylist: s.spotifyPlaylist || '',
       guestbookAuto: s.guestbookAuto === true,
+      featured: s.featured || '',
     },
     projects: (d.projects || []).map((p) => ({
       id: p.id || '', title: p.title || '', category: p.category || '', year: p.year || '', description: p.description || '',
@@ -229,8 +230,22 @@ function fillSettings() {
   const f = $('#settings-form');
   for (const k of SETTINGS_KEYS) f.elements[k].value = site.settings[k] || '';
   $('#gb-auto').checked = site.settings.guestbookAuto === true;
+  fillFeatured();
   spotifyHint();
 }
+// "When the computer starts": which project opens by itself (kept in step with the project list)
+function fillFeatured() {
+  const sel = $('#st-featured');
+  if (!sel || !site) return;
+  const shown = site.projects.filter((p) => p.visible !== false && p.id);
+  if (site.settings.featured && !shown.some((p) => p.id === site.settings.featured)) site.settings.featured = '';
+  sel.innerHTML = '';
+  sel.append(el('option', { value: '' }, 'Nothing: show the Welcome window'));
+  const label = (p) => `${p.title || p.id}${p.type === 'video' ? ' (video)' : p.type === 'image' ? ' (picture)' : ''}`;
+  if (shown.length) sel.append(el('optgroup', { label: 'Open this project by itself' }, shown.map((p) => el('option', { value: p.id }, label(p)))));
+  sel.value = site.settings.featured || '';
+}
+$('#st-featured').addEventListener('change', (e) => { site.settings.featured = e.target.value; markDirty(); });
 function spotifyHint() {
   const v = $('#settings-form').elements.spotifyPlaylist.value.trim();
   const id = spotifyPlaylistId(v);
@@ -263,6 +278,7 @@ function thumbFor(p) {
 }
 
 function renderList() {
+  fillFeatured();
   const ul = $('#plist');
   ul.innerHTML = '';
   $('#plist-empty').hidden = site.projects.length > 0;
