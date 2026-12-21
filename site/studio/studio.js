@@ -18,6 +18,8 @@ let fallbackTimer = 0, toastTimer = 0, lastPointer = null;
 let objects = null;
 let objectFocus = null, flight = 0;
 let depth = null, depthPromise = null;
+let cameraFlight = null;
+const softwareRenderer = document.documentElement.classList.contains('software-renderer');
 function loadDepth() {
   return depthPromise ||= import('./desk-3d.js').then(async module => (depth = await module.createDesk3D())).catch(error => { depthPromise = null; throw error; });
 }
@@ -26,6 +28,30 @@ async function focusObject(id) {
   const target = document.querySelector(`[data-object="${id}"]`);
   if (!target || inside) return false;
   const ticket = ++flight;
+  if (softwareRenderer && ['board','books','notebook','coffee'].includes(id)) {
+    const from = pose();
+    objectFocus = { x: target.offsetLeft + target.offsetWidth / 2, y: target.offsetTop + target.offsetHeight / 2, w: target.offsetWidth, h: target.offsetHeight };
+    const to = pose();
+    const matrix = p => `matrix(${p.scale}, 0, 0, ${p.scale}, ${p.x}, ${p.y})`;
+    const middle = { scale: from.scale * .45 + to.scale * .55, x: from.x * .45 + to.x * .55, y: from.y * .45 + to.y * .55 - innerHeight * .10 };
+    document.body.classList.add('object-focused', 'camera-travelling');
+    camera.style.transition = 'none';
+    camera.style.transform = matrix(to);
+    if (!reduced) {
+      cameraFlight = camera.animate([
+        { transform: matrix(from), offset: 0 },
+        { transform: `perspective(1400px) rotateX(2deg) rotateY(${id === 'books' ? -2 : 2}deg) ${matrix(middle)}`, offset: .58 },
+        { transform: matrix(to), offset: 1 }
+      ], { duration: 950, easing: 'cubic-bezier(.22,.55,.22,1)' });
+      try { await cameraFlight.finished; } catch { return false; }
+      cameraFlight = null;
+    }
+    if (ticket !== flight) return false;
+    camera.style.transition = '';
+    layout();
+    document.body.classList.remove('camera-travelling');
+    return true;
+  }
   if (['board','books','notebook','coffee'].includes(id)) {
     document.body.classList.add('object-focused','camera-travelling');
     try {
@@ -49,7 +75,7 @@ async function focusObject(id) {
   return true;
 }
 function resetObjectFocus() {
-  ++flight; objectFocus = null;
+  ++flight; cameraFlight?.cancel(); cameraFlight = null; camera.style.transition = ''; objectFocus = null;
   depth?.stop();
   document.body.classList.remove('object-focused', 'camera-travelling');
   layout();
@@ -73,8 +99,8 @@ function pose() {
 }
 function layout(pointer = null) {
   const p = pose();
-  const dx = pointer && !inside && !objectFocus && !reduced && !mobile() ? (pointer.x / innerWidth - .5) * -7 : 0;
-  const dy = pointer && !inside && !objectFocus && !reduced && !mobile() ? (pointer.y / innerHeight - .5) * -5 : 0;
+  const dx = pointer && !softwareRenderer && !inside && !objectFocus && !reduced && !mobile() ? (pointer.x / innerWidth - .5) * -7 : 0;
+  const dy = pointer && !softwareRenderer && !inside && !objectFocus && !reduced && !mobile() ? (pointer.y / innerHeight - .5) * -5 : 0;
   camera.style.transform = `matrix(${p.scale}, 0, 0, ${p.scale}, ${p.x + dx}, ${p.y + dy})`;
 }
 layout();
@@ -237,7 +263,9 @@ document.getElementById('room-music-mute').addEventListener('click',()=>frame?.c
 
 // Prewarm the desktop after the photo is visible; never autoplay music.
 const photo = document.querySelector('.room-photo');
-const warm = () => setTimeout(ensureDesktop, 1000);
-if (photo.complete) warm(); else photo.addEventListener('load', warm, { once: true });
+if (!softwareRenderer) {
+  const warm = () => setTimeout(ensureDesktop, 1000);
+  if (photo.complete) warm(); else photo.addEventListener('load', warm, { once: true });
+}
 import { installHiring } from './hiring.js';
 installHiring();

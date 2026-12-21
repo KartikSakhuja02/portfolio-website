@@ -62,7 +62,6 @@
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
 } }
 </script>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" crossorigin>
 </head>
 <body>
   <canvas id="gl" aria-hidden="true"></canvas>
@@ -154,7 +153,20 @@
     </div>
   </noscript>
 
-  <script type="module" src="lib/boot.js"></script>
-  <script type="module" src="main.js" onerror="window.__kzErr && window.__kzErr('module script failed to load')"></script>
+  <script type="module">
+    const q = new URLSearchParams(location.search);
+    let software = false;
+    if (!q.has('force3d') && !q.has('shot')) {
+      try {
+        const gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true, powerPreference: 'high-performance' });
+        const ext = gl?.getExtension('WEBGL_debug_renderer_info');
+        const name = gl && String(ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
+        software = !gl || /swiftshader|llvmpipe|softpipe|software rasterizer/i.test(name);
+        gl?.getExtension('WEBGL_lose_context')?.loseContext();
+      } catch { software = true; }
+    }
+    if (software) import('./fast-desktop.js');
+    else { import('./lib/boot.js'); import('./main.js').catch(e => window.__kzErr?.(e.stack || String(e))); }
+  </script>
 </body>
 </html>

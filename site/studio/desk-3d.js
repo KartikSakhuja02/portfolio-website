@@ -22,7 +22,7 @@ export async function createDesk3D() {
   const renderer=new T.WebGLRenderer({antialias:!software,alpha:true,powerPreference:'high-performance'});
   renderer.setPixelRatio(Math.min(devicePixelRatio,software?0.75:1.75));renderer.outputColorSpace=T.SRGBColorSpace;
   const loader=new T.TextureLoader();
-  const [photo,desktop]=await Promise.all([loader.loadAsync('/studio/kartik-room.png'),loader.loadAsync('/studio/desktop-preview.jpg')]);
+  const [photo,desktop]=await Promise.all([loader.loadAsync('/studio/kartik-room.webp'),loader.loadAsync('/studio/desktop-preview.jpg')]);
   for(const t of [photo,desktop]){t.colorSpace=T.SRGBColorSpace;t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());}
   const scene=new T.Scene(), camera=new T.PerspectiveCamera(40,1,1,5000);
   const geometry=new T.PlaneGeometry(W,H,software?80:280,software?45:160),positions=geometry.attributes.position,uv=geometry.attributes.uv;

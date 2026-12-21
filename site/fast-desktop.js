@@ -1,0 +1,98 @@
+// Software-graphics path: the actual rendered voxel world, with the original
+// XP window styles and app modules. The 3D renderer is never initialized.
+import { iconImg, iconCanvas } from './lib/icons.js';
+import { getSite } from './lib/site.js';
+import * as Sound from './lib/sound.js';
+
+const q = new URLSearchParams(location.search);
+const mobile = innerWidth < 768 || innerWidth / innerHeight < .8;
+const room = q.has('room');
+const design = mobile ? {w:390,h:844,img:'mobile'} : room ? {w:1280,h:694,img:'room'} : {w:1920,h:1080,img:'wide'};
+document.documentElement.className = 'kz-fast' + (mobile ? ' kz-mobile' : '');
+document.title = 'Kartik XP · Portfolio';
+const style = document.createElement('link'); style.rel='stylesheet'; style.href='/fast-desktop.css'; document.head.append(style);
+document.body.insertAdjacentHTML('afterbegin', `<img id="fast-world" src="/media/world-${design.img}.jpg" alt="" aria-hidden="true"><nav id="fast-icons" aria-label="Desktop icons"></nav><div id="fast-windows"></div><div id="fast-start-menu" hidden><div class="fast-start-head">Kartik Sakhuja</div><div class="fast-start-items"></div></div><div id="fast-volume" hidden><label for="fast-volume-slider">Volume</label><input id="fast-volume-slider" type="range" min="0" max="100"></div>`);
+
+const placements = mobile ? [
+  ['music','Soothing Music',48,43,105,150], ['resume','My Resume',235,53,107,151],
+  ['games','Games',51,232,101,140], ['contact','Contact Me',239,227,110,135],
+  ['projects','My Projects',18,409,125,160], ['about','About Me',225,455,114,140],
+  ['recycle','Recycle Bin',44,603,126,135]
+] : room ? [
+  ['music','Soothing Music',255,76,124,128], ['resume','My Resume',820,0,137,177],
+  ['games','Games',1060,0,151,161], ['contact','Contact Me',1103,173,148,120],
+  ['projects','My Projects',172,278,148,152], ['about','About Me',957,405,155,159],
+  ['recycle','Recycle Bin',85,423,215,157]
+] : [
+  ['music','Soothing Music',348,166,156,166], ['resume','My Resume',1211,62,172,234],
+  ['games','Games',1588,80,139,197], ['contact','Contact Me',1638,338,155,142],
+  ['projects','My Projects',205,493,166,220], ['about','About Me',1406,675,154,235],
+  ['recycle','Recycle Bin',219,688,190,275]
+];
+const iconNav = document.getElementById('fast-icons');
+const labels = new Map();
+for (const [id,label,x,y,w,h] of placements) {
+  const b=document.createElement('button'); b.className='fast-icon'+(id==='resume'?' selected':''); b.type='button';
+  b.setAttribute('aria-label',label); b.title=label;
+  Object.assign(b.style,{left:`${x/design.w*100}%`,top:`${y/design.h*100}%`,width:`${w/design.w*100}%`,height:`${h/design.h*100}%`});
+  b.innerHTML=`<span class="fast-label"></span>`; b.querySelector('span').textContent=label;
+  b.addEventListener('click',()=>open(id)); b.addEventListener('dblclick',()=>open(id));
+  iconNav.append(b); labels.set(id,b);
+}
+const layer=document.getElementById('fast-windows');
+const windows=new Map(); let active=null, z=10, cascade=0;
+const bar=document.getElementById('taskbar');
+bar.innerHTML='<button id="start" type="button" aria-haspopup="menu" aria-expanded="false"><span class="sicon"></span><span>start</span></button><div class="tasks" role="list"></div><div class="tray"><span class="tico" data-t="tod"></span><span class="tico" data-t="fx"></span><span class="tico" data-t="net"></span><button class="tico" type="button" data-t="vol" aria-label="Volume"></button><span class="clock fast-clock"></span></div>';
+bar.querySelector('.sicon').append(iconCanvas('sun',2,{shadow:true}));
+for(const [slot,icon] of [['tod','sun'],['fx','fx'],['net','net']])bar.querySelector(`[data-t="${slot}"]`).append(iconCanvas(icon,2,{shadow:false}));
+bar.querySelector('[data-t="vol"]').append(iconCanvas('speaker',2,{shadow:false}));
+const tasks=bar.querySelector('.tasks'), start=bar.querySelector('#start'), menu=document.getElementById('fast-start-menu');
+const names={welcome:'Welcome to Kartik XP',games:'Games',recycle:'Recycle Bin'};
+const startIds=['resume','projects','about','contact','music','games','notepad','paint','recycle'];
+for(const id of startIds){const b=document.createElement('button');b.type='button';b.className='fast-start-item';b.append(iconImg(id,26),document.createTextNode(names[id]||labels.get(id)?.title||id));b.onclick=()=>{menu.hidden=true;open(id)};menu.querySelector('.fast-start-items').append(b)}
+start.onclick=()=>{menu.hidden=!menu.hidden;start.setAttribute('aria-expanded',String(!menu.hidden))};
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#fast-start-menu,#start')) menu.hidden=true;if(!e.target.closest('#fast-volume,.tray [data-t="vol"]')) document.getElementById('fast-volume').hidden=true});
+const clock=bar.querySelector('.clock'); function tick(){clock.textContent=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})} tick();setInterval(tick,30000);
+const volume=document.getElementById('fast-volume'), slider=document.getElementById('fast-volume-slider');
+function syncVolume(){slider.value=String(Math.round(Sound.getVolume()*100));bar.querySelector('[data-t="vol"]').classList.toggle('dim',Sound.isMuted())} Sound.onChange(syncVolume);syncVolume();
+bar.querySelector('[data-t="vol"]').onclick=()=>{volume.hidden=!volume.hidden;syncVolume()};
+slider.oninput=()=>{Sound.setMuted(false);Sound.setVolume(Number(slider.value)/100)};
+
+function activate(win){ if(active&&active!==win) active.el.classList.add('inactive');active=win;win.el.classList.remove('inactive');win.el.style.zIndex=String(++z);for(const w of windows.values())w.task?.classList.toggle('active',w===win&&w.visible); }
+function close(win){if(win.id==='music'){win.visible=false;win.el.hidden=true;win.task?.classList.remove('active');return}win.instance?.unmount?.();win.el.remove();win.task?.remove();windows.delete(win.id);if(active===win)active=null;}
+function makeTask(win){const b=document.createElement('button');b.type='button';b.className='task';b.setAttribute('role','listitem');const ico=document.createElement('span');ico.className='ticon16';ico.append(iconCanvas(win.def.icon||win.id,2,{shadow:true}));const title=document.createElement('span');title.className='tt';title.textContent=win.def.title||win.id;b.append(ico,title);b.onclick=()=>{if(!win.visible){win.visible=true;win.el.hidden=false;activate(win)}else if(active===win){win.visible=false;win.el.hidden=true;b.classList.remove('active')}else activate(win)};tasks.append(b);win.task=b;}
+function drag(win,tb){tb.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('.caps')||mobile)return;activate(win);const rect=win.el.getBoundingClientRect(),dx=e.clientX-rect.left,dy=e.clientY-rect.top;tb.setPointerCapture(e.pointerId);win.el.classList.add('dragging');const move=ev=>{win.el.style.left=Math.max(0,Math.min(innerWidth-80,ev.clientX-dx))+'px';win.el.style.top=Math.max(0,Math.min(innerHeight-75,ev.clientY-dy))+'px'};const up=()=>{tb.removeEventListener('pointermove',move);win.el.classList.remove('dragging')};tb.addEventListener('pointermove',move);tb.addEventListener('pointerup',up,{once:true});tb.addEventListener('pointercancel',up,{once:true})})}
+const loadedCSS=new Set();
+function loadCSS(id){if(loadedCSS.has(id))return;loadedCSS.add(id);const l=document.createElement('link');l.rel='stylesheet';l.href=`/apps/${id}.css`;document.head.append(l)}
+function welcomeDef(){return {id:'welcome',title:'Welcome to Kartik XP',icon:'about',size:[460,193],dialog:true,mount(root,ctx){root.innerHTML='<div class="body"><div class="msg"><span class="bigicon"></span><div class="msgtext"><p class="lead">Hi, I’m Kartik — I build AI, full-stack &amp; cloud projects.<br>Want to see my résumé?</p><p class="role"><b>Kartik Sakhuja</b> ("Kartik")<br>AI &amp; Computer Vision · Full-Stack Development · Cloud &amp; Data</p></div></div><div class="row"><label class="chk" role="checkbox" tabindex="0"><span class="box"></span>Show this at startup</label><div class="btns"><button class="xpbtn default">Open résumé</button><button class="xpbtn">Show me projects</button></div></div></div>';root.querySelector('.bigicon').append(iconCanvas('resume',3,{shadow:true,bevel:true}));const chk=root.querySelector('.chk');function sync(){chk.classList.toggle('off',localStorage.getItem('kz.welcome')==='0')}sync();chk.onclick=()=>{localStorage.setItem('kz.welcome',localStorage.getItem('kz.welcome')==='0'?'1':'0');sync()};const bs=root.querySelectorAll('.xpbtn');bs[0].onclick=()=>ctx.openApp('resume');bs[1].onclick=()=>ctx.openApp('projects');return {}}}}
+function gamesDef(){return {id:'games',title:'Games',icon:'games',size:[470,350],mount(root,ctx){root.classList.add('kz-explorer');const ids=['mines','solitaire','pinball','snake','reversi','typer','inbox'];const names=['Mines','Solitaire','Pinball','Snake','Reversi','Type Racer','Inbox'];const view=document.createElement('div');view.className='kz-ex-view';ids.forEach((id,i)=>{const b=document.createElement('button');b.className='kz-ex-item';b.append(iconImg(id,40),document.createTextNode(names[i]));b.onclick=()=>ctx.openApp(id);view.append(b)});root.append(view);return {}}}}
+async function open(id,args=null){
+  if(id==='bin')id='recycle';
+  const old=windows.get(id);if(old){old.visible=true;old.el.hidden=false;activate(old);return old}
+  let def;
+  try { def=id==='welcome'?welcomeDef():id==='games'?gamesDef():(await import(`./apps/${id}.js`)).default; if(!def||typeof def.mount!=='function')throw Error('Program unavailable'); if(id!=='welcome'&&id!=='games'&&def.css!==false)loadCSS(id); }
+  catch(e){console.error(e);return null}
+  const win={id,def,args,visible:true,instance:null,task:null};
+  const el=document.createElement('div');el.className='fast-window kz-win'+(def.dialog?' dialog':'');el.setAttribute('role','dialog');el.setAttribute('aria-label',def.title||id);
+  const [cw,ch]=def.size==='auto'?[460,160]:Array.isArray(def.size)?def.size:[480,360];
+  const w=Math.min(cw+8,innerWidth-16),h=Math.min(ch+38,innerHeight-54),off=(cascade++%6)*23;
+  Object.assign(el.style,{width:w+'px',height:h+'px',left:Math.max(4,Math.round((innerWidth-w)/2-30+off))+'px',top:Math.max(4,Math.round((innerHeight-40-h)/2-25+off))+'px'});
+  el.innerHTML='<div class="xpwin kz-face"><div class="titlebar"><span class="ticon"></span><span class="title"></span><div class="caps"><button class="cap min" aria-label="Minimise" title="Minimise"></button><button class="cap max" aria-label="Maximise" title="Maximise"></button><button class="cap close" aria-label="Close" title="Close"></button></div></div><div class="kz-client"><div class="app-root"></div></div></div>';
+  el.querySelector('.app-root').classList.add('app-'+id);
+  el.querySelector('.ticon').append(iconImg(def.icon||id,18));const title=el.querySelector('.title');title.textContent=def.title||id;
+  win.el=el;win.root=el.querySelector('.app-root');win.max=false;layer.append(el);windows.set(id,win);makeTask(win);activate(win);drag(win,el.querySelector('.titlebar'));
+  el.addEventListener('pointerdown',()=>activate(win));
+  el.querySelector('.cap.close').onclick=()=>close(win);
+  el.querySelector('.cap.min').onclick=()=>{win.visible=false;el.hidden=true;win.task?.classList.remove('active')};
+  function maximize(){if(!win.max){win.prev={left:el.style.left,top:el.style.top,width:el.style.width,height:el.style.height};Object.assign(el.style,{left:'4px',top:'4px',width:'calc(100vw - 8px)',height:'calc(100vh - 48px)'});win.max=true}else{Object.assign(el.style,win.prev);win.max=false}win.instance?.onResize?.(el.clientWidth-8,el.clientHeight-38)}
+  el.querySelector('.cap.max').onclick=maximize;el.querySelector('.titlebar').ondblclick=e=>{if(!e.target.closest('.caps'))maximize()};
+  const ctx={args,openApp:(app,a)=>open(app,a),setTitle:t=>{title.textContent=t;win.task.querySelector('.tt').textContent=t},close:()=>close(win),toggleMaximize:maximize,isMaximized:()=>win.max,setStatus:s=>{if(!win.status){win.status=document.createElement('div');win.status.className='xp-statusbar kz-status';win.status.innerHTML='<span class="xp-status-cell"></span>';el.querySelector('.kz-face').append(win.status)}win.status.firstChild.textContent=s},site:getSite(),icon:(key,px=16)=>iconImg(key,px),sound:name=>Sound.play(name),isMobile:mobile,shield:()=>{},resize:(ww,hh)=>{if(!win.max&&!mobile){el.style.width=Math.min(innerWidth-16,ww+8)+'px';el.style.height=Math.min(innerHeight-54,hh+38)+'px'}}};
+  try{win.instance=await def.mount(win.root,ctx)||{};win.instance?.onResize?.(el.clientWidth-8,el.clientHeight-38)}catch(e){console.error(e);win.root.textContent='This program could not open.'}
+  return win;
+}
+addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent||!e.data)return;if(e.data.kz==='open')open(e.data.id,e.data.args);if(e.data.kz==='music-control'){if(e.data.command==='mute')Sound.setMuted(!Sound.isMuted());else window.dispatchEvent(new CustomEvent('kz-music-command',{detail:e.data.command}))}});
+addEventListener('kz-poweroff',()=>{for(const w of windows.values()){w.instance?.unmount?.()}windows.clear()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){menu.hidden=true;volume.hidden=true}});
+const initial=q.get('open');if(initial)open(initial);else if(localStorage.getItem('kz.welcome')!=='0')open('welcome');
+window.__kzReady=true;
+if(parent!==window)parent.postMessage({kz:'ready'},location.origin);

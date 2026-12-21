@@ -32,6 +32,15 @@ body.object-focused #room-header > * { pointer-events: none; }
 .constellation-sky.complete { box-shadow: inset 0 0 35px #090f21, 0 0 25px #e4c48c33; }
 @media (max-width: 680px) { .constellation-layout { grid-template-columns: 1fr; gap: 10px; } .constellation-sky { min-height: 290px; } .star-name { font-size: 8px; } }
 @media (prefers-reduced-motion: reduce) { body.object-focused #camera { transition: none; } #object-dialog[open], #constellation span { animation: none; } .constellation-star .star-spark, .constellation-sky line { transition: none; } }
+.software-renderer .room-photo { filter: none; }
+.software-renderer #camera::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: #090c18; opacity: calc(var(--software-shade, .055) + var(--night-dim, 0) + var(--fairy-dim, 0)); transition: opacity .25s; }
+.software-renderer #screen { z-index: 3; }
+.software-renderer body.night { --night-dim: .12; }
+.software-renderer body.fairies-off { --fairy-dim: .06; }
+.software-renderer #lamp-pool { mix-blend-mode: normal; }
+.software-renderer #lamp-emitter ellipse { filter: none; }
+.software-renderer #coffee-steam i, .software-renderer #board-led, .software-renderer #constellation span { animation: none; }
+.software-renderer #room-music, .software-renderer dialog::backdrop { backdrop-filter: none; }
 .room-photo { filter: brightness(calc(var(--photo-light) * var(--night-light) * var(--fairy-ambient))) saturate(.94); transition: filter .25s; }
 #room-header { pointer-events: none; }
 #room-header > * { pointer-events: auto; }

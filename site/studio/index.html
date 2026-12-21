@@ -3,6 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    // Keep the photographic room responsive when Chrome uses software graphics.
+    try {
+      const gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true, powerPreference: 'high-performance' });
+      const ext = gl?.getExtension('WEBGL_debug_renderer_info');
+      const name = gl && String(ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
+      if (!gl || /swiftshader|llvmpipe|softpipe|software rasterizer/i.test(name)) document.documentElement.classList.add('software-renderer');
+      gl?.getExtension('WEBGL_lose_context')?.loseContext();
+    } catch { document.documentElement.classList.add('software-renderer'); }
+    if (document.documentElement.classList.contains('software-renderer')) {
+      const preview = document.createElement('link'); preview.rel = 'prefetch'; preview.href = '/media/world-room.jpg'; document.head.append(preview);
+    }
+  </script>
   <title>Kartik Sakhuja · Come on in</title>
   <meta name="description" content="Step into Kartik Sakhuja's cozy workspace. Explore AI, computer vision, full-stack and cloud projects on an interactive laptop.">
   <meta name="author" content="Kartik Sakhuja">
@@ -12,7 +25,7 @@
   <meta property="og:description" content="A cozy workspace, an open laptop, and a portfolio to explore.">
   <meta property="og:image" content="/studio/kartik-room.png">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%238b501f'/%3E%3Ctext x='8' y='11' text-anchor='middle' font-size='9' fill='%23fff3d9'%3EKS%3C/text%3E%3C/svg%3E">
-  <link rel="preload" href="/studio/kartik-room.png" as="image" fetchpriority="high">
+  <link rel="preload" href="/studio/kartik-room.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="/studio/studio.css">
   <link rel="stylesheet" href="/studio/objects.css">
   <link rel="stylesheet" href="/studio/depth.css">
@@ -22,7 +35,7 @@
   <div class="backdrop" aria-hidden="true"></div>
   <main id="room" aria-label="Kartik's workspace">
     <div id="camera">
-      <img class="room-photo" src="/studio/kartik-room.png" alt="A cozy evening workspace inspired by Kartik's laptop and ring lamp, with fairy lights, plants and a dusk window" width="1672" height="941" fetchpriority="high">
+      <img class="room-photo" src="/studio/kartik-room.webp" alt="A cozy evening workspace inspired by Kartik's laptop and ring lamp, with fairy lights, plants and a dusk window" width="1672" height="941" fetchpriority="high">
       <div id="screen">
         <img id="desktop-preview" src="/studio/desktop-preview.jpg" alt="" aria-hidden="true">
         <div id="screen-light" aria-hidden="true"></div>
