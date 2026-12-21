@@ -2,29 +2,38 @@
 html.kz-fast, html.kz-fast body { background: #2265bd; }
 .kz-fast #gl, .kz-fast #fx, .kz-fast #grain, .kz-fast #crt,
 .kz-fast #css3d-labels, .kz-fast #css3d, .kz-fast .kz-screen { display: none !important; }
+.kz-fast.kz-fast-booting #kz-boot { display: flex !important; z-index: 30; }
 .kz-fast #taskbar { display: flex; }
 #fast-world { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: fill; }
 #fast-icons { position: fixed; inset: 0; z-index: 1; }
 .fast-icon { position: absolute; padding: 0; border: 0; background: transparent; cursor: pointer; }
 .fast-icon:focus-visible { outline: 2px dotted #fff; outline-offset: 2px; }
+.fast-icon::after { content: ''; position: absolute; inset: 4px 6px 22px; border-radius: 40%; box-shadow: 0 0 24px 10px #d9ecff55; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.fast-icon:hover::after, .fast-icon:focus-visible::after { opacity: 1; }
 .fast-icon:hover .fast-label, .fast-icon:focus-visible .fast-label { background: rgba(47,98,201,.48); }
 .fast-icon.selected .fast-label { background: #2f62c9; border: 1px dotted rgba(255,255,255,.7); text-shadow: none; }
-.fast-label { position: absolute; left: 50%; transform: translateX(-50%); bottom: 0; font: 16px/1.2 Tahoma,Verdana,sans-serif; white-space: nowrap; color: white; padding: 1px 5px 2px; text-shadow: 1px 1px 0 #000, 0 0 2px #000, 0 0 5px #000; }
+.fast-label { position: absolute; left: 50%; transform: translateX(-50%); bottom: 0; font: 16px/1.2 Tahoma,Verdana,sans-serif; white-space: nowrap; color: white; padding: 1px 5px 2px; text-shadow: 1px 1px 0 #000, 0 0 2px #000, 0 0 5px #000; transition: transform .2s; }
+.fast-icon:hover .fast-label, .fast-icon:focus-visible .fast-label { transform: translateX(-50%) translateY(-2px) scale(1.06); }
 #fast-windows { position: fixed; inset: 0 0 40px; z-index: 4; pointer-events: none; }
-.fast-window { position: absolute; pointer-events: auto; padding: 0; border: 0; border-radius: 8px 8px 1px 1px; box-shadow: 0 12px 36px rgba(0,15,70,.38); }
+.fast-window { position: absolute; pointer-events: auto; padding: 0; border: 0; border-radius: 8px 8px 1px 1px; box-shadow: 0 12px 36px rgba(0,15,70,.38); animation: fast-window-open .3s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes fast-window-open { from { opacity: 0; transform: perspective(850px) translateY(20px) rotateX(7deg) scale(.9); } to { opacity: 1; transform: perspective(850px) translateY(0) rotateX(0) scale(1); } }
 .fast-window .kz-face { width: 100%; height: 100%; }
 .fast-window[hidden] { display: none; }
 .fast-window .kz-client > .app-root { overflow: auto; }
 .fast-window.dragging { box-shadow: 0 16px 42px rgba(0,15,70,.42); }
 #fast-start-menu { position: fixed; left: 3px; bottom: 40px; z-index: 8; width: min(320px,95vw); padding: 7px; border: 3px solid #1250c9; border-radius: 7px 7px 0 0; background: #f5f2e8; box-shadow: 2px -7px 25px #17295a77; }
-#fast-start-menu[hidden], #fast-volume[hidden] { display: none; }
+#fast-start-menu[hidden], #fast-volume[hidden], #fast-tod[hidden] { display: none; }
 .fast-start-head { background: linear-gradient(90deg,#1249ac,#488df4); color: white; font: bold 17px Tahoma,sans-serif; padding: 10px; }
 .fast-start-item { width: 100%; display: flex; align-items: center; gap: 10px; border: 0; background: none; padding: 6px 10px; text-align: left; font: 13px Tahoma,sans-serif; cursor: pointer; }
 .fast-start-item:hover { background: #2f62c9; color: white; }
 .fast-start-item img { width: 26px; }
 #fast-volume { position: fixed; right: 40px; bottom: 44px; z-index: 8; background: #ece9d8; border: 2px solid #245edc; padding: 12px; box-shadow: 0 5px 14px #17295a88; font: 12px Tahoma,sans-serif; }
 #fast-volume input { display: block; width: 160px; }
+#fast-tod { position: fixed; right: 108px; bottom: 44px; z-index: 8; min-width: 138px; padding: 10px 12px; border: 2px solid #245edc; background: #ece9d8; box-shadow: 0 5px 14px #17295a88; font: 12px Tahoma,sans-serif; }
+#fast-tod strong, #fast-tod label { display: block; margin-bottom: 5px; }
+#fast-tod input { accent-color: #245edc; }
 .fast-clock { white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .fast-window { animation: none; } .fast-icon::after, .fast-label { transition: none; } }
 @media (max-width: 700px) {
   .fast-label { font-size: 13px; }
   .fast-window:not(.dialog) { left: 4px !important; top: 4px !important; width: calc(100vw - 8px) !important; height: calc(100vh - 48px) !important; }

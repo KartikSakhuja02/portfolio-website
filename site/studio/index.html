@@ -12,9 +12,6 @@
       if (!gl || /swiftshader|llvmpipe|softpipe|software rasterizer/i.test(name)) document.documentElement.classList.add('software-renderer');
       gl?.getExtension('WEBGL_lose_context')?.loseContext();
     } catch { document.documentElement.classList.add('software-renderer'); }
-    if (document.documentElement.classList.contains('software-renderer')) {
-      const preview = document.createElement('link'); preview.rel = 'prefetch'; preview.href = '/media/world-room.jpg'; document.head.append(preview);
-    }
   </script>
   <title>Kartik Sakhuja · Come on in</title>
   <meta name="description" content="Step into Kartik Sakhuja's cozy workspace. Explore AI, computer vision, full-stack and cloud projects on an interactive laptop.">

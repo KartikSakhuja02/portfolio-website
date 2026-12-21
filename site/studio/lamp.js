@@ -32,7 +32,6 @@ export function installLamp({ discover, onChange }) {
     root.style.setProperty('--lamp-rgb', MODES[mode].rgb);
     root.style.setProperty('--lamp-level', on ? brightness : 0);
     root.style.setProperty('--photo-light', on ? .66 + brightness * .38 : .58);
-    root.style.setProperty('--software-shade', String(1 - (on ? .66 + brightness * .38 : .58)));
     root.style.setProperty('--lamp-meter', `${on ? pct : 0}%`);
     colour.textContent = MODES[mode].name;
     level.textContent = on ? `${pct}%` : 'OFF';

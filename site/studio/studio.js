@@ -20,6 +20,19 @@ let objectFocus = null, flight = 0;
 let depth = null, depthPromise = null;
 let cameraFlight = null;
 const softwareRenderer = document.documentElement.classList.contains('software-renderer');
+let motionLayer = null;
+if (softwareRenderer) {
+  motionLayer = document.createElement('div');
+  motionLayer.id = 'room-motion-layer';
+  for (const id of ['coffee-steam', 'board-led', 'constellation']) motionLayer.append(document.getElementById(id));
+  document.getElementById('room').append(motionLayer);
+  const steam = document.getElementById('coffee-steam');
+  const sprite = document.createElement('img');
+  sprite.src = '/studio/coffee-steam.webp';
+  sprite.alt = '';
+  sprite.className = 'steam-animation';
+  steam.replaceChildren(sprite);
+}
 function loadDepth() {
   return depthPromise ||= import('./desk-3d.js').then(async module => (depth = await module.createDesk3D())).catch(error => { depthPromise = null; throw error; });
 }
@@ -28,6 +41,8 @@ async function focusObject(id) {
   const target = document.querySelector(`[data-object="${id}"]`);
   if (!target || inside) return false;
   const ticket = ++flight;
+  // On a software renderer, move the actual room photograph along the same
+  // upward camera arc. It keeps the room moving smoothly without WebGL stalls.
   if (softwareRenderer && ['board','books','notebook','coffee'].includes(id)) {
     const from = pose();
     objectFocus = { x: target.offsetLeft + target.offsetWidth / 2, y: target.offsetTop + target.offsetHeight / 2, w: target.offsetWidth, h: target.offsetHeight };
@@ -36,18 +51,23 @@ async function focusObject(id) {
     const middle = { scale: from.scale * .45 + to.scale * .55, x: from.x * .45 + to.x * .55, y: from.y * .45 + to.y * .55 - innerHeight * .10 };
     document.body.classList.add('object-focused', 'camera-travelling');
     camera.style.transition = 'none';
+    motionLayer.style.transition = 'none';
     camera.style.transform = matrix(to);
+    motionLayer.style.transform = matrix(to);
     if (!reduced) {
-      cameraFlight = camera.animate([
+      const frames = [
         { transform: matrix(from), offset: 0 },
         { transform: `perspective(1400px) rotateX(2deg) rotateY(${id === 'books' ? -2 : 2}deg) ${matrix(middle)}`, offset: .58 },
         { transform: matrix(to), offset: 1 }
-      ], { duration: 950, easing: 'cubic-bezier(.22,.55,.22,1)' });
-      try { await cameraFlight.finished; } catch { return false; }
+      ];
+      const options = { duration: 950, easing: 'cubic-bezier(.22,.55,.22,1)' };
+      cameraFlight = [camera.animate(frames, options), motionLayer.animate(frames, options)];
+      try { await Promise.all(cameraFlight.map(animation => animation.finished)); } catch { return false; }
       cameraFlight = null;
     }
     if (ticket !== flight) return false;
     camera.style.transition = '';
+    motionLayer.style.transition = '';
     layout();
     document.body.classList.remove('camera-travelling');
     return true;
@@ -75,7 +95,7 @@ async function focusObject(id) {
   return true;
 }
 function resetObjectFocus() {
-  ++flight; cameraFlight?.cancel(); cameraFlight = null; camera.style.transition = ''; objectFocus = null;
+  ++flight; cameraFlight?.forEach(animation => animation.cancel()); cameraFlight = null; camera.style.transition = ''; if (motionLayer) motionLayer.style.transition = ''; objectFocus = null;
   depth?.stop();
   document.body.classList.remove('object-focused', 'camera-travelling');
   layout();
@@ -102,6 +122,7 @@ function layout(pointer = null) {
   const dx = pointer && !softwareRenderer && !inside && !objectFocus && !reduced && !mobile() ? (pointer.x / innerWidth - .5) * -7 : 0;
   const dy = pointer && !softwareRenderer && !inside && !objectFocus && !reduced && !mobile() ? (pointer.y / innerHeight - .5) * -5 : 0;
   camera.style.transform = `matrix(${p.scale}, 0, 0, ${p.scale}, ${p.x + dx}, ${p.y + dy})`;
+  if (motionLayer) motionLayer.style.transform = camera.style.transform;
 }
 layout();
 addEventListener('resize', () => { layout(); objects?.updateVisibility(); });
@@ -155,6 +176,7 @@ function enter(target = null) {
   if (!powered) { toast('The laptop is off. Press its power button to start it.'); document.getElementById('laptop-power').focus({preventScroll:true}); return; }
   resetObjectFocus();
   if (target) pending = target;
+  if (softwareRenderer && !frame) startupSoundPending = true;
   ensureDesktop();
   dialog.close();
   inside = true;
@@ -266,6 +288,17 @@ const photo = document.querySelector('.room-photo');
 if (!softwareRenderer) {
   const warm = () => setTimeout(ensureDesktop, 1000);
   if (photo.complete) warm(); else photo.addEventListener('load', warm, { once: true });
+} else {
+  const warmVideo = () => setTimeout(() => {
+    let tod = 'day';
+    try { const saved = localStorage.getItem('kz.tod'); if (saved === 'sunset' || saved === 'night') tod = saved; } catch {}
+    const link = document.createElement('link');
+    link.rel = 'prefetch';
+    link.as = 'video';
+    link.href = `/media/world-room${tod === 'day' ? '' : '-' + tod}.webm`;
+    document.head.append(link);
+  }, 1200);
+  if (photo.complete) warmVideo(); else photo.addEventListener('load', warmVideo, { once: true });
 }
 import { installHiring } from './hiring.js';
 installHiring();

@@ -9,6 +9,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid #f4c78d; outline-offs
 .backdrop { position: fixed; inset: -30px; background: #1b100b url('/studio/kartik-room.webp') center / cover no-repeat; filter: blur(24px) brightness(.45); }
 #room { position: fixed; inset: 0; overflow: hidden; }
 #camera { position: absolute; left: 0; top: 0; width: 1672px; height: 941px; transform-origin: 0 0; will-change: transform; transition: transform 1.65s cubic-bezier(.65, 0, .22, 1), filter 1s; }
+#room-motion-layer { position: absolute; left: 0; top: 0; width: 1672px; height: 941px; transform-origin: 0 0; z-index: 1; pointer-events: none; transition: transform 1.65s cubic-bezier(.65, 0, .22, 1); }
+.software-renderer #room-motion-layer #constellation { pointer-events: auto; }
+.software-renderer body.camera-travelling #room-motion-layer #constellation { pointer-events: none; }
 .room-photo { display: block; width: 100%; height: 100%; }
 #screen { position: absolute; left: 548px; top: 244px; width: 570px; height: 309px; overflow: hidden; background: #071020; border-radius: 1px; box-shadow: 0 0 12px #679cf526; }
 #desktop-preview, #screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
@@ -93,4 +96,3 @@ dialog h1 { margin: 0; font-size: 32px; letter-spacing: -.04em; }
 @media (prefers-reduced-motion: reduce) { #camera, #screen iframe, #toast { transition: none; } }
 .software-renderer .backdrop { background: #1b100b; filter: none; }
 .software-renderer .glass-button { backdrop-filter: none; }
-.software-renderer #camera { will-change: auto; }
