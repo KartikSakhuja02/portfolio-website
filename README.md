@@ -24,6 +24,8 @@ npm run dev
 
 The local admin password defaults to `kartik-dev`. Set `ADMIN_PASSWORD` and `SESSION_SECRET` in `site/.env.local` to override it. Local edits are saved on disk.
 
+The laptop always shows the original 3D desktop. In Chrome, enable **Use graphics acceleration when available** at `chrome://settings/system` and relaunch Chrome if the desktop runs slowly. The hidden desktop pauses rendering while visitors are in the room.
+
 ## Deploy on AWS
 
 See [AWS-DEPLOY.md](AWS-DEPLOY.md) for the initial EC2, GoDaddy DNS and HTTPS setup, and [GITHUB-DEPLOY.md](GITHUB-DEPLOY.md) for automatic updates from this repository. The production entry point is `npm start` from `site/`. It requires a strong `ADMIN_PASSWORD`, a persistent `SESSION_SECRET`, and `SITE_DATA_DIR` pointing outside the public site directory. The local development password is rejected in production.
