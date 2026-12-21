@@ -37,35 +37,11 @@ If a push does not appear, check that `git push origin main` succeeded, the new 
 
 ## One-time timer setup on EC2
 
-These commands use the existing `ubuntu` service account and preserve the current `/home/ubuntu/kartik-xp/site` directory as the first rollback release. They are needed only when moving a new EC2 instance from manual SCP deployment to GitHub deployment. Upload `deploy/watch-github.sh` to `/home/ubuntu/kartik-xp/watch-github.sh`, then on EC2:
+These commands use the existing `ubuntu` service account and preserve the current `/home/ubuntu/kartik-xp/site` directory as the first rollback release. They are needed only when moving a new EC2 instance from manual SCP deployment to GitHub deployment. From PowerShell, upload the three files in `deploy/` with `scp -i YOUR_KEY deploy/watch-github.sh deploy/kartik-xp-github.service deploy/kartik-xp-github.timer ubuntu@YOUR_PUBLIC_IP:~/kartik-xp/`. Then on EC2:
 
 ```bash
-sudo tee /etc/systemd/system/kartik-xp-github.service >/dev/null <<'EOF'
-[Unit]
-Description=Check Kartik portfolio GitHub for updates
-After=network-online.target
-Wants=network-online.target
-
-[Service]
-Type=oneshot
-User=ubuntu
-Group=ubuntu
-ExecStart=/usr/bin/bash /home/ubuntu/kartik-xp/watch-github.sh
-EOF
-
-sudo tee /etc/systemd/system/kartik-xp-github.timer >/dev/null <<'EOF'
-[Unit]
-Description=Deploy new Kartik portfolio commits
-
-[Timer]
-OnBootSec=30s
-OnUnitActiveSec=60s
-Unit=kartik-xp-github.service
-
-[Install]
-WantedBy=timers.target
-EOF
-
+sudo install -m 644 ~/kartik-xp/kartik-xp-github.service /etc/systemd/system/
+sudo install -m 644 ~/kartik-xp/kartik-xp-github.timer /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl enable --now kartik-xp-github.timer
 sudo systemctl start kartik-xp-github.service

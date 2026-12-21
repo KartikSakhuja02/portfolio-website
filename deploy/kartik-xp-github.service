@@ -1,0 +1,10 @@
+[Unit]
+Description=Check Kartik portfolio GitHub for updates
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+Group=ubuntu
+ExecStart=/usr/bin/bash /home/ubuntu/kartik-xp/watch-github.sh
