@@ -1,16 +1,17 @@
-// Pinball: "Press Run" PR-campaign table for Kayzee XP.
+// Pinball: "Press Run" PR-campaign table for Kartik XP.
 // Three.js r187 renderer + a custom 2D physics solver on the table plane (fixed 1/1200 s substeps,
 // distance-based capsule collisions, moving flippers with angular-velocity transfer).
 // Table space: x 0..10 (left to right), y 0..21 (drain to top). Three space: X = x - 5, Z = 10.5 - y, Y up.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import * as Sound from '../lib/sound.js';
 
 // ------------------------------------------------------------------ constants
 const TW = 10, TL = 21, BR = 0.3, LANE_X = 9.1, BALL_X = (LANE_X + 0.07 + 9.9) / 2, MID = LANE_X / 2;
 const G = 28, STEP = 1 / 1200, VMAX = 58;
 const FL_LEN = 1.72, FL_RB = 0.24, FL_RT = 0.12, FL_REST = -0.52, FL_UP = 0.46, FL_WUP = 26, FL_WDN = 17;
 const SAVE_SECS = 10;
-const LS_HI = 'kayzee-pinball-hi', LS_SND = 'kayzee-pinball-sound';
+const LS_HI = 'kartik-pinball-hi', LS_SND = 'kartik-pinball-sound';
 const DEG = Math.PI / 180;
 
 // 5x7 dot font (original glyph set) used by the dot-matrix panel and the playfield art
@@ -523,11 +524,13 @@ export default {
     let soundOn = lsGet(LS_SND, true) !== false;
 
     // ---------------------------------------------------------------- sound: tiny synth blips, created on first gesture
-    let ac = null;
+    let ac = null, volumeGain = null;
+    const syncVolume = () => { if(volumeGain) volumeGain.gain.setTargetAtTime(Sound.isMuted()?0:Sound.getVolume(),ac.currentTime,.015); };
+    const offVolume = Sound.onChange(syncVolume);
     function blip(type) {
       if (!soundOn || !focused) return;
       try {
-        if (!ac) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; ac = new AC(); }
+        if (!ac) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; ac = new AC(); volumeGain=ac.createGain();volumeGain.connect(ac.destination);syncVolume(); }
         if (ac.state === 'suspended') ac.resume();
         const t = ac.currentTime, o = ac.createOscillator(), gn = ac.createGain();
         const P = { bump: [520, 180, 0.09, 'square', 0.05], flip: [140, 60, 0.05, 'triangle', 0.08], sling: [380, 120, 0.06, 'square', 0.04], target: [880, 660, 0.08, 'square', 0.045],
@@ -535,7 +538,7 @@ export default {
         if (!P) return;
         o.type = P[3]; o.frequency.setValueAtTime(P[0], t); o.frequency.exponentialRampToValueAtTime(P[1], t + P[2]);
         gn.gain.setValueAtTime(P[4], t); gn.gain.exponentialRampToValueAtTime(0.0001, t + P[2]);
-        o.connect(gn).connect(ac.destination); o.start(t); o.stop(t + P[2] + 0.02);
+        o.connect(gn).connect(volumeGain); o.start(t); o.stop(t + P[2] + 0.02);
       } catch { /* audio blocked */ }
     }
 
@@ -953,7 +956,7 @@ export default {
         <tr><td>Right flipper</td><td><kbd>/</kbd> <kbd>Right Shift</kbd> <kbd>→</kbd></td></tr><tr><td>Plunger</td><td>hold <kbd>Space</kbd> or <kbd>↓</kbd>, release</td></tr>
         <tr><td>Pause</td><td><kbd>P</kbd></td></tr><tr><td>New game</td><td><kbd>F2</kbd></td></tr><tr><td>Touch</td><td>tap left / right half; swipe down to plunge</td></tr></table>
         <p>Drop all five <b>P-R-E-S-S</b> targets to raise the multiplier. Loop the left orbit for coverage; light it from an inlane for a super orbit.</p>`);
-      else if (a === 'about') dialog('About Pinball', `<p><b>Pinball: Press Run</b>, a PR-campaign table for Kayzee XP.</p><p>Original table, art and physics. A fan homage to classic desktop pinball; not affiliated with any operating-system vendor.</p>`);
+      else if (a === 'about') dialog('About Pinball', `<p><b>Pinball: Press Run</b>, a PR-campaign table for Kartik XP.</p><p>Original table, art and physics. A fan homage to classic desktop pinball; not affiliated with any operating-system vendor.</p>`);
     }
     function dialog(title, html) {
       setPaused(true);
@@ -990,6 +993,7 @@ export default {
       onFocus() { focused = true; dmd.force(); kick(); },
       onBlur() { focused = false; setMenu(null); if (g.state !== 'attract' && g.state !== 'over') setPaused(true); else renderOnce(); },
       unmount() {
+        offVolume();
         disposed = true; cancelAnimationFrame(raf); raf = 0;
         ro.disconnect();
         window.removeEventListener('keydown', onKeyDown); window.removeEventListener('keyup', onKeyUp);

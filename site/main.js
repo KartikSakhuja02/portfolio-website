@@ -1,4 +1,4 @@
-// Kayzee XP — core. WebGL world + CSS3D windows/labels + WebGL front layer (window slabs + 3D cursor), one camera.
+// Kartik XP — core. WebGL world + CSS3D windows/labels + WebGL front layer (window slabs + 3D cursor), one camera.
 // The world (sky, clouds, hill, grass, light rig, post) is the locked hero look: do not restyle it here.
 import * as THREE from 'three';
 import { CSS3DRenderer, CSS3DObject } from 'three/addons/renderers/CSS3DRenderer.js';
@@ -73,9 +73,14 @@ function worldToScreen(v) { const p = v.clone().project(camera); return { x: (p.
 
 // ------------------------------------------------------------------ main WebGL world renderer
 const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: false, preserveDrawingBuffer: SHOT, powerPreference: 'high-performance' });
+const gl = renderer.getContext();
+const debugRenderer = gl.getExtension('WEBGL_debug_renderer_info');
+const rendererName = String(debugRenderer ? gl.getParameter(debugRenderer.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
+const SOFTWARE_GL = !SHOT && /swiftshader|llvmpipe|softpipe|software rasterizer/i.test(rendererName);
+if (SOFTWARE_GL) { DPR = Math.min(DPR, 0.7); document.documentElement.classList.add('kz-lite'); }
 renderer.setPixelRatio(DPR);
 renderer.setSize(VW, VH);
-renderer.shadowMap.enabled = true;
+renderer.shadowMap.enabled = !SOFTWARE_GL;
 renderer.shadowMap.type = THREE.PCFShadowMap; // r187: PCFSoft was folded into PCF + radius
 renderer.shadowMap.autoUpdate = false;        // re-rendered only when a caster moves (see markShadow)
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -104,7 +109,7 @@ function makeSun(target, extent, mapSize, radius) {
   l.shadow.normalBias = 1.0;
   return l;
 }
-const sun = makeSun(new THREE.Vector3(-60, -160, -650), 1900, 4096, 3);
+const sun = makeSun(new THREE.Vector3(-60, -160, -650), 1900, SOFTWARE_GL ? 1024 : 4096, 3);
 sun.shadow.camera.layers.set(LAYER_SHADOW); // only the cheap shadow proxies are drawn into the shadow map
 scene.add(sun, sun.target);
 const hemi = new THREE.HemisphereLight(0xb4d4ff, 0x40702a, params.has('noamb') ? 0 : Number(params.get('hemi') || 0.16));
@@ -139,7 +144,7 @@ const clouds = CLOUDS.map((c) => {
 const grassU = W.grassUniforms();
 const terrain = W.makeTerrain(grassU);
 scene.add(terrain);
-const GRASS_COUNT = SHOT ? 460000 : PHONE ? Math.round(260000 * Math.min(1, (VW / VH) / 1.6)) : 260000;
+const GRASS_COUNT = SHOT ? 460000 : SOFTWARE_GL ? 50000 : PHONE ? Math.round(260000 * Math.min(1, (VW / VH) / 1.6)) : 260000;
 const grass = W.makeGrass({ count: GRASS_COUNT, camZ: D, uniforms: grassU, halfFov: Math.tan(THREE.MathUtils.degToRad(FOV / 2)) * VW / VH * 1.06 });
 scene.add(grass);
 
@@ -201,7 +206,7 @@ const cssScene = new THREE.Scene();
 // My Resume and My Projects are the two things a recruiter came for, so they are the biggest icons on the hill;
 // the rest are a little smaller than they were so those two read first.
 const ICONS_HERO = [
-  { key: 'music', label: 'My Music', at: [296, 222], L: D + 900, px: 156, rot: [0.16, -0.42, -0.12] },
+  { key: 'music', label: 'Soothing Music', at: [296, 222], L: D + 900, px: 156, rot: [0.16, -0.42, -0.12] },
   { key: 'resume', label: 'My Resume', at: [1050, 150], L: D + 560, px: 172, rot: [0.10, -0.42, 0.07], sel: true },
   { key: 'games', label: 'Games', at: [1330, 172], L: D + 720, px: 138, rot: [0.42, -0.62, 0.02] },
   { key: 'contact', label: 'Contact Me', at: [1392, 384], L: D + 380, px: 138, rot: [0.12, -0.45, 0.10] },
@@ -211,7 +216,7 @@ const ICONS_HERO = [
 ];
 // portrait / phone: two columns the thumb can reach (authored in a 390 x 844 frame)
 const ICONS_GRID = [
-  { key: 'music', label: 'My Music', at: [98, 150], L: D + 700, px: 92, rot: [0.16, -0.42, -0.12] },
+  { key: 'music', label: 'Soothing Music', at: [98, 150], L: D + 700, px: 92, rot: [0.16, -0.42, -0.12] },
   { key: 'resume', label: 'My Resume', at: [292, 136], L: D + 500, px: 102, rot: [0.10, -0.42, 0.07], sel: true },
   { key: 'games', label: 'Games', at: [98, 318], L: D + 600, px: 88, rot: [0.42, -0.62, 0.02] },
   { key: 'contact', label: 'Contact Me', at: [292, 326], L: D + 420, px: 86, rot: [0.12, -0.45, 0.10] },
@@ -333,7 +338,7 @@ fxRenderer.setClearColor(0x000000, 0);
 fxRenderer.toneMapping = THREE.ACESFilmicToneMapping;
 fxRenderer.toneMappingExposure = EXPOSURE;
 fxRenderer.outputColorSpace = THREE.SRGBColorSpace;
-fxRenderer.shadowMap.enabled = true;
+fxRenderer.shadowMap.enabled = !SOFTWARE_GL;
 fxRenderer.shadowMap.type = THREE.PCFShadowMap;
 fxRenderer.shadowMap.autoUpdate = false;
 fxRenderer.autoClear = false;
@@ -342,7 +347,7 @@ fxScene.environment = new THREE.PMREMGenerator(fxRenderer).fromScene(W.makeEnvSc
 const FX_ENV_SLAB = 0.16, FX_HEMI_SLAB = 0.16, FX_ENV_CURSOR = 0.18, FX_HEMI_CURSOR = 0.20; // slabs match the world rig
 fxScene.environmentIntensity = FX_ENV_CURSOR;
 const DLG_POS = screenToPlaneZ(800 * KX, 452 * KY, 0).round();
-const fxSun = makeSun(DLG_POS.clone(), 700, 2048, 4);
+const fxSun = makeSun(DLG_POS.clone(), 700, SOFTWARE_GL ? 512 : 2048, 4);
 fxSun.shadow.camera.layers.set(LAYER_CURSOR); // only the cursor casts onto window faces
 const fxHemi = new THREE.HemisphereLight(0xb4d4ff, 0x40702a, FX_HEMI_CURSOR);
 [fxSun, fxHemi].forEach((l) => l.layers.enableAll());
@@ -373,12 +378,13 @@ const cursorProxy = makeCursor(proxyMat, true); // casts the cursor's shadow ont
 scene.add(cursorProxy);
 
 // ------------------------------------------------------------------ post: bloom + output (ACES/sRGB) + grain/vignette
-const rt = new THREE.WebGLRenderTarget(VW * DPR, VH * DPR, { type: THREE.HalfFloatType, samples: SHOT ? 0 : 4 });
+const rt = new THREE.WebGLRenderTarget(VW * DPR, VH * DPR, { type: THREE.HalfFloatType, samples: SHOT || SOFTWARE_GL ? 0 : 4 });
 const composer = new EffectComposer(renderer, rt);
 composer.setPixelRatio(DPR);
 composer.setSize(VW, VH);
 composer.addPass(new RenderPass(scene, camera));
 const bloom = new UnrealBloomPass(new THREE.Vector2(VW, VH), 0.10, 0.05, 2.8); // the pass already works from half resolution
+bloom.enabled = !SOFTWARE_GL;
 composer.addPass(bloom);
 composer.addPass(new OutputPass());
 const GRAIN = 0.042;
@@ -862,6 +868,7 @@ function setDPR(d) {
 }
 
 let paused = true, rafId = 0, last = 0, t0 = performance.now();
+let shellDesktopVisible = false, roomDesktopActive = !ROOM;
 let simT = 0; // seconds of animation time (frozen while paused, so nothing jumps on resume)
 function setPaused(p) {
   p = !!p;
@@ -870,13 +877,20 @@ function setPaused(p) {
   if (p) { cancelAnimationFrame(rafId); rafId = 0; }
   else if (!document.hidden) { last = 0; rafId = requestAnimationFrame(loop); }
 }
+function syncDesktopRendering() { setPaused(!shellDesktopVisible || !roomDesktopActive); }
+if (ROOM) addEventListener('message', event => {
+  if (event.origin !== location.origin || event.source !== parent || event.data?.kz !== 'render-active') return;
+  roomDesktopActive = !!event.data.active;
+  syncDesktopRendering();
+});
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { cancelAnimationFrame(rafId); rafId = 0; }
   else if (!paused && !rafId) { last = 0; rafId = requestAnimationFrame(loop); }
 });
 
 // frame stats (?fps overlay) + adaptive resolution
-const stats = { frames: 0, acc: 0, win: [], dropped: false, el: null, lastShow: 0, fx0: 0, sh0: 0 };
+const stats = { frames: 0, software: SOFTWARE_GL, acc: 0, win: [], dropped: false, el: null, lastShow: 0, fx0: 0, sh0: 0 };
+window.__kzStats = stats;
 if (FPS) {
   stats.el = document.createElement('div');
   stats.el.id = 'kz-fps';
@@ -896,6 +910,7 @@ function gpuCost() {
   return performance.now() - t;
 }
 function trackFrame(now, dt) {
+  stats.frames++;
   stats.win.push(dt); if (stats.win.length > 120) stats.win.shift();
   adaptT += dt;
   if (!SHOT && slowLevel < 4 && adaptT > 3000 && stats.win.length >= 120) {
@@ -1005,8 +1020,8 @@ async function start() {
   renderOnce();
   window.__kzReady = true;
   shell.start({
-    showDesktop() { setPaused(false); },
-    hideDesktop() { setPaused(true); },
+    showDesktop() { shellDesktopVisible = true; syncDesktopRendering(); },
+    hideDesktop() { shellDesktopVisible = false; syncDesktopRendering(); },
   });
 }
 start();

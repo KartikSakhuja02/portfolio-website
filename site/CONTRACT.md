@@ -41,6 +41,7 @@ export default {
 - `ctx.args`: whatever was passed to `openApp`
 - `ctx.openApp(id, args)`: open or focus another app (e.g. `ctx.openApp('browser', { projectId })`)
 - `ctx.setTitle(str)`, `ctx.close()`, `ctx.setStatus(str)` (status bar text, if the window has one)
+- An app definition may set `backgroundPlayback: true` to retain its window and iframe on a normal close. The window minimizes and can be restored through the taskbar or opening the app again. Forced teardown (`close(true)` / `closeAll`) still disposes it.
 - `ctx.site`: a Promise for the site JSON `{ settings, projects }` (core fetches `/api/site`, falling back to `/data/site.json`)
 - `ctx.icon(key, px=16)`: returns an `<img>` (or canvas) of the voxel sprite in 2D at that size, so the icon language stays consistent
 - `ctx.sound(name)`: `'click' | 'error' | 'ding' | 'open' | 'close'` (synth, may be a no-op)

@@ -1,167 +1,269 @@
-// Structured résumé data for Kayzee XP (the on-screen CV and the About Me window).
-// Kept in step with the master CV (~/skill/cv/Kshitiz_Mittal_CV.tex). Only facts Kshitiz has given or published.
-// Deliberately excluded: phone number, any visa / immigration information.
-// Email and LinkedIn are NOT stored here: apps read them from ctx.site settings
-// (contactEmail, linkedin) so the admin panel stays the single source for contact details.
-
+// Transcribed from Kartik's supplied resume. Contact links live in data/site.json.
 export const resume = {
-  name: 'Kshitiz Mittal',
-  nickname: 'Kayzee',
-  tagline: 'PR & Communications | Content & Social Media | Brand Storytelling',
-  location: 'Dundalk, Co. Louth, Ireland',
-
-  summary:
-    "PR and content graduate (BA Hons Digital Marketing and Public Relations, DkIT) and full-time Vice President for " +
-    "Student Engagement at DkIT Students' Union, representing 7,000 students. Sold 1,000 Freshers' Week tickets across " +
-    'four venues and raised student engagement 22% since July 2026. Plans the campaign, writes the copy, then shoots, ' +
-    'edits and colour grades the video.',
-
-  // the numbers a reader should leave with (a strip under the summary)
-  stats: [
-    { n: '7,000', l: 'students represented' },
-    { n: '1,000', l: "Freshers' Week tickets sold" },
-    { n: '+22%', l: 'student engagement since July 2026' },
-    { n: '600', l: 'Christmas party tickets on day one' },
+  "name": "Kartik Sakhuja",
+  "nickname": "Kartik",
+  "tagline": "AI & Computer Vision | Full-Stack Development | Cloud & Data",
+  "location": "Pune, Maharashtra, India",
+  "summary": "Computer Science undergraduate at MIT Art, Design and Technology University, Pune (CGPA 8.49; expected graduation May 2027). I build computer vision systems, full-stack applications and data-driven tools. My work spans real-time grape detection on NVIDIA Jetson Orin, AI-powered yoga pose correction, and SaaS and placement platforms with RAG and analytics. AWS Certified Cloud Practitioner and AI Practitioner; solo winner of INNOVATEX 2026.",
+  "stats": [
+    {
+      "n": "92%",
+      "l": "grape detection accuracy"
+    },
+    {
+      "n": "30 FPS",
+      "l": "real-time edge inference"
+    },
+    {
+      "n": "1st",
+      "l": "INNOVATEX 2026, among 100+ teams"
+    },
+    {
+      "n": "8.49",
+      "l": "B.Tech Computer Science CGPA"
+    }
   ],
-
-  experience: [
+  "experience": [
     {
-      title: 'Vice President for Student Engagement',
-      org: "DkIT Students' Union",
-      location: 'Dundalk, Ireland',
-      dates: 'Jul 2026 - Present',
-      note: 'Full-time. Previously International Officer (part-time), Sep 2025 - Jun 2026.',
-      bullets: [
-        'Lead student engagement for 7,000 students as DkIT moves towards university status; engagement is up 22% since July 2026.',
-        "Ran Freshers' Week across four venues on four dates and sold 1,000 tickets, from week passes to single-event tickets.",
-        'Sold 600 tickets on the first day of sales for the Christmas party and organised the DkIT Christmas Market with 30 vendors.',
-        'Planned and ran Destress, the pre-exam stress campaign, and No Means No, a consent campaign on sexual health and gender-based violence.',
-        "Shot and edited videos for DkIT Pastoral Care, the Health Unit and the mental health service, and produce the Students' Union's social content.",
-        "Sit on the institute's governing body and represent DkIT at AMLÉ, the national students' union.",
-      ],
+      "title": "AI Research & Development Intern",
+      "org": "ICAR - National Research Centre for Grapes (NRCG)",
+      "location": "Pune, India",
+      "dates": "Apr 2025 - May 2026",
+      "bullets": [
+        "Trained and evaluated a YOLOv11 model on 10,000 grape images, achieving 92% detection accuracy for grape counting and yield estimation.",
+        "Deployed real-time inference on NVIDIA Jetson Orin and AWS EC2, achieving 30 FPS edge performance with scalable cloud fallback.",
+        "Implemented AprilTag-based branch identification for section-wise grape tracking across vineyard rows and presented research findings to stakeholders.",
+        "Received a letter of recommendation in May 2026 for internship performance and contributions."
+      ]
     },
     {
-      title: 'Marketing and Student Incubation Intern',
-      org: 'Regional Development Centre, DkIT',
-      location: 'Dundalk, Ireland',
-      dates: 'Jan 2025 - Aug 2025',
-      note: 'Eight-month third-year placement.',
-      bullets: [
-        "Helped organise DkIT's student incubation programme and launched its marketing, interviewing 25+ student applicants.",
-        'Worked with five student businesses through a 12-week incubation phase and brought the teams to Cork; two went on to place in the national top seven.',
-      ],
-    },
-    {
-      title: 'Student Researcher',
-      org: 'N-TUTORR',
-      location: 'Dundalk, Ireland',
-      dates: 'Jun 2024 - Dec 2024',
-      bullets: [
-        'Researched the digital transformation of teaching and learning through surveys and case studies, and presented the findings to a national panel in Dublin.',
-      ],
-    },
+      "title": "Flight Computer Engineer Intern",
+      "org": "High Dynamics, Atal Incubation Centre - MIT-ADT University",
+      "location": "Pune, India",
+      "dates": "Jan 2025 - Jul 2025",
+      "bullets": [
+        "Conducted R&D on IoT, embedded systems, STM32 microcontrollers, UAVs and flight control systems.",
+        "Designed 50+ system workflows and hardware integration strategies for IoT-based UAV applications.",
+        "Evaluated 50+ sensors across communication protocols and hardware optimization techniques."
+      ]
+    }
   ],
-
-  ventures: [
+  "ventures": [],
+  "projects": [
     {
-      title: 'Former Co-Founder',
-      org: 'Sharpz Studio',
-      location: 'Crossmaglen and Dundalk',
-      dates: 'Jan 2025 - Oct 2026',
-      bullets: [
-        'Doubled bookings across two barbershops and raised the repeat-customer rate.',
-        "Positioned the brand around men's mental health and ran community events to build its local profile.",
-        "Shot and edited the studio's photo and video content, and hired outside creators to scale its social output.",
-      ],
+      "title": "YoJa - AI Yoga Pose Correction",
+      "org": "Python / FastAPI / PostgreSQL / MediaPipe / OpenCV / TensorFlow / NumPy / Pandas",
+      "dates": "",
+      "bullets": [
+        "AI-powered yoga pose detection and correction with 90% pose detection accuracy. FastAPI backend, posture evaluation workflows and integrated ML inference."
+      ]
     },
     {
-      title: 'Former Co-Founder',
-      org: 'Canopy Coffee',
-      location: 'Newry, Northern Ireland',
-      dates: 'Jul 2026 - Oct 2026',
-      bullets: [
-        'Launched a roadside coffee trailer brand; average daily sales rose 48% from August to September 2026.',
-        'Pitched a Newry influencer agency and scoped a gifted collaboration with 5-10 local food and drink creators.',
-        "Automated daily sales reports from till data to the team's WhatsApp group, showing peak and dead hours.",
-      ],
+      "title": "AlignNova - Placement Portal",
+      "org": "Python / FastAPI / React / Tailwind CSS / PostgreSQL / Snowflake / RAG / Render",
+      "dates": "",
+      "bullets": [
+        "A placement portal built in a team of four, with student and admin workflows, RAG over company documents, and Snowflake recruitment analytics."
+      ]
     },
+    {
+      "title": "FACEIT Services - SaaS Platform",
+      "org": "Next.js / React / TypeScript / Neon PostgreSQL / Snowflake / RAG / Razorpay / Stripe / Gmail API / Python / discord.py",
+      "dates": "",
+      "bullets": [
+        "Multi-tenant SaaS and Discord matchmaking suite with tiered bot access, a customer console, staff tools, payments, RAG and subscription analytics."
+      ]
+    },
+    {
+      "title": "Air Quality Analytics Dashboard",
+      "org": "Tableau / Python / SQL",
+      "dates": "",
+      "bullets": [
+        "An interactive Tableau dashboard exploring the AirQualityUCI dataset to visualize pollutant patterns and changes over time."
+      ]
+    }
   ],
-
-  projects: [
+  "earlier": [],
+  "education": [
     {
-      title: 'Ribbon Runway PR Campaign',
-      org: 'Breastcare by Alison',
-      location: 'Dundalk, Ireland',
-      dates: 'Mar 2024 - May 2024',
-      bullets: ['Wrote the press releases and promotional material, and planned ticket sales for the Ribbon Runway event.'],
-    },
-    {
-      title: 'SEO and Content',
-      org: 'Visit Things to Do',
-      location: 'Ireland',
-      dates: 'May 2024 - Nov 2024',
-      bullets: ['Moved the site from page three to page one of Google through on-page SEO and keyword work; produced drone footage and ran lead generation.'],
-    },
-    {
-      title: 'Campaign Intern',
-      org: 'Muchgrange Farm',
-      location: 'Greenore, Co. Louth',
-      dates: 'Feb 2026 - May 2026',
-      bullets: ["Campaign content and photography for the farm's open day."],
-    },
-    {
-      title: 'Freelance Photographer and Videographer',
-      org: 'LéFotugrapher',
-      location: 'Ireland',
-      dates: '2013 - Present',
-      bullets: ['Event and brand shoots, including the JP Morgan x DkIT Business Society session, a Belfast barber conference, the DkIT 10K and Park Street Bistro.'],
-    },
+      "title": "Bachelor of Technology - Computer Science",
+      "org": "MIT Art, Design and Technology University",
+      "location": "Pune, Maharashtra",
+      "dates": "Aug 2023 - May 2027 (Expected)",
+      "note": "CGPA: 8.49. Coursework: Data Structures and Algorithms, Operating Systems, Computer Networks and DBMS."
+    }
   ],
-
-  // older roles, one line each
-  earlier: [
-    'Content Creator and Drone Pilot, Eco Energy Improvements (Feb 2023 - Oct 2023)',
-    'Marketing Communications Consultant, Mini India, Dublin (Feb 2023 - Oct 2023)',
-  ],
-
-  education: [
+  "certifications": [
     {
-      title: 'BA (Hons) Digital Marketing and Public Relations',
-      org: 'Dundalk Institute of Technology (DkIT)',
-      location: 'Dundalk, Ireland',
-      dates: 'Sep 2022 - Oct 2026',
-      note: 'Second Class Honours (69%) at Level 8; First Class Honours (77%) at Level 7.',
+      "title": "AWS Certified Cloud Practitioner",
+      "org": "Amazon Web Services",
+      "dates": "2026",
+      "note": "Credential ID: a6b7d112ccee4671be936c6b002ae108"
     },
     {
-      title: 'Senior Secondary Certificate (CBSE Class XII)',
-      org: 'Kendriya Vidyalaya Dirang',
-      location: 'Arunachal Pradesh, India',
-      dates: 'May 2021',
+      "title": "AWS Certified AI Practitioner",
+      "org": "Amazon Web Services",
+      "dates": "2026",
+      "note": "Credential ID: 2e6a316859f64cd58416900511a62d31"
+    }
+  ],
+  "achievements": [
+    {
+      "title": "1st Place - INNOVATEX 2026",
+      "org": "MIT School of Computing / IEEE EMBS Pune Chapter",
+      "dates": "2026",
+      "bullets": [
+        "Won as a solo participant among 100+ teams through use-case analysis, a Tableau dashboard and a presented solution."
+      ]
     },
+    {
+      "title": "Vice President - Cloud Computing Club",
+      "org": "MIT-ADT University",
+      "dates": "2025",
+      "bullets": [
+        "Led technical workshops and community initiatives focused on cloud computing, open source and Docker."
+      ]
+    },
+    {
+      "title": "AWS Community Leadership",
+      "org": "AWS Cloud Club / AWS User Group",
+      "dates": "2025",
+      "bullets": [
+        "Organized and contributed to AWS Student Community Day and AWS Community Day initiatives."
+      ]
+    }
   ],
-
-  skills: [
-    { label: 'PR and campaigns', items: ['press releases', 'media relations', 'campaign planning', 'event PR and ticketed events', 'influencer outreach', 'stakeholder engagement'] },
-    { label: 'Content and video', items: ['short-form video (Reels, TikTok)', 'filming and editing', 'colour grading in DaVinci Resolve', 'photography', 'drone filming', 'poster and carousel design'] },
-    { label: 'Digital and social', items: ['Meta Ads Manager', 'LinkedIn Ads', 'on-page SEO', 'Google Analytics', 'Google Search Console', 'Google Business Profile', 'Mailchimp'] },
-    { label: 'AI and automation', items: ['prompt design', 'AI-assisted content workflows', 'automated reporting', 'web tools built with AI coding agents (this site included)'] },
-    { label: 'Tools and languages', items: ['DaVinci Resolve', 'Adobe Creative Suite', 'Procreate', 'Notion', 'English', 'Hindi'] },
+  "skills": [
+    {
+      "label": "Languages",
+      "items": [
+        "C",
+        "C++",
+        "Python",
+        "Java",
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "SQL",
+        "TypeScript"
+      ]
+    },
+    {
+      "label": "Web & backend",
+      "items": [
+        "FastAPI",
+        "Flask",
+        "Node.js",
+        "React",
+        "Next.js",
+        "Tailwind CSS",
+        "REST APIs"
+      ]
+    },
+    {
+      "label": "AI & computer vision",
+      "items": [
+        "TensorFlow",
+        "Keras",
+        "Scikit-learn",
+        "OpenCV",
+        "YOLOv8 / YOLOv11",
+        "MediaPipe",
+        "NumPy",
+        "Pandas",
+        "RAG",
+        "AI agents",
+        "Prompt engineering"
+      ]
+    },
+    {
+      "label": "Data & databases",
+      "items": [
+        "Tableau",
+        "Snowflake",
+        "SQL analytics",
+        "Data visualization",
+        "MySQL",
+        "PostgreSQL",
+        "Amazon DynamoDB"
+      ]
+    },
+    {
+      "label": "Cloud & hardware",
+      "items": [
+        "AWS",
+        "Google Cloud Platform",
+        "Git",
+        "Docker",
+        "Arduino IDE",
+        "Raspberry Pi",
+        "STM32",
+        "NVIDIA Jetson Orin"
+      ]
+    },
+    {
+      "label": "Fundamentals",
+      "items": [
+        "Object-oriented programming",
+        "Data structures and algorithms",
+        "DBMS",
+        "Computer networks",
+        "Operating systems"
+      ]
+    }
   ],
-  // kept for older callers
-  tools: ['DaVinci Resolve (colour grading)', 'Adobe Creative Suite', 'Meta Ads Manager', 'LinkedIn Ads', 'Google Analytics', 'Google Search Console', 'Mailchimp', 'Notion', 'Procreate'],
-  languages: ['English', 'Hindi'],
-  interests: [],
-
-  // Short, CV-backed highlight cards (About Me window)
-  highlights: [
-    { key: 'su', title: "Vice President, DkIT Students' Union", text: "Leads engagement for 7,000 students. Sold 1,000 Freshers' Week tickets; engagement up 22% since July 2026." },
-    { key: 'canopy', title: 'Former co-founder, Canopy Coffee', text: 'Roadside coffee trailer in Newry. Average daily sales up 48% from August to September 2026.' },
-    { key: 'sharpz', title: 'Former co-founder, Sharpz Studio', text: 'Doubled bookings across two barbershops and grew the repeat-customer rate.' },
-    { key: 'research', title: 'Presented to a national panel', text: 'N-TUTORR student researcher on the digital transformation of teaching, presented in Dublin.' },
+  "tools": [
+    "Git",
+    "Docker",
+    "AWS Console",
+    "GCP",
+    "Tableau",
+    "Snowflake",
+    "Arduino IDE",
+    "ChatGPT",
+    "Microsoft Copilot"
   ],
-
-  // Chips for the About Me window (all from the CV skills section)
-  chips: ['Press releases', 'Media relations', 'Campaign planning', 'Event PR', 'Ticketed events', 'Influencer outreach', 'Short-form video', 'Video editing', 'Colour grading', 'Photography', 'Drone filming', 'On-page SEO', 'Paid social', 'DaVinci Resolve', 'Adobe Creative Suite', 'Meta Ads Manager'],
+  "languages": [],
+  "interests": [],
+  "highlights": [
+    {
+      "key": "research",
+      "title": "AI in the vineyard",
+      "text": "YOLOv11 trained on 10,000 images. 92% grape detection accuracy and 30 FPS inference on Jetson Orin."
+    },
+    {
+      "key": "award",
+      "title": "Solo winner, INNOVATEX 2026",
+      "text": "1st place among 100+ teams at MIT School of Computing, in association with IEEE EMBS Pune Chapter."
+    },
+    {
+      "key": "cloud",
+      "title": "Two AWS certifications",
+      "text": "AWS Certified Cloud Practitioner and AWS Certified AI Practitioner, both earned in 2026."
+    },
+    {
+      "key": "community",
+      "title": "Building a cloud community",
+      "text": "Vice President of the Cloud Computing Club at MIT-ADT University in 2025; AWS community event contributor."
+    }
+  ],
+  "chips": [
+    "Python",
+    "FastAPI",
+    "React",
+    "Next.js",
+    "TypeScript",
+    "YOLOv11",
+    "OpenCV",
+    "TensorFlow",
+    "RAG",
+    "AWS",
+    "Docker",
+    "PostgreSQL",
+    "Snowflake",
+    "Tableau",
+    "Embedded systems",
+    "SQL"
+  ]
 };
-
 export default resume;

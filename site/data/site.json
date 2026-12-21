@@ -1,137 +1,61 @@
 {
- "settings": {
-  "displayName": "Kshitiz Mittal",
-  "nickname": "Kayzee",
-  "role": "PR & Communications · Content & Social Media · Brand Storytelling",
-  "location": "Dundalk, Co. Louth, Ireland",
-  "about": "PR and content graduate (BA Hons Digital Marketing and Public Relations, DkIT) and full-time Vice President for Student Engagement at DkIT Students' Union, representing 7,000 students. Sold 1,000 Freshers' Week tickets across four venues and raised student engagement 22% since July 2026. Plans the campaign, writes the copy, then shoots, edits and colour grades the video. Former co-founder of two local brands, Sharpz Studio and Canopy Coffee.",
-  "contactEmail": "mittalkshitiz13@gmail.com",
-  "linkedin": "https://www.linkedin.com/in/lefotugrapher",
-  "resumePdfUrl": "",
-  "spotifyPlaylist": "https://open.spotify.com/playlist/6rmbRweMbmm9Ne6DOQiwm6",
-  "featured": "russell-s-saloon-halloween"
- },
- "projects": [
-  {
-   "id": "russell-s-saloon-halloween",
-   "title": "Russell's Saloon Halloween",
-   "category": "Video",
-   "year": "2026",
-   "description": "Shot, Cut and Graded by Kayzee\nCo-Writter Oliver Gormley",
-   "url": "https://kayzee-xp.vercel.app/media/russells-saloon-halloween.mp4",
-   "type": "video",
-   "cover": "https://kayzee-xp.vercel.app/data/covers/russell-s-saloon-halloween.jpg",
-   "visible": true
+  "settings": {
+    "displayName": "Kartik Sakhuja",
+    "nickname": "Kartik",
+    "role": "AI & Computer Vision · Full-Stack Development · Cloud & Data",
+    "location": "Pune, Maharashtra, India",
+    "about": "Computer Science undergraduate at MIT Art, Design and Technology University, Pune (CGPA 8.49; expected graduation May 2027). I build computer vision systems, full-stack applications and data-driven tools. My work spans real-time grape detection on NVIDIA Jetson Orin, AI-powered yoga pose correction, and SaaS and placement platforms with RAG and analytics. AWS Certified Cloud Practitioner and AI Practitioner; solo winner of INNOVATEX 2026.",
+    "contactEmail": "kartik.sakhuja2004@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/kartik-sakhuja/",
+    "github": "https://github.com/KartikSakhuja02",
+    "resumePdfUrl": "/data/Kartik_Sakhuja_Resume.pdf",
+    "spotifyPlaylist": "https://open.spotify.com/playlist/2mzlU8dfi5qqdWahPvbQyE",
+    "featured": ""
   },
-  {
-   "id": "jp-morgan-x-dkit",
-   "title": "JP Morgan x DkIT Business Society",
-   "category": "Events",
-   "year": "2026",
-   "description": "Event photography for the JP Morgan x DkIT Business Society session.",
-   "url": "https://www.playbook.com/s/kayzeem/jp-morgan-business-society",
-   "type": "page",
-   "cover": "https://kayzee-xp.vercel.app/data/covers/jp-morgan-x-dkit.jpg",
-   "visible": true
-  },
-  {
-   "id": "betmaster",
-   "title": "betmaster portfolio",
-   "category": "Content",
-   "year": "2026",
-   "description": "Content portfolio for betmaster.",
-   "url": "https://www.playbook.com/s/kayzeem/betmaster-portfolio",
-   "type": "page",
-   "cover": "https://kayzee-xp.vercel.app/data/covers/betmaster.jpg",
-   "visible": true
-  },
-  {
-   "id": "ajay-and-gunjan",
-   "title": "Ajay and Gunjan",
-   "category": "Photography",
-   "year": "2026",
-   "description": "Couple shoot.",
-   "url": "https://www.playbook.com/s/kayzeem/ajay-and-gunjan",
-   "type": "page",
-   "cover": "https://kayzee-xp.vercel.app/data/covers/ajay-and-gunjan.jpg",
-   "visible": true
-  },
-  {
-   "id": "canopy",
-   "title": "Canopy Coffee",
-   "category": "Brands",
-   "year": "2026",
-   "description": "Brand content for Canopy Coffee, the Newry coffee trailer I co-founded.",
-   "url": "https://www.playbook.com/s/kayzeem/canopy",
-   "type": "page",
-   "cover": "https://kayzee-xp.vercel.app/data/covers/canopy.jpg",
-   "visible": true
-  },
-  {
-   "id": "student-training-and-mental-health-fair",
-   "title": "Student Training and Mental Health Fair",
-   "category": "Events",
-   "year": "",
-   "description": "Photos from the Student Training and Mental Health Fair.",
-   "url": "https://www.playbook.com/s/kayzeem/student-training-and-mental-health-fair",
-   "type": "page",
-   "cover": "https://kayzee-xp.vercel.app/data/covers/student-training-and-mental-health-fair.jpg",
-   "visible": true
-  },
-  {
-   "id": "dkit10k",
-   "title": "DkIT 10K",
-   "category": "Events",
-   "year": "",
-   "description": "Race-day photos and video from the DkIT 10K.",
-   "url": "https://www.playbook.com/s/kayzeem/dkit10k",
-   "type": "page",
-   "cover": "https://kayzee-xp.vercel.app/data/covers/dkit10k.jpg",
-   "visible": true
-  },
-  {
-   "id": "park-street-bistro",
-   "title": "Park Street Bistro",
-   "category": "Brands",
-   "year": "",
-   "description": "Food and venue photography for Park Street Bistro.",
-   "url": "https://www.playbook.com/s/kayzeem/park-street-bistro",
-   "type": "page",
-   "cover": "https://kayzee-xp.vercel.app/data/covers/park-street-bistro.jpg",
-   "visible": true
-  },
-  {
-   "id": "much-grange-open-day",
-   "title": "Much Grange Open Day",
-   "category": "Events",
-   "year": "",
-   "description": "Photos from the open day at Much Grange.",
-   "url": "https://www.playbook.com/s/kayzeem/much-grange-openday",
-   "type": "page",
-   "cover": "https://kayzee-xp.vercel.app/data/covers/much-grange-open-day.jpg",
-   "visible": true
-  },
-  {
-   "id": "russells-saloon-event",
-   "title": "Russell's Saloon Event",
-   "category": "Events",
-   "year": "",
-   "description": "Event photography at Russell's Saloon.",
-   "url": "https://www.playbook.com/s/kayzeem/russell-s-saloon-event",
-   "type": "page",
-   "cover": "https://kayzee-xp.vercel.app/data/covers/russells-saloon-event.jpg",
-   "visible": true
-  },
-  {
-   "id": "belfast-barber-conference",
-   "title": "Belfast Barber Conference",
-   "category": "Events",
-   "year": "",
-   "description": "Photo and video from a barber conference in Belfast.",
-   "url": "https://www.playbook.com/s/kayzeem/belfast-barber-conference",
-   "type": "page",
-   "cover": "https://kayzee-xp.vercel.app/data/covers/belfast-barber-conference.jpg",
-   "visible": true
-  }
- ]
+  "projects": [
+    {
+      "id": "yoja",
+      "title": "YoJa - AI Yoga Pose Correction",
+      "category": "Computer Vision",
+      "description": "AI-powered yoga pose detection and correction with 90% pose detection accuracy. FastAPI backend, posture evaluation workflows and integrated ML inference.",
+      "year": "",
+      "url": "/projects/yoja.html",
+      "type": "page",
+      "cover": "",
+      "visible": true
+    },
+    {
+      "id": "alignnova",
+      "title": "AlignNova - Placement Portal",
+      "category": "Full Stack",
+      "description": "A placement portal built in a team of four, with student and admin workflows, RAG over company documents, and Snowflake recruitment analytics.",
+      "year": "",
+      "url": "/projects/alignnova.html",
+      "type": "page",
+      "cover": "",
+      "visible": true
+    },
+    {
+      "id": "faceit-services",
+      "title": "FACEIT Services - SaaS Platform",
+      "category": "Full Stack",
+      "description": "Multi-tenant SaaS and Discord matchmaking suite with tiered bot access, a customer console, staff tools, payments, RAG and subscription analytics.",
+      "year": "",
+      "url": "/projects/faceit-services.html",
+      "type": "page",
+      "cover": "",
+      "visible": true
+    },
+    {
+      "id": "air-quality",
+      "title": "Air Quality Analytics Dashboard",
+      "category": "Data Analytics",
+      "description": "An interactive Tableau dashboard exploring the AirQualityUCI dataset to visualize pollutant patterns and changes over time.",
+      "year": "",
+      "url": "/projects/air-quality.html",
+      "type": "page",
+      "cover": "",
+      "visible": true
+    }
+  ]
 }

@@ -1,4 +1,4 @@
-// Kayzee XP apps kit: original glossy SVG icons (drawn for this project, not copied).
+// Kartik XP apps kit: original glossy SVG icons (drawn for this project, not copied).
 // Every icon is authored on a 24x24 grid; ico(name, px) scales it.
 
 let uid = 0;

@@ -42,11 +42,11 @@ export function validateSite(input) {
   if (email && (email.length > LIMITS.contactEmail || !EMAIL_RE.test(email))) errors.push('settings.contactEmail is not a valid email address');
   settings.contactEmail = email;
 
-  for (const k of ['linkedin', 'resumePdfUrl']) {
+  for (const k of ['linkedin', 'github', 'resumePdfUrl']) {
     const raw = clean(sIn[k]);
     if (!raw) { settings[k] = ''; continue; }
     const u = normalizeUrl(raw);
-    if (!u) errors.push(`settings.${k} must be an http(s) URL`);
+    if (!u || k !== 'resumePdfUrl' && u.startsWith('/')) errors.push(`settings.${k} must be an http(s) URL${k === 'resumePdfUrl' ? ' or a site-relative path' : ''}`);
     else if (u.length > LIMITS.url) errors.push(`settings.${k} is too long`);
     settings[k] = u;
   }

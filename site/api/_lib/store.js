@@ -5,11 +5,15 @@
 // the other documents (dev/ is never deployed and dot folders are never served).
 import { readFile, writeFile, rename, mkdir } from 'node:fs/promises';
 import { createHmac } from 'node:crypto';
+import path from 'node:path';
 import { isProd } from './http.js';
 import { validateSite } from './validate.js';
 
 const SEED_URL = new URL('../../data/site.json', import.meta.url);
 const DATA_DIR = new URL('../../dev/.data/', import.meta.url);
+// A self-hosted production server can keep its small JSON documents on a persistent disk.
+// Put this directory outside the public site root (for example /var/lib/kartik-xp).
+const LOCAL_DIR = process.env.SITE_DATA_DIR ? path.resolve(process.env.SITE_DATA_DIR) : null;
 const CACHE_MS = 15_000;
 const DOC_CACHE_MS = 5_000;
 const DOCS = ['links', 'guestbook', 'visits'];
@@ -20,12 +24,26 @@ const queues = new Map(); // name -> tail of the in-process write queue
 const hasBlob = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN);
 let access = process.env.BLOB_ACCESS === 'public' ? 'public' : 'private';
 const isAccessError = (e) => /access|private|public/i.test(String(e?.message));
-const notConfigured = () => Object.assign(new Error('storage_not_configured: set BLOB_READ_WRITE_TOKEN'), { code: 'storage_not_configured' });
+const notConfigured = () => Object.assign(new Error('storage_not_configured: set BLOB_READ_WRITE_TOKEN or SITE_DATA_DIR'), { code: 'storage_not_configured' });
+const localFile = (name) => path.join(LOCAL_DIR, `${name}.json`);
+
+async function readLocal(name, fallback) {
+  try { return JSON.parse(await readFile(localFile(name), 'utf8')); }
+  catch (e) { if (e?.code === 'ENOENT') return fallback(); throw e; }
+}
+
+async function writeLocal(name, data) {
+  await mkdir(LOCAL_DIR, { recursive: true });
+  const target = localFile(name);
+  const tmp = `${target}.${process.pid}.tmp`;
+  await writeFile(tmp, JSON.stringify(data, null, 1) + '\n', 'utf8');
+  await rename(tmp, target);
+}
 
 function pathname(name = 'site') {
-  if (access === 'private') return `kayzee-xp/${name}.json`;
-  const key = process.env.BLOB_READ_WRITE_TOKEN || process.env.SESSION_SECRET || 'kayzee-xp';
-  return `kayzee-xp/${name}-${createHmac('sha256', key).update(`${name}.json`).digest('hex').slice(0, 32)}.json`;
+  if (access === 'private') return `kartik-xp/${name}.json`;
+  const key = process.env.BLOB_READ_WRITE_TOKEN || process.env.SESSION_SECRET || 'kartik-xp';
+  return `kartik-xp/${name}-${createHmac('sha256', key).update(`${name}.json`).digest('hex').slice(0, 32)}.json`;
 }
 
 async function readSeed() {
@@ -64,6 +82,7 @@ async function blobWrite(name, data) {
 
 /** Full site document (including hidden projects). */
 export async function getSite({ fresh = false } = {}) {
+  if (LOCAL_DIR && !hasBlob()) return readLocal('site', readSeed);
   if (!hasBlob()) return readSeed(); // dev: always read disk so edits show immediately
   if (!fresh && cache && Date.now() - cache.at < CACHE_MS) return cache.site;
   let site = null;
@@ -90,6 +109,8 @@ export async function putSite(input) {
   if (!v.ok) return v;
   if (hasBlob()) {
     await blobWrite('site', v.site);
+  } else if (LOCAL_DIR) {
+    await writeLocal('site', v.site);
   } else {
     if (isProd()) throw notConfigured();
     const tmp = new URL('../../data/site.json.tmp', import.meta.url);
@@ -117,6 +138,10 @@ const docFile = (name) => new URL(`${name}.json`, DATA_DIR);
  */
 export async function getDoc(name, fallback = {}, { fresh = false } = {}) {
   docName(name);
+  if (LOCAL_DIR && !hasBlob()) {
+    const data = await readLocal(name, () => clone(fallback));
+    return isDoc(data) ? data : clone(fallback);
+  }
   if (!hasBlob()) {
     if (isProd()) return clone(fallback); // not configured: nothing to read
     try {
@@ -155,6 +180,10 @@ export async function putDoc(name, data) {
     docCache.set(name, { at: Date.now(), data });
     return data;
   }
+  if (LOCAL_DIR) {
+    await writeLocal(name, data);
+    return data;
+  }
   if (isProd()) throw notConfigured();
   await mkdir(DATA_DIR, { recursive: true });
   const tmp = new URL(`${name}.json.tmp`, DATA_DIR);
@@ -172,7 +201,7 @@ export async function putDoc(name, data) {
 export function updateDoc(name, fallback, mutate) {
   docName(name);
   const run = async () => {
-    if (!hasBlob() && isProd()) throw notConfigured();
+    if (!hasBlob() && !LOCAL_DIR && isProd()) throw notConfigured();
     let next = await mutate(await getDoc(name, fallback, { fresh: true }));
     if (!next) return null;
     if (!hasBlob()) return putDoc(name, next);

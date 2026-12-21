@@ -1,6 +1,7 @@
 // Media Player: plays video projects (YouTube / Vimeo embeds, direct video files, other embeds)
 // and shows picture projects in a zoomable viewer.
 import { h, setupRoot, menubar, toolbar, msgbox, iconSVG, embedSrc, detectType, visibleProjects } from './projects.kit.js';
+import * as Sound from '../lib/sound.js';
 
 export function resolveMedia(rawUrl, mode) {
   const url = embedSrc(rawUrl);
@@ -39,6 +40,10 @@ export default {
     let video = null; let frame = null; let img = null;
     let zoom = 0;           // 0 = fit (pictures)
     let alive = true;
+    function applyWebsiteVolume() {
+      if (video) video.volume = Sound.isMuted() ? 0 : (vol.value / 100) * Sound.getVolume();
+    }
+    bag.push(Sound.onChange(applyWebsiteVolume));
 
     // ---------------------------------------------------------------- chrome
     const menus = menubar([
@@ -61,7 +66,7 @@ export default {
         { label: '&Mute', checked: () => !!(video && video.muted), disabled: () => !video, action: () => mute() },
       ] },
       { label: '&Help', items: [
-        { label: '&About Media Player', action: () => msgbox(root, { title: 'About Media Player', icon: 'info32', text: 'Media Player, version 1.0\n\nPlays Kshitiz\'s video work and shows his pictures.' }) },
+        { label: '&About Media Player', action: () => msgbox(root, { title: 'About Media Player', icon: 'info32', text: 'Media Player, version 1.0\n\nPlays videos and displays pictures on this desktop.' }) },
       ] },
     ], { logo: false });
 
@@ -135,7 +140,7 @@ export default {
         // a video file plays in our own player: it fills the window at any size and starts by itself
         video = h('video', { class: 'mp-video', src: item.src, preload: 'auto', playsinline: true });
         if (item.poster) video.poster = item.poster;
-        video.volume = vol.value / 100;
+        applyWebsiteVolume();
         stage.append(video);
         wireVideo(video);
         lcdSet('Ready', '0:00');
@@ -211,7 +216,7 @@ export default {
     }
     bag.on(seek, 'input', () => { seeking = true; paintSeek(); if (video && video.duration) lcdSet('Seeking', `${fmt(video.duration * seek.value / 1000)} / ${fmt(video.duration)}`); });
     bag.on(seek, 'change', () => { seeking = false; if (video && video.duration) video.currentTime = video.duration * seek.value / 1000; });
-    bag.on(vol, 'input', () => { paintSeek(); if (video) { video.volume = vol.value / 100; video.muted = false; bMute.innerHTML = iconSVG('volume', 18); } });
+    bag.on(vol, 'input', () => { paintSeek(); if (video) { applyWebsiteVolume(); video.muted = false; bMute.innerHTML = iconSVG('volume', 18); } });
 
     // "Full screen" fills the tab: the player window maximises over the whole desktop and the
     // video scales with it. Browser full screen is not used here because the browser often

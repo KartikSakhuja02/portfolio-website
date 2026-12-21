@@ -1,4 +1,4 @@
-// Kayzee XP spike — procedural world: sky, cumulus clouds, rolling hill, instanced grass.
+// Kartik XP spike — procedural world: sky, cumulus clouds, rolling hill, instanced grass.
 import * as THREE from 'three';
 
 // ------------------------------------------------------------------ util

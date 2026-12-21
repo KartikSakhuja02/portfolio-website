@@ -1,99 +1,79 @@
-# Kayzee XP
+# Kartik XP
 
-A portfolio you walk into. The page opens on a 3D bedroom at dusk; click the old computer and the camera pushes in until the CRT fills the view, where a Windows-XP-style desktop (built in three.js) holds the résumé, projects, music, games and a guestbook.
+Kartik Sakhuja's portfolio, adapted from [Kayzee XP by Kshitiz Mittal](https://github.com/lefotugrapher/kayzee-xp).
 
-**Live:** https://kayzee-room.vercel.app/room  ·  desktop only: https://kayzee-xp.vercel.app
+The entrance is a cozy workspace restyled from Kartik's own laptop photo, with a live portfolio on the laptop screen, a smooth zoom, an interactive lamp and desk objects. The grass desktop, XP-style windows and games are preserved. The portfolio content is based on Kartik's supplied resume, with an initials avatar, four project pages, experience, education, AWS certifications, achievements, GitHub, LinkedIn and email links.
 
-Portfolio of Kshitiz "Kayzee" Mittal (PR & communications, content & social media, brand storytelling). Designed and directed by Kayzee, built with Claude Code.
+## Run locally
 
-![The room](media/snapshots/26-web-moody-lights-low.jpg)
+Requires Node.js 24.
 
-## Watch
-
-| Room tour | Games |
-|---|---|
-| ![Room tour](media/room-tour.gif) | ![Games](media/games.gif) |
-
-Full-quality clips: [`media/video/room-tour.mp4`](media/video/room-tour.mp4) · [`media/video/games.mp4`](media/video/games.mp4) · the rendered push-in on its own: [`media/video/push-in.mp4`](media/video/push-in.mp4)
-
-## What is in it
-
-**The room**
-- A film-quality Blender (Cycles) render you can move through: click the computer and a pre-rendered 48-frame push-in carries you to the monitor.
-- The live site runs on the monitor glass. Nothing leaves the room.
-- Things to click: the boombox plays the playlist on a random track, posters open full size, the lanyard opens the résumé, the lamp switches off, and about two dozen other objects answer back. A counter keeps score of the secrets found.
-- "In a hurry?" panel for recruiters: summary, CV download, email, top projects. No booting required.
-- Personal links (`/hi/<company>`): the sticky note on the monitor greets that company by name.
-
-**The desktop**
-- XP-style shell: boot, login, Start menu, taskbar, draggable windows with soft 3D shadows, voxel icons over a grass hill.
-- Résumé viewer, project explorer (projects are embedded Playbook pages behind a made-up address bar), mail form, notepad, paint, recycle bin.
-- Music player driven by a Spotify playlist.
-- Seven original games: Mines, Solitaire, Pinball, Grass Snake, Inbox Zero, Reversi, Headline Rush.
-- Guestbook, a Run box with a few secret commands, time of day (day / sunset / night).
-- Admin page: projects, recruiter links, guestbook approval, visit log.
-
-All art, icons, sounds and games are original. No operating-system assets are used.
-
-## How the room works
-
-The room is not lit in the browser. Blender renders it from two viewpoints: the chair (`projA`) and a close-up in front of the monitor (`projB`). In the browser, those two pictures are projected back onto the real room geometry (a 320 KB Draco mesh), so the camera can drift and parallax is real while every pixel is still a Cycles pixel.
-
-Moving between the two viewpoints by re-projection leaves thin seams wherever one object passes in front of another. So the move itself is rendered: 48 frames along the same camera path, played as a two-second film behind the live layers (screen, handwritten notes, fairy-light glow, dust in the sunbeam). The page moves its own camera along the identical path, so those layers stay in register with the film, and the room mesh is drawn depth-only so they are hidden correctly behind furniture.
-
-At the end of the push-in the camera stands exactly where the close-up was rendered, and the live site is laid over the glass as an iframe sized to the projected screen corners.
-
-## Layout
-
-```
-site/            the website (static files + serverless functions)
-  index.html, main.js, world.js, shell.js, wm.js   XP desktop (three.js r187, plain ES modules, no bundler)
-  apps/          one module per window: resume, projects, music, games, guestbook ...
-  room/          the room page: room.js, renders, mesh, push-in films, artwork
-  api/           serverless functions (site data, contact, Spotify, links, guestbook, visits, admin)
-  admin/         admin page
-  dev/server.mjs local dev server
-room/            Blender build scripts (headless, Python) and textures
-media/           snapshots of the build, stage by stage, and demo clips
-docs/            design notes
-```
-
-## Run it locally
-
-```bash
+```powershell
 cd site
-node dev/server.mjs        # http://127.0.0.1:7500  (room at /room, admin at /admin)
+npm ci
+npm run dev
 ```
 
-No install step for the front end. Useful query flags: `/?desktop` skips boot and login, `/?open=resume` (or `projects`, `music`, `snake`, `typer` ...) opens a window directly.
+- Personal room entrance (default): http://127.0.0.1:7500/
+- Personal room directly: http://127.0.0.1:7500/studio
+- Desktop directly: http://127.0.0.1:7500/?desktop=1
+- Original rendered room: http://127.0.0.1:7500/room?classic=1
+- Resume: http://127.0.0.1:7500/?open=resume
+- Projects: http://127.0.0.1:7500/?open=projects
+- Admin: http://127.0.0.1:7500/admin
+
+The local admin password defaults to `kartik-dev`. Set `ADMIN_PASSWORD` and `SESSION_SECRET` in `site/.env.local` to override it. Local edits are saved on disk.
+
+## Deploy on AWS
+
+See [AWS-DEPLOY.md](AWS-DEPLOY.md) for the initial EC2, GoDaddy DNS and HTTPS setup, and [GITHUB-DEPLOY.md](GITHUB-DEPLOY.md) for automatic updates from this repository. The production entry point is `npm start` from `site/`. It requires a strong `ADMIN_PASSWORD`, a persistent `SESSION_SECRET`, and `SITE_DATA_DIR` pointing outside the public site directory. The local development password is rejected in production.
+
+## Explore the room
+
+Hover over an object, use Tab to reach it, or open **Explore the room**. The object menu also reaches objects that fall outside a phone's cropped view. Ten objects contribute to the discovery counter. The Pi, notebook, coffee and bookshelf approaches keep the original room artwork throughout. A perspective camera moves across a shallow depth surface textured with that photograph, then a panel appears without replacing or resizing the scene. Drag gently or use arrow keys for a small viewpoint shift. Closing the panel moves back to the room. Escape cancels the approach. Reduced-motion preferences skip the camera travel. Browsers without WebGL or access to the Three.js CDN can still open the object panels.
+
+| Object | Interaction |
+| --- | --- |
+| Laptop | Zoom into the live portfolio; Back to room returns to the scene. |
+| Laptop power button | Press the physical power button near the keyboard's upper-right corner to turn the screen off, stop laptop audio and play an XP-style shutdown chime. Press it again for a short boot, fresh desktop and startup chime. These synthesized chimes use the laptop's saved volume/mute settings and play from the parent room so shutdown is not cut off when the iframe closes. Initial page prewarming is silent. A Power off control is also available while inside the desktop. Back to room keeps background music playing; Power off disposes the player. |
+| Ring lamp | Tap the base or head to cycle White → Warm white → Extra warm white → Off. Hold longer than 450 ms to ramp brightness between 12% and 100%, reversing at each end. Release to keep the chosen level. Keyboard: hold Space/Enter, use arrow keys for 5% steps, Home for minimum and End for maximum. Colour and brightness are remembered on this browser. |
+| Raspberry Pi | Personal introduction and a clickable, colour-coded 40-pin GPIO reference. Physical numbers and BCM GPIO names are shown separately, with a link to the official Raspberry Pi documentation. |
+| Spiral notebook | Editable rough book. Text autosaves locally for the current visitor and can be downloaded as a text file. It is private to that browser, not a shared guestbook. Clear page requires a second click. |
+| Coffee cup | Rising steam and a 30-second breathing break with pause/resume; a shortcut opens the soothing music player. Closing the panel stops the timer. |
+| Bookshelf | Education and AWS certifications from the resume. |
+| Plant | A small watering response and a little encouragement. |
+| Window | Switch dusk to late night and back. |
+| Fairy lights | Toggle the warm fairy-light glow. |
+| Idea constellation | A glowing star in the window opens five connected interests. Select stars to reveal the stories behind the projects; their paths light up as you explore. Also available in Explore the room. |
+
+Notebook and lighting storage failures are handled without breaking the room. Reduced-motion preferences disable the decorative steam, pulses and breathing animation. Soundtrack playback remains visitor-initiated.
+
+## Content
+
+- `site/data/site.json`: profile, contact links, project list and soundtrack selection.
+- `site/studio/`: the personal room image, responsive screen overlay, zoom and hotspots. The image and laptop screen use the same coordinate system so they stay aligned when resizing. This is a photo-based scene with a live iframe, rather than a Blender mesh. `art-direction.md` records the image-generation prompt.
+- `site/studio/desk-3d.js`: photo-projected depth surface and restrained camera paths for the object close-ups. The photographic materials, lighting and object positions are preserved. This is a shallow reconstruction from one image, with limited viewpoint movement; it cannot show the hidden sides or tops of objects. No separate low-detail desk is substituted. It loads only when an object is opened.
+- `site/studio/hiring.js`: Hiring? Find my fit. Four curated role views reference the canonical résumé data and real project pages. Recruiters can select evidence and copy an interview brief. No messages are sent automatically.
+- `site/studio/lamp.js`: lamp tap, pointer/keyboard hold, brightness limits and persistence. `objects.js` manages discovery and object panels; `panels.js` contains the scratchpad, coffee break, bookshelf and Pi explorer; `pi-pins.js` holds the referenced pin mapping.
+- `site/lib/resume-data.js`: detailed resume, skills, certifications and About Me highlights.
+- `site/data/Kartik_Sakhuja_Resume.pdf`: the supplied original resume, served by every download link.
+- `site/projects/`: four bundled project pages, including the live links supplied in the resume. No repository URLs were invented for projects without one.
+- `site/data/playlist-snapshot.json`: metadata fallback for Kartik's selected Spotify playlist (`2mzlU8dfi5qqdWahPvbQyE`). The player is called Soothing Music. Its record animation follows Spotify playback updates, pauses during buffering, and respects reduced motion. Playback starts on visitor interaction.
+- The playlist's official preview clips play through native audio, so the laptop slider controls the actual song volume without Spotify sign-in. The disc follows audio playback events. The player clearly labels these as previews; it does not turn previews into full tracks.
+- Music window close retains the existing player; reopening restores it without restarting playback. Back to room keeps the desktop iframe alive. The room has play/pause, mute and reopen controls. Reloading or leaving the site ends that browser session.
+- The laptop volume slider controls UI sounds, pinball sound, direct media, native song previews and a connected Spotify SDK player. Spotify's iframe is only a fallback when preview clips are unavailable; that fallback has pause/mute support but no song-volume setter. Third-party video embeds keep their own volume controls.
+- An optional Premium connection provides full tracks and real song-volume control through Spotify's Web Playback SDK. See [SPOTIFY-SETUP.md](site/SPOTIFY-SETUP.md) for the public Client ID, exact redirect URI and authorization setup. No Client Secret is required, and listener tokens are kept in memory. The connection button stays hidden until configured.
+
+Project years are left blank because they were not specified in the resume. Both the room résumé viewer and XP résumé app display the supplied PDF directly; open, save and print use that same document. The copied PDF has been checked against the source file byte for byte. Local `/admin` uses `kartik-dev` when `ADMIN_PASSWORD` is not configured.
 
 ## Hosting
 
-Vercel: static files plus functions in `site/api`. One JSON document per data type is kept in Vercel Blob (site content, recruiter links, guestbook, visits). Environment variables: `ADMIN_PASSWORD`, `SESSION_SECRET`, `BLOB_READ_WRITE_TOKEN`; optional `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM`, `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`.
+Use `site` as the Vercel project root. The desktop, room, local project pages and API functions are served together. No build command is required. Run locally with Node rather than opening HTML files directly.
 
-Project media is not stored here. Projects are public Playbook pages embedded by link; the site keeps only a small thumbnail per project.
+For production admin and guestbook storage, configure `ADMIN_PASSWORD`, `SESSION_SECRET` and `BLOB_READ_WRITE_TOKEN`. To send contact messages directly, also configure `RESEND_API_KEY`, `CONTACT_TO` and `CONTACT_FROM`; otherwise the form opens a prefilled message in the visitor's email app. Optional Spotify API credentials: `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`.
 
-## Rebuilding the room
+The live EC2 site uses a GitHub pull timer for code updates. Production passwords and editable data remain on the instance outside the Git checkout.
 
-Needs Blender 5.x. The scene is fully procedural: no `.blend` file is required.
+## Credits
 
-```bash
-cd room
-python3 gen3.py                                             # assembles build_room3.py
-BLENDER=/Applications/Blender.app/Contents/MacOS/Blender
-$BLENDER --background --factory-startup --python build_room3.py -- preview my-label   # quick look
-$BLENDER --background --factory-startup --python build_room3.py -- final              # projA, projB, lamp-off, mesh, room.json
-$BLENDER --background --factory-startup --python build_room3.py -- path               # the 48 push-in frames
-```
-
-Look used for the published version: `EXPO=0.0 FILL=1.6 AMB=0.012 AMB_COL=0.45,0.55,0.85 SUN=20 FAIRY=9 LAMP=75 SKY=1.5`.
-
-## Build log in pictures
-
-From first blockout to the current room. All 38 stages are in [`media/snapshots`](media/snapshots).
-
-| | | |
-|---|---|---|
-| ![](media/snapshots/01-blockout.jpg) Blockout | ![](media/snapshots/05-fixes-and-real-materials.jpg) Real materials | ![](media/snapshots/13-moodier-final-look.jpg) Golden hour |
-| ![](media/snapshots/25-moody-tuned.jpg) Dusk, lights lowered | ![](media/snapshots/28-web-lamp-switched-off.jpg) Lamp off | ![](media/snapshots/27-web-live-site-exact-fit.jpg) Live site on the glass |
-| ![](media/snapshots/29-web-fast-lane.jpg) Fast lane | ![](media/snapshots/36-site-four-new-games.jpg) New games | ![](media/snapshots/38-site-ten-projects-with-previews.jpg) Projects |
+Personal room artwork: generated with the built-in image-generation tool from Kartik's supplied laptop photo, with the original room used as an atmosphere reference. Original room renders, artwork, desktop engine, icons and games: Kshitiz Mittal / Kayzee XP. Original development and design notes remain in `docs/`; Blender source remains in `room/`. The original room remains available at `/room?classic=1`. Soundtrack: the public Spotify playlist selected by Kartik, curated by uDiscover India.

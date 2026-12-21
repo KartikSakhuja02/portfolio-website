@@ -10,19 +10,29 @@ import { randomBytes } from 'node:crypto';
 const ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const HOST = '127.0.0.1';
 const PORT = Number(process.env.PORT) || 7500;
+const PROD = process.env.NODE_ENV === 'production';
 
 // ---- env
 const envFile = path.join(ROOT, '.env.local');
 if (existsSync(envFile)) { process.loadEnvFile(envFile); console.log('[dev] loaded .env.local'); }
-if (!process.env.ADMIN_PASSWORD) {
-  process.env.ADMIN_PASSWORD = 'kayzee-dev';
-  console.warn('[dev] WARNING: ADMIN_PASSWORD not set, using dev password "kayzee-dev"');
+if (!PROD && !process.env.ADMIN_PASSWORD) {
+  process.env.ADMIN_PASSWORD = 'kartik-dev';
+  console.warn('[dev] WARNING: ADMIN_PASSWORD not set, using dev password "kartik-dev"');
 }
-if (!process.env.SESSION_SECRET) {
+if (!PROD && !process.env.SESSION_SECRET) {
   process.env.SESSION_SECRET = randomBytes(32).toString('hex');
   console.warn('[dev] WARNING: SESSION_SECRET not set, using a random one (sessions reset on restart)');
 }
-if (!process.env.BLOB_READ_WRITE_TOKEN) console.log('[dev] no BLOB_READ_WRITE_TOKEN: reading/writing data/site.json and dev/.data/*.json on disk');
+if (PROD) {
+  if (!process.env.ADMIN_PASSWORD || process.env.ADMIN_PASSWORD === 'kartik-dev') throw new Error('Set a strong ADMIN_PASSWORD for production.');
+  if (!process.env.SESSION_SECRET || process.env.SESSION_SECRET.length < 32) throw new Error('Set a random SESSION_SECRET of at least 32 characters for production.');
+  if (!process.env.BLOB_READ_WRITE_TOKEN && !process.env.SITE_DATA_DIR) throw new Error('Set SITE_DATA_DIR or BLOB_READ_WRITE_TOKEN for production storage.');
+  if (process.env.SITE_DATA_DIR) {
+    if (!path.isAbsolute(process.env.SITE_DATA_DIR)) throw new Error('SITE_DATA_DIR must be an absolute path.');
+    const dataDir = path.resolve(process.env.SITE_DATA_DIR);
+    if (dataDir === ROOT || dataDir.startsWith(ROOT + path.sep)) throw new Error('SITE_DATA_DIR must be outside the public site directory.');
+  }
+} else if (!process.env.BLOB_READ_WRITE_TOKEN) console.log('[dev] no BLOB_READ_WRITE_TOKEN: reading/writing data/site.json and dev/.data/*.json on disk');
 
 // Same rewrites as vercel.json.
 const REWRITES = [
@@ -40,7 +50,7 @@ const MIME = {
 };
 
 // Never serve these (mirrors what Vercel would not expose as static files).
-const BLOCKED = /(^|\/)\.|^\/(api|node_modules)(\/|$)|^\/package(-lock)?\.json$|^\/vercel\.json$/;
+const BLOCKED = /(^|\/)\.|^\/(api|dev|node_modules)(\/|$)|^\/(server\.mjs|package(-lock)?\.json|vercel\.json)$/;
 
 function sendText(res, code, msg) {
   res.writeHead(code, { 'Content-Type': 'text/plain; charset=utf-8' });
@@ -141,4 +151,4 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, HOST, () => console.log(`[dev] Kayzee XP on http://${HOST}:${PORT}  (admin: http://${HOST}:${PORT}/admin)`));
+server.listen(PORT, HOST, () => console.log(`[${PROD ? 'prod' : 'dev'}] Kartik XP on http://${HOST}:${PORT}  (admin: http://${HOST}:${PORT}/admin)`));

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kartik Sakhuja · Come on in</title>
+  <meta name="description" content="Step into Kartik Sakhuja's cozy workspace. Explore AI, computer vision, full-stack and cloud projects on an interactive laptop.">
+  <meta name="author" content="Kartik Sakhuja">
+  <meta name="theme-color" content="#1b100b">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kartik Sakhuja · A little room for big ideas">
+  <meta property="og:description" content="A cozy workspace, an open laptop, and a portfolio to explore.">
+  <meta property="og:image" content="/studio/kartik-room.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%238b501f'/%3E%3Ctext x='8' y='11' text-anchor='middle' font-size='9' fill='%23fff3d9'%3EKS%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="/studio/kartik-room.png" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="/studio/studio.css">
+  <link rel="stylesheet" href="/studio/objects.css">
+  <link rel="stylesheet" href="/studio/depth.css">
+  <script type="module" src="/studio/studio.js"></script>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <main id="room" aria-label="Kartik's workspace">
+    <div id="camera">
+      <img class="room-photo" src="/studio/kartik-room.png" alt="A cozy evening workspace inspired by Kartik's laptop and ring lamp, with fairy lights, plants and a dusk window" width="1672" height="941" fetchpriority="high">
+      <div id="screen">
+        <img id="desktop-preview" src="/studio/desktop-preview.jpg" alt="" aria-hidden="true">
+        <div id="screen-light" aria-hidden="true"></div>
+        <button id="enter-screen" aria-label="Enter Kartik's portfolio on the laptop">
+          <span class="screen-label"><span class="status-dot"></span> Come on in <span aria-hidden="true">↗</span></span>
+        </button>
+        <div id="power-screen" aria-hidden="true"><div class="power-boot-logo"><strong>Kartik<span>xp</span></strong><span class="power-boot-bar"><i></i></span></div></div>
+      </div>
+      <button id="laptop-power" aria-label="Turn off laptop" aria-pressed="true" title="Turn off laptop"><span class="power-button-hint">Power</span></button>
+      <div id="lamp-pool" class="room-effect" aria-hidden="true"></div>
+      <svg id="lamp-emitter" class="room-effect" aria-hidden="true" viewBox="0 0 256 158"><ellipse cx="128" cy="79" rx="109" ry="40" transform="rotate(-21 128 79)"/></svg>
+      <div id="coffee-steam" class="room-effect" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div id="board-led" class="room-effect" aria-hidden="true"></div>
+      <div id="window-night" class="room-effect" aria-hidden="true"></div>
+      <div id="fairy-glows" class="room-effect" aria-hidden="true"></div>
+      <button id="lamp-head" class="object-hotspot" data-object="lamp" data-hint="Ring lamp · tap to change colour, hold to dim" tabindex="-1" aria-label="Ring lamp: tap for colour, hold for brightness"></button>
+      <button id="lamp" class="object-hotspot" data-object="lamp" data-hint="Lamp switch · tap for colour, hold to dim" aria-label="Ring lamp: tap for colour, hold for brightness" aria-describedby="lamp-help"></button>
+      <button id="plant" class="object-hotspot" data-object="plant" data-hint="A little room to grow" aria-label="Water the plant"></button>
+      <button id="notebook" class="object-hotspot" data-object="notebook" data-hint="Rough book · leave an idea" aria-label="Open the writable rough book"></button>
+      <button id="board" class="object-hotspot" data-object="board" data-hint="Raspberry Pi · explore all 40 pins" aria-label="Explore the Raspberry Pi and its GPIO pins"></button>
+      <button id="coffee" class="object-hotspot" data-object="coffee" data-hint="Coffee break · take thirty seconds" aria-label="Take a coffee break"></button>
+      <button id="books" class="object-hotspot" data-object="books" data-hint="The bookshelf · learning and milestones" aria-label="Explore Kartik's education and certifications"></button>
+      <button id="window" class="object-hotspot" data-object="window" data-hint="Dusk or late night?" aria-label="Switch the window to night" aria-pressed="false"></button>
+      <button id="fairy-lights" class="object-hotspot" data-object="lights" data-hint="Fairy lights · a little extra glow" aria-label="Turn off the fairy lights" aria-pressed="true"></button>
+      <button id="constellation" class="object-hotspot" data-object="constellation" data-hint="A small constellation of big ideas" aria-label="Explore Kartik's idea constellation"><span aria-hidden="true">✧</span></button>
+    </div>
+    <div class="vignette" aria-hidden="true"></div>
+  </main>
+  <header id="room-header">
+    <a class="identity" href="/studio" aria-label="Kartik Sakhuja's room"><span class="identity-name">Kartik Sakhuja<span class="period">.</span></span><span class="identity-role">AI · Full Stack · Cloud</span></a>
+    <nav aria-label="Quick links"><button class="glass-button" id="hiring-fit">Hiring? Find my fit <span aria-hidden="true">↗</span></button><button class="glass-button" id="quick-resume">Résumé <span aria-hidden="true">↗</span></button><a class="glass-button" href="mailto:kartik.sakhuja2004@gmail.com">Say hello <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <div id="room-invitation"><span class="invitation-line"></span><p>A little room for big ideas.</p><span class="invitation-hint">Click the laptop to explore</span></div>
+  <footer id="room-footer"><span>PUNE, INDIA <span class="footer-dot">·</span> BUILT WITH CURIOSITY</span><a href="/?desktop=1">Skip to desktop <span aria-hidden="true">↗</span></a></footer>
+  <div id="desktop-controls" hidden><button id="back" class="glass-button">← Back to room</button><button id="laptop-power-menu" class="glass-button" aria-label="Turn off laptop">⏻ Power off</button><a class="glass-button" href="/?desktop=1">Full screen <span aria-hidden="true">↗</span></a></div>
+  <div id="loading" role="status" hidden><span class="status-dot"></span> Opening the laptop…</div>
+  <button id="object-back" class="glass-button">← Back to room</button>
+  <div id="toast" role="status"></div>
+  <div id="room-music" hidden aria-label="Background music controls"><span class="room-music-disc" aria-hidden="true">♫</span><button id="room-music-open" title="Open music on the laptop"><strong id="room-music-title">Soothing Music</strong><span id="room-music-status">Paused</span></button><button id="room-music-toggle" aria-label="Play background music">▶</button><button id="room-music-mute" aria-label="Mute website">♪</button></div>
+  <div id="object-tooltip" role="tooltip" hidden></div>
+  <div id="lamp-readout" hidden><div><span id="lamp-colour">White</span><strong id="lamp-level">75%</strong></div><div class="lamp-meter"><i></i></div><p id="lamp-help">Tap: colour · Hold: brightness · ↑ ↓: fine-tune</p></div>
+  <div id="room-discovery"><button id="discover-room" class="glass-button" aria-expanded="false" aria-controls="room-object-list"><span aria-hidden="true">✧</span> Explore the room <span id="discovery-count">0 / 10</span></button><div id="room-object-list" hidden></div></div>
+  <dialog id="object-dialog" aria-labelledby="object-title"><button id="close-object" class="dialog-close" aria-label="Close room object">×</button><p id="object-eyebrow" class="eyebrow"></p><h1 id="object-title"></h1><div id="object-content"></div></dialog>
+  <dialog id="resume-dialog" aria-labelledby="resume-name">
+    <button id="close-resume" class="dialog-close" aria-label="Close résumé">×</button>
+    <p class="eyebrow">THE ORIGINAL DOCUMENT</p><h1 id="resume-name">My résumé</h1>
+    <div class="dialog-links"><a class="primary-link" href="/data/Kartik_Sakhuja_Resume.pdf" download="Kartik_Sakhuja_Resume.pdf">Download PDF ↓</a><a href="/data/Kartik_Sakhuja_Resume.pdf" target="_blank" rel="noopener">Open PDF in new tab ↗</a></div>
+    <iframe id="resume-pdf" title="Kartik Sakhuja — original résumé PDF" data-src="/data/Kartik_Sakhuja_Resume.pdf"></iframe>
+  </dialog>
+  <noscript><div class="no-js">Welcome to Kartik's room. <a href="/data/Kartik_Sakhuja_Resume.pdf">Download my résumé</a> or <a href="mailto:kartik.sakhuja2004@gmail.com">get in touch</a>.</div></noscript>
+</body>
+</html>

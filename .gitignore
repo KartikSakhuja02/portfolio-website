@@ -1,6 +1,8 @@
 # secrets and local-only files
 ADMIN-PASSWORD.txt
 .env*
+*.pem
+*.key
 .vercel/
 node_modules/
 .DS_Store
@@ -18,3 +20,8 @@ room/__pycache__/
 # old working copies
 room/*.v[0-9].py
 room/web-*
+
+# Local PDF review and browser verification artifacts
+tmp/
+kartik-xp-site.tar.gz
+my resume/

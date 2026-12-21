@@ -1,4 +1,4 @@
-// Kayzee XP spike — original pixel-art sprite data + voxel models.
+// Kartik XP spike — original pixel-art sprite data + voxel models.
 // One source of truth: every icon is a voxel volume. The 2D icon (title bar,
 // taskbar, dialog) is the orthographic front projection of that same volume.
 
@@ -250,17 +250,12 @@ export function buildMonitor() {
   const v = new Vox();
   const BZ = '#e6dfcd', BZs = '#cfc6b0', BZd = '#b3a98f', OUT = '#6e6656';
   // front bezel sprite 20 x 16 (rows top->bottom)
+  const initials = ['10001011111', '10010010000', '10100010000', '11000011111', '10100000001', '10010000001', '10001011111'];
   const scr = [
     'kkkkkkkkkkkkkkkk',
-    'kSggSSSSSSSSSSSk',
-    'kSgSSSSHHHHSSSSk',
-    'kSSSSSHHHHHHSSSk',
-    'kSSSSSHFFFFHSSSk',
-    'kSSSSSFoFFoFSSSk',
-    'kSSSSSFFFFFFSSSk',
-    'kSSSSSSFmmFSSSSk',
-    'kSSSSTTTFFTTTSSk',
-    'kSSSTTTTTTTTTTSk',
+    'kSSSSSSSSSSSSSSk',
+    ...initials.map(row => 'kSS' + row.replace(/1/g, 'T').replace(/0/g, 'S') + 'Sk'),
+    'kSSSSSSSSSSSSSSk',
     'kkkkkkkkkkkkkkkk',
   ];
   const front = [];
@@ -540,7 +535,7 @@ export function buildPaint() {
   return flat(rows, { K: '#8b5a2b', w: '#e8c48e', r: '#e3392f', y: '#ffd23a', g: '#3fb64e', b: '#2f6fe0', p: '#c04fd8', H: '#c98a3a', m: '#bfc4cc', T: '#2b2b30' });
 }
 
-// Kayzee Explorer: globe with a gold orbit
+// Kartik Explorer: globe with a gold orbit
 export function buildBrowser() {
   const S = 17, c = 8;
   const rows = gen(S, S, (x, y) => {
@@ -619,27 +614,15 @@ export function buildPinball() {
   return flat(rows, { K: '#3c424c', W: '#ffffff', s: '#d6dbe2', S: '#9aa3ae', R: '#d8302a', y: '#ffd23a' });
 }
 
-// voxel portrait for the login / Start menu tile (original, not a likeness)
+// Pixel initials for the login and Start menu, matching the About Me avatar.
 export function buildAvatar() {
-  const rows = [
-    'ssssssssssssssss',
-    'ssssshhhhhhsssss',
-    'sssshhhhhhhhhsss',
-    'ssshhhhhhhhhhhss',
-    'ssshhFFFFFFFhhss',
-    'ssshFFFFFFFFFhss',
-    'ssshFeeFFFeeFhss',
-    'sssFFkFFFFFkFFss',
-    'sssFFFFFnFFFFFss',
-    'ssssFFFFnnFFFsss',
-    'ssssFbFmmmFbFsss',
-    'sssssbbbbbbbssss',
-    'sssscccFFFcccsss',
-    'ssccccccWcccccss',
-    'scccccccWccccccs',
-    'ccccccccWccccccc',
-  ];
-  return flat(rows, { s: '#8ec3f5', h: '#1d1410', F: '#c98d62', e: '#3a2618', k: '#1a1a1a', n: '#a8714a', m: '#8a3b2e', b: '#3b2a20', c: '#f4f4f0', W: '#c9ccd2' });
+  const letters = ['10001011111', '10010010000', '10100010000', '11000011111', '10100000001', '10010000001', '10001011111'];
+  const rows = gen(16, 16, (x, y) => {
+    if (y === 1 && x > 0 && x < 15) return 'h';
+    if (y >= 4 && y < 11 && x >= 2 && x < 13 && letters[y - 4][x - 2] === '1') return 'w';
+    return y < 8 ? 's' : 'b';
+  });
+  return flat(rows, {s: '#5c9ef0', b: '#245bb6', h: '#9fd8ff', w: '#fff5cc'});
 }
 
 // boot / login logo: a window frame opening onto the hill (four panes: sky, cloud, hill, grass)

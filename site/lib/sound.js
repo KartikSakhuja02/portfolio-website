@@ -4,7 +4,9 @@ let ac = null, master = null, comp = null;
 let state = { v: 0.7, m: false };
 try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && typeof s.v === 'number') state = { v: Math.min(1, Math.max(0, s.v)), m: !!s.m }; } catch (_) {}
 const listeners = new Set();
+const voices = new Set();
 let unlocked = false;
+function track(node) { voices.add(node); node.addEventListener('ended',()=>voices.delete(node),{once:true}); return node; }
 
 function gainValue() { return state.m ? 0 : state.v * state.v * 0.9; }
 
@@ -34,11 +36,23 @@ export function isMuted() { return state.m; }
 export function setVolume(v) { state.v = Math.min(1, Math.max(0, v)); save(); }
 export function setMuted(m) { state.m = !!m; save(); }
 export function onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); }
-function save() {
-  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {}
+export function syncSettings() {
+  try {
+    const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(saved&&Number.isFinite(saved.v))state={v:Math.min(1,Math.max(0,saved.v)),m:!!saved.m};
+  } catch {}
+  applySettings();
+}
+function applySettings() {
   if (master) master.gain.setTargetAtTime(gainValue(), ac.currentTime, 0.015);
   listeners.forEach((f) => f({ ...state }));
 }
+addEventListener('storage',event=>{if(event.key===KEY||event.key===null)syncSettings();});
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {}
+  applySettings();
+}
+export function stop() { voices.forEach(node=>{try{node.stop();}catch{}}); voices.clear(); }
 // a node app code can route its own audio through (respects master volume / mute)
 export function output() { const a = ensure(); return a ? master : null; }
 export function context() { return ensure(); }
@@ -50,7 +64,7 @@ function env(g, t, a, peak, d, sustain = 0.0001) {
   g.gain.exponentialRampToValueAtTime(Math.max(sustain, 0.0001), t + a + d);
 }
 function tone(type, f0, f1, t, dur, peak, { a = 0.004, dest = master, detune = 0, q } = {}) {
-  const o = ac.createOscillator(), g = ac.createGain();
+  const o = track(ac.createOscillator()), g = ac.createGain();
   o.type = type; o.frequency.setValueAtTime(f0, t);
   if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + dur * 0.9);
   o.detune.value = detune;
@@ -64,7 +78,7 @@ function noise(t, dur, peak, { from = 800, to = 3000, type = 'bandpass', Q = 0.8
   const n = Math.max(1, Math.floor(ac.sampleRate * dur));
   const buf = ac.createBuffer(1, n, ac.sampleRate), d = buf.getChannelData(0);
   for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
-  const s = ac.createBufferSource(); s.buffer = buf;
+  const s = track(ac.createBufferSource()); s.buffer = buf;
   const f = ac.createBiquadFilter(); f.type = type; f.Q.value = Q;
   f.frequency.setValueAtTime(from, t); f.frequency.exponentialRampToValueAtTime(to, t + dur);
   const g = ac.createGain(); env(g, t, dur * 0.35, peak, dur * 0.65);
@@ -90,7 +104,7 @@ const VOICES = {
     const pad = [155.56, 233.08, 311.13, 392.0, 466.16];
     pad.forEach((f, i) => {
       [-7, 7].forEach((dt) => {
-        const o = ac.createOscillator(), g = ac.createGain(), lp = ac.createBiquadFilter();
+        const o = track(ac.createOscillator()), g = ac.createGain(), lp = ac.createBiquadFilter();
         o.type = i < 2 ? 'sine' : 'triangle'; o.frequency.value = f; o.detune.value = dt;
         lp.type = 'lowpass'; lp.frequency.setValueAtTime(600, t); lp.frequency.linearRampToValueAtTime(2400, t + 1.6);
         g.gain.setValueAtTime(0.0001, t);

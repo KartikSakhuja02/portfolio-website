@@ -1,4 +1,4 @@
-// Kayzee XP window manager (core).
+// Kartik XP window manager (core).
 // A window = one DOM element placed in 3D by CSS3DRenderer (never re-parented, so iframes never reload)
 //          + a thick bevelled WebGL slab drawn in the front layer (with a hole where the DOM face is)
 //          + an invisible box in the world that casts the window's shadow onto the grass.
@@ -215,7 +215,7 @@ export function createWM(stage) {
       }
     }
     crash(e) {
-      console.warn(`[kayzee-xp] ${this.id} crashed:`, e);
+      console.warn(`[kartik-xp] ${this.id} crashed:`, e);
       const title = this.def.title || this.id;
       this.close(true);
       showError(`${title} has encountered a problem and needs to close.`, String((e && e.message) || e || ''));
@@ -415,6 +415,9 @@ export function createWM(stage) {
     pop() { const a = this.restPose(); a.s *= 0.985; this.animate(a, null, 160, easeOut); }
     close(silent) {
       if (this.closing) return;
+      // Keep a music iframe in its original DOM parent: reparenting or disposing
+      // an iframe reloads its player and interrupts the audio.
+      if (!silent && this.def.backgroundPlayback) { this.minimize(); return; }
       this.closing = true;
       if (!silent) stage.sound.play('close');
       const to = this.restPose(); to.s *= 0.94; to.op = 0;
@@ -555,8 +558,8 @@ export function createWM(stage) {
     try { def = await loadApp(id); }
     catch (e) {
       endBusy(0);
-      console.warn(`[kayzee-xp] could not load ${id}:`, e);
-      showError(`Kayzee XP cannot find '${id}'. Make sure you typed the name correctly, and then try again.`, `apps/${id}.js could not be loaded.`);
+      console.warn(`[kartik-xp] could not load ${id}:`, e);
+      showError(`Kartik XP cannot find '${id}'. Make sure you typed the name correctly, and then try again.`, `apps/${id}.js could not be loaded.`);
       return null;
     }
     if (def.single !== false) {

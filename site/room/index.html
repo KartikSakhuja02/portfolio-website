@@ -3,19 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kayzee XP: Kshitiz Mittal's room</title>
-<meta name="description" content="Kshitiz Mittal (Kayzee): PR & Communications, Content & Social Media, Brand Storytelling. Step into the room and power on the portfolio.">
+<script>
+  // Keep the original rendered room available as an alternate, while /room opens Kartik's own workspace.
+  if (!new URLSearchParams(location.search).has('classic') && !location.pathname.startsWith('/hi/')) {
+    location.replace('/studio' + location.search + location.hash);
+  }
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%23245edc'/%3E%3Ctext x='8' y='11' text-anchor='middle' font-size='9' fill='white'%3EKS%3C/text%3E%3C/svg%3E">
+<title>Kartik XP · Kartik Sakhuja's Room</title>
+<meta name="description" content="Kartik Sakhuja · AI, Computer Vision, Full-Stack Development, Cloud &amp; Data. Explore my resume, projects and experience in an interactive 3D portfolio.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Kshitiz Mittal (Kayzee) · PR, Content &amp; Brand Storytelling">
-<meta property="og:description" content="Step into the room and power on the portfolio: résumé, campaigns, photography and a way to say hello.">
-<meta property="og:image" content="https://kayzee-room.vercel.app/room/og.jpg">
+<meta property="og:title" content="Kartik Sakhuja · AI, Computer Vision, Full-Stack Development, Cloud &amp; Data. Explore my resume, projects and experience in an interactive 3D portfolio.">
+<meta property="og:description" content="Kartik Sakhuja · AI, Computer Vision, Full-Stack Development, Cloud &amp; Data. Explore my resume, projects and experience in an interactive 3D portfolio.">
+<meta property="og:image" content="/room/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:url" content="https://kayzee-room.vercel.app/room">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Kshitiz Mittal (Kayzee) · Portfolio">
-<meta name="twitter:description" content="PR &amp; communications · Content &amp; social media · Brand storytelling. Step into the room and power on the portfolio.">
-<meta name="twitter:image" content="https://kayzee-room.vercel.app/room/og.jpg">
+<meta name="twitter:title" content="Kartik Sakhuja · AI, Computer Vision, Full-Stack Development, Cloud &amp; Data. Explore my resume, projects and experience in an interactive 3D portfolio.">
+<meta name="twitter:description" content="Kartik Sakhuja · AI, Computer Vision, Full-Stack Development, Cloud &amp; Data. Explore my resume, projects and experience in an interactive 3D portfolio.">
+<meta name="twitter:image" content="/room/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap">
@@ -23,7 +29,6 @@
 <link rel="preload" href="/room/room.glb" as="fetch" crossorigin>
 <link rel="preload" href="/room/projA.jpg" as="image" crossorigin>
 <link rel="preload" href="/room/room.json" as="fetch" crossorigin>
-<link rel="canonical" href="https://kayzee-room.vercel.app/room">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js">
 <style>
   html, body { margin: 0; height: 100%; background: #2a1d14; overflow: hidden; font-family: Tahoma, Verdana, sans-serif; }
@@ -124,7 +129,7 @@
 </script>
 </head>
 <body>
-  <img id="poster" src="/room/poster.jpg" alt="Kshitiz Mittal's desk: a 90s computer in a sunlit room">
+  <img id="poster" src="/room/poster.jpg" alt="Kartik Sakhuja's desk: a 90s computer in a sunlit room">
   <div id="loadbar"><i></i></div>
   <div id="hint">Click the computer to power on</div>
   <button id="skip" class="btn">Skip to portfolio ›</button>
@@ -147,7 +152,7 @@
   <div id="note"><span>💻 Best experienced on a laptop or desktop. You're seeing the pocket version.</span><button id="note-x" aria-label="Dismiss">✕</button></div>
   <div id="crt"><div class="glass"></div></div>
   <div id="fade"></div>
-  <noscript><p style="color:#fff">Kshitiz Mittal: PR &amp; Communications · Content &amp; Social Media. <a href="/" style="color:#9cf">Open the portfolio</a></p></noscript>
+  <noscript><p style="color:#fff">Kartik Sakhuja: AI &amp; Computer Vision · Full-Stack Development. <a href="/" style="color:#9cf">Open the portfolio</a></p></noscript>
   <script type="module" src="/room/room.js"></script>
 </body>
 </html>

@@ -18,6 +18,15 @@ export function extractIframeSrc(input) {
 export function normalizeUrl(input) {
   let s = extractIframeSrc(input);
   if (!s) return '';
+  // Bundled pages, documents and images stay on the current deployment.
+  if (/^\/(?!\/)/.test(s)) {
+    if (/[\\\u0000-\u0020\u007f]/.test(s)) return '';
+    try {
+      const local = new URL(s, 'https://portfolio.local');
+      if (local.origin !== 'https://portfolio.local') return '';
+      return local.pathname + local.search + local.hash;
+    } catch { return ''; }
+  }
   if (s.startsWith('//')) s = 'https:' + s;
   else if (/^www\./i.test(s)) s = 'https://' + s;
   let u;
@@ -94,6 +103,7 @@ export function detectType(input) {
 export function providerName(input) {
   const url = normalizeUrl(input);
   if (!url) return '';
+  if (url.startsWith('/')) return 'Portfolio';
   if (youtubeId(url)) return 'YouTube';
   if (vimeoId(url)) return 'Vimeo';
   try {
