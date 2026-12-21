@@ -24,7 +24,7 @@ npm run dev
 
 The local admin password defaults to `kartik-dev`. Set `ADMIN_PASSWORD` and `SESSION_SECRET` in `site/.env.local` to override it. Local edits are saved on disk.
 
-The laptop always shows the original 3D desktop. In Chrome, enable **Use graphics acceleration when available** at `chrome://settings/system` and relaunch Chrome if the desktop runs slowly. The hidden desktop pauses rendering while visitors are in the room.
+The laptop always shows the original 3D desktop. On software-rendered WebGL, the completed background frame stays on screen while the windows, taskbar and controls remain responsive; it is repainted for a time-of-day change or resize. Accelerated browsers retain the ambient background animation. The hidden desktop pauses rendering while visitors are in the room.
 
 ## Deploy on AWS
 

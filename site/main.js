@@ -522,8 +522,12 @@ function renderFx() {
   }
 }
 let fxRenders = 0, shadowRenders = 0;
+// Software WebGL can take seconds to repaint this world. Keep its exact rendered
+// frame while the CSS3D windows, taskbar, audio and controls remain live.
+let softwareWorldFrozen = false, softwareWorldTime = T_SHOT, softwareRefreshTimer = 0, softwareSizePending = false;
 // skipWorld: leave the hill as it was last drawn (it is hidden behind a full-size window, or this is an idle half-rate frame)
 function render(skipWorld) {
+  if (softwareWorldFrozen) skipWorld = true;
   if (!skipWorld) {
     sky.position.copy(camera.position);
     renderer.info.reset();
@@ -533,7 +537,25 @@ function render(skipWorld) {
   if (cssDirty) { cssDirty = false; labelRenderer.render(labelScene, camera); cssRenderer.render(cssScene, camera); }
   if (fxDirty) { renderFx(); fxRenders++; }
 }
-function renderOnce() { update(T_SHOT + (performance.now() - t0) / 1000); markFx(); markCss(); markShadow(); render(); }
+function renderOnce() {
+  softwareWorldTime = T_SHOT + (performance.now() - t0) / 1000;
+  update(softwareWorldTime); markFx(); markCss(); markShadow(); render();
+}
+function refreshSoftwareWorld() {
+  if (!SOFTWARE_GL || !softwareWorldFrozen) return;
+  if (softwareSizePending) {
+    renderer.setSize(view.w, view.h); composer.setSize(view.w, view.h); fxRenderer.setSize(view.w, view.h);
+    softwareSizePending = false;
+  }
+  syncCelestial(performance.now());
+  softwareWorldFrozen = false;
+  renderOnce();
+  softwareWorldFrozen = true;
+}
+function scheduleSoftwareWorldRefresh(delay = 0) {
+  clearTimeout(softwareRefreshTimer);
+  softwareRefreshTimer = setTimeout(refreshSoftwareWorld, delay);
+}
 
 // ------------------------------------------------------------------ pointer: 3D cursor, parallax, icon hover / select / open
 const ptr = { x: -1, y: -1, nx: 0, ny: 0, has: false, t: 0, moved: false, overUI: true, inside: false, touch: IS_TOUCH, down: null };
@@ -823,13 +845,22 @@ function setTimeOfDay(name, { instant = false, remember = true } = {}) {
   document.documentElement.dataset.tod = name;
   (stage.todListeners || []).forEach((f) => f(name));
   if (remember) { try { localStorage.setItem('kz.tod', name); } catch (_) {} }
+  if (SOFTWARE_GL && softwareWorldFrozen) {
+    todFrom = null; todTo = TOD[name]; applyState(TOD[name]); mixState(TOD[name], TOD[name], 1, todCur);
+    // A theme change is rare: render one exact frame, then keep it on screen.
+    scheduleSoftwareWorldRefresh();
+    return;
+  }
   if (instant || paused || SHOT) { todFrom = null; todTo = TOD[name]; applyState(TOD[name]); mixState(TOD[name], TOD[name], 1, todCur); return; }
   todFrom = mixState(todCur, todCur, 1, readState()); // snapshot of where we are now (mid-fade safe)
   todTo = TOD[name]; todT0 = performance.now();
 }
-stage.onFrame((now) => {
+function syncCelestial(now) {
   stars.position.copy(camera.position); stars.material.uniforms.uTime.value = now / 1000; stars.material.uniforms.uDpr.value = DPR;
   if (disc.visible) { disc.position.copy(camera.position).addScaledVector(disc.userData.dir, 45000); disc.quaternion.copy(camera.quaternion); }
+}
+stage.onFrame((now) => {
+  syncCelestial(now);
   if (!todFrom) return;
   const t = Math.min(1, (now - todT0) / TOD_MS), e = t * t * (3 - 2 * t);
   if (t >= 1) { todFrom = null; applyState(todTo); mixState(todTo, todTo, 1, todCur); return; } // exact end values (Day == locked look)
@@ -852,7 +883,13 @@ function applySize(w, h) {
   view.w = w; view.h = h;
   camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan((h / 2) / D));
   camera.aspect = w / h; camera.updateProjectionMatrix();
-  renderer.setSize(w, h); composer.setSize(w, h); fxRenderer.setSize(w, h); cssRenderer.setSize(w, h); labelRenderer.setSize(w, h);
+  if (SOFTWARE_GL && softwareWorldFrozen) {
+    softwareSizePending = true;
+    scheduleSoftwareWorldRefresh(220);
+  } else {
+    renderer.setSize(w, h); composer.setSize(w, h); fxRenderer.setSize(w, h);
+  }
+  cssRenderer.setSize(w, h); labelRenderer.setSize(w, h);
   finish.uniforms.uRes.value.set(w, h);
   markFx(); markCss(); markShadow();
 }
@@ -913,7 +950,7 @@ function trackFrame(now, dt) {
   stats.frames++;
   stats.win.push(dt); if (stats.win.length > 120) stats.win.shift();
   adaptT += dt;
-  if (!SHOT && slowLevel < 4 && adaptT > 3000 && stats.win.length >= 120) {
+  if (!SHOT && !SOFTWARE_GL && slowLevel < 4 && adaptT > 3000 && stats.win.length >= 120) {
     const avg = stats.win.reduce((a, b) => a + b, 0) / stats.win.length;
     // slow on average AND hardly ever on time (a throttled tab still has bursts of on-time frames) AND the card itself is slow
     const onTime = stats.win.filter((d) => d < 20).length / stats.win.length;
@@ -947,7 +984,7 @@ function loop(now) {
   last = now;
   trackFrame(now, dt);
   simT += dt / 1000;
-  const t = T_SHOT + simT;
+  const t = SOFTWARE_GL && softwareWorldFrozen ? softwareWorldTime : T_SHOT + simT;
   // icon hover easing
   for (const o of iconObjs) {
     if (o.hover !== o.hoverT) { o.hover += (o.hoverT - o.hover) * Math.min(1, dt / 70); if (Math.abs(o.hover - o.hoverT) < 0.002) o.hover = o.hoverT; }
@@ -961,7 +998,7 @@ function loop(now) {
   // gentle mouse parallax over the desktop; eases back to the crisp rest pose when idle, over UI, or while working a window
   const idle = !ptr.has || now - ptr.t > 1500;
   const working = ptr.overUI || holdCount > 0 || wm.blocksParallax();
-  const k = (idle || working || ptr.touch || MOBILE) ? 0 : 1;
+  const k = (SOFTWARE_GL || idle || working || ptr.touch || MOBILE) ? 0 : 1;
   camTarget.set(REST_LIVE.x + ptr.nx * 36 * k, REST_LIVE.y - ptr.ny * 20 * k, REST_LIVE.z);
   const camMoving = camera.position.x !== camTarget.x || camera.position.y !== camTarget.y;
   if (camMoving) {
@@ -1018,6 +1055,7 @@ async function start() {
   cursor.position.copy(CUR_HERO); cursorProxy.position.copy(CUR_HERO);
   setTimeOfDay(initialTimeOfDay(), { instant: true, remember: false });
   renderOnce();
+  if (SOFTWARE_GL) softwareWorldFrozen = true;
   window.__kzReady = true;
   shell.start({
     showDesktop() { shellDesktopVisible = true; syncDesktopRendering(); },
