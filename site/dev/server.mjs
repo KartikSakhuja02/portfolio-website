@@ -1,11 +1,11 @@
 // Local dev server: static files + /api/* handlers, mimicking Vercel.
 // Usage: node dev/server.mjs   (PORT env to override 7500)
 import http from 'node:http';
-import { stat, readFile } from 'node:fs/promises';
+import { stat, readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
-import { randomBytes } from 'node:crypto';
+import { randomBytes, createHmac, timingSafeEqual } from 'node:crypto';
 
 const ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const HOST = '127.0.0.1';
@@ -96,6 +96,34 @@ function readBody(req, limit = 1024 * 1024) {
   });
 }
 
+// GitHub push notification. Signature is checked against the unmodified body
+// before parsing JSON. systemd.path watches the trigger file and starts the
+// existing deployment service; the minute timer remains a fallback.
+async function handleGitHubWebhook(req, res) {
+  const secret = process.env.GITHUB_WEBHOOK_SECRET;
+  const trigger = process.env.GITHUB_DEPLOY_TRIGGER;
+  if (!secret || !trigger) return sendText(res, 404, 'Not found');
+  if (req.method !== 'POST') return sendText(res, 405, 'Method not allowed');
+  const raw = await readBody(req, 2 * 1024 * 1024);
+  const signature = req.headers['x-hub-signature-256'];
+  const expected = `sha256=${createHmac('sha256', secret).update(raw).digest('hex')}`;
+  if (typeof signature !== 'string' || signature.length !== expected.length ||
+      !timingSafeEqual(Buffer.from(signature), Buffer.from(expected))) {
+    return sendText(res, 401, 'Invalid signature');
+  }
+  let payload;
+  try { payload = JSON.parse(raw.toString('utf8')); }
+  catch { return sendText(res, 400, 'Invalid JSON'); }
+  if (req.headers['x-github-event'] === 'ping') return sendText(res, 200, 'pong');
+  if (req.headers['x-github-event'] !== 'push' ||
+      payload?.repository?.full_name !== 'KartikSakhuja02/portfolio-website' ||
+      payload?.ref !== 'refs/heads/main' || payload?.deleted) {
+    return sendText(res, 200, 'Ignored');
+  }
+  await writeFile(trigger, `${Date.now()}\n`);
+  return sendText(res, 202, 'Deployment queued');
+}
+
 function decorate(res) {
   res.status = (code) => { res.statusCode = code; return res; };
   res.json = (obj) => { if (!res.getHeader('Content-Type')) res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.end(JSON.stringify(obj)); return res; };
@@ -125,7 +153,9 @@ const server = http.createServer(async (req, res) => {
   const t0 = Date.now();
   const url = new URL(req.url, `http://${req.headers.host || HOST}`);
   try {
-    if (url.pathname === '/api' || url.pathname.startsWith('/api/')) {
+    if (url.pathname === '/hooks/github') {
+      await handleGitHubWebhook(req, res);
+    } else if (url.pathname === '/api' || url.pathname.startsWith('/api/')) {
       await handleApi(req, res, url);
     } else {
       if (req.method !== 'GET' && req.method !== 'HEAD') return sendText(res, 405, 'Method not allowed');

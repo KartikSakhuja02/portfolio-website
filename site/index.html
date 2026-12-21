@@ -154,22 +154,7 @@
     </div>
   </noscript>
 
-  <script type="module">
-    // A software WebGL renderer cannot keep up with the full 3D desktop.
-    // Keep the same room entrance, and use its lightweight desktop on those browsers.
-    const q = new URLSearchParams(location.search);
-    let software = false;
-    if (!q.has('shot') && !q.has('force3d')) {
-      try {
-        const gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true, powerPreference: 'high-performance' });
-        const ext = gl?.getExtension('WEBGL_debug_renderer_info');
-        const name = gl && String(ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
-        software = !gl || /swiftshader|llvmpipe|softpipe|software rasterizer/i.test(name);
-        gl?.getExtension('WEBGL_lose_context')?.loseContext();
-      } catch { software = true; }
-    }
-    if (software) await import('./lite-desktop.js');
-    else { await import('./lib/boot.js'); await import('./main.js'); }
-  </script>
+  <script type="module" src="lib/boot.js"></script>
+  <script type="module" src="main.js" onerror="window.__kzErr && window.__kzErr('module script failed to load')"></script>
 </body>
 </html>
