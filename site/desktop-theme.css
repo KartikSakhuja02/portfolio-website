@@ -1,0 +1,51 @@
+/* Version themes reuse the same app instances, media players and window actions. */
+#version-wallpaper,#version-shortcuts { display:none; }
+.desktop-update-notice{position:relative;display:grid;place-items:center;border:0;background:transparent;padding:3px;cursor:pointer}.desktop-update-notice::after{content:'';position:absolute;right:0;top:0;width:5px;height:5px;border-radius:50%;background:#ffcb56;border:1px solid #8e601b}.desktop-update-notice:focus-visible{outline:2px solid #f6c65a}
+html:is([data-windows="10"],[data-windows="11"]) { --ui-font:"Segoe UI",Tahoma,sans-serif; --title-font:"Segoe UI",Tahoma,sans-serif; --luna-body:#f4f5f7; }
+html:is([data-windows="10"],[data-windows="11"]) :is(#gl,#fx,#grain,#crt,#css3d-labels,#fast-world,#fast-icons) { visibility:hidden!important; }
+html:is([data-windows="10"],[data-windows="11"]) #version-wallpaper { display:block;position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse at 85% 35%,#126ab5,transparent 60%),linear-gradient(135deg,#030f26,#073c72); }
+html[data-windows="10"] #version-wallpaper::before { content:'';position:absolute;left:58%;top:22%;width:25%;height:48%;background:linear-gradient(90deg,transparent 47%,#082c50 48% 51%,transparent 52%),linear-gradient(transparent 47%,#082c50 48% 51%,transparent 52%),linear-gradient(130deg,#75dfff,#0880d7);transform:perspective(900px) rotateY(-22deg);box-shadow:0 0 95px #10b2ff99; }
+html[data-windows="11"] #version-wallpaper { background:radial-gradient(ellipse at 35% 10%,#e1edff,transparent 60%),linear-gradient(135deg,#b0cdfa,#507bd1); }
+html[data-windows="11"] #version-wallpaper::before,html[data-windows="11"] #version-wallpaper::after {content:'';position:absolute;left:35%;top:12%;width:45%;height:64%;border:65px solid #3070d1;border-radius:54% 22% 58% 25%;transform:rotate(-32deg);box-shadow:inset 15px 10px 30px #b7dcff,18px 15px 0 #74a9f5,40px 22px 0 #497fdb,65px 35px 0 #8fbaff; }
+html[data-windows="11"] #version-wallpaper::after{left:31%;top:24%;transform:rotate(24deg);opacity:.65}
+html:is([data-windows="10"],[data-windows="11"]) #version-shortcuts { display:grid;position:fixed;inset:10px auto 55px 10px;grid-auto-flow:column;grid-template-rows:repeat(5,100px);grid-auto-columns:100px;gap:6px;z-index:1; }
+#version-shortcuts button { display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid transparent;background:transparent;border-radius:3px;color:white;text-shadow:0 1px 3px #000b;font:12px/1.2 "Segoe UI",sans-serif;cursor:pointer;padding:5px;text-align:center; }
+#version-shortcuts button:hover,#version-shortcuts button:focus-visible{background:#ffffff28;border-color:#ffffff66}
+html:is([data-windows="10"],[data-windows="11"]) #taskbar { height:44px;background:#171b24;color:white;box-shadow:0 -1px 0 #ffffff20;z-index:8; }
+html:is([data-windows="10"],[data-windows="11"]) #taskbar::before{display:none}
+html:is([data-windows="10"],[data-windows="11"]) #start{border-radius:0;background:transparent;box-shadow:none;padding:0 16px;font-size:0;text-shadow:none}
+html:is([data-windows="10"],[data-windows="11"]) #start .sicon{width:22px;height:22px;background:linear-gradient(90deg,transparent 44%,#171b24 44% 56%,transparent 56%),linear-gradient(transparent 44%,#171b24 44% 56%,transparent 56%),#eaf4ff}
+html:is([data-windows="10"],[data-windows="11"]) #start canvas{display:none}
+html:is([data-windows="10"],[data-windows="11"]) .task{background:#ffffff0c;border:0;border-bottom:3px solid #72b8f1;box-shadow:none;border-radius:0;max-width:180px;color:white}
+html:is([data-windows="10"],[data-windows="11"]) .task.active{background:#ffffff24}
+html:is([data-windows="10"],[data-windows="11"]) .tray{background:transparent;border:0;box-shadow:none;text-shadow:none}
+html:is([data-windows="10"],[data-windows="11"]) :is(.xpwin,.kz-win.inactive .xpwin){background:#f4f5f7;border:1px solid #adb7c6;border-radius:0;padding:0;box-shadow:0 14px 35px #0004;font-family:"Segoe UI",sans-serif}
+html:is([data-windows="10"],[data-windows="11"]) .fast-window{border-radius:0}
+html:is([data-windows="10"],[data-windows="11"]) :is(.titlebar,.kz-win.inactive .titlebar){height:34px;margin:0;padding:0 0 0 10px;background:#fff;border-radius:0;box-shadow:none}
+html:is([data-windows="10"],[data-windows="11"]) :is(.titlebar .title,.kz-win.inactive .titlebar .title){color:#20252d;text-shadow:none;font:12px "Segoe UI",sans-serif}
+html:is([data-windows="10"],[data-windows="11"]) .caps{gap:0;height:100%;align-items:stretch}
+html:is([data-windows="10"],[data-windows="11"]) .cap{width:35px;height:100%;border:0;border-radius:0;background:transparent;box-shadow:none;opacity:1}
+html:is([data-windows="10"],[data-windows="11"]) .cap::after,html:is([data-windows="10"],[data-windows="11"]) .cap::before{color:#20252d;box-shadow:none}
+html:is([data-windows="10"],[data-windows="11"]) .cap.min::after{background:#20252d;left:12px;top:19px;width:11px;height:1px}
+html:is([data-windows="10"],[data-windows="11"]) .cap.max::after{border:1px solid #20252d;left:12px;top:12px;width:10px;height:10px}
+html:is([data-windows="10"],[data-windows="11"]) .cap.close::before,html:is([data-windows="10"],[data-windows="11"]) .cap.close::after{background:#20252d;left:17px;top:11px;width:1px;height:13px}
+html:is([data-windows="10"],[data-windows="11"]) .cap:hover{background:#dce3ee;filter:none}
+html:is([data-windows="10"],[data-windows="11"]) .cap.close:hover{background:#e85252}
+html:is([data-windows="10"],[data-windows="11"]) :is(#fast-start-menu,.kz-start){background:#212936;border:1px solid #ffffff33;border-radius:0;color:#fff;box-shadow:0 12px 40px #0005}
+html:is([data-windows="10"],[data-windows="11"]) :is(.fast-start-head,.sm-head,.sm-foot,.sm-right){background:#27313e;color:#fff}
+html:is([data-windows="10"],[data-windows="11"]) :is(.fast-start-item,.sm-item){color:inherit}
+html:is([data-windows="10"],[data-windows="11"]) .sm-left{background:#212936}
+html:is([data-windows="10"],[data-windows="11"]) :is(.sm-label,.sm-name){color:inherit;text-shadow:none}
+html:is([data-windows="10"],[data-windows="11"]) :is(.fast-start-item:hover,.sm-item:hover){background:#ffffff20}
+html[data-windows="11"] #taskbar{background:#e8effceF;color:#202b40;padding-left:calc(50% - 240px)}
+html[data-windows="11"] #start .sicon{background:linear-gradient(90deg,transparent 44%,#e8effc 44% 56%,transparent 56%),linear-gradient(transparent 44%,#e8effc 44% 56%,transparent 56%),#1674cb}
+html[data-windows="11"] .task{color:#172b48!important;max-width:100px;border-radius:5px!important}
+html[data-windows="11"] .task.active{background:#fff!important}
+html[data-windows="11"] .tray{color:#202b40}
+html[data-windows="11"] :is(.xpwin,.kz-win.inactive .xpwin,.fast-window){border-radius:9px!important;overflow:hidden}
+html[data-windows="11"] :is(.titlebar,.kz-win.inactive .titlebar){background:#edf3fd!important}
+html[data-windows="11"] :is(#fast-start-menu,.kz-start){left:50%;transform:translateX(-50%);bottom:52px;border-radius:10px;background:#f2f6fe;color:#202d40}
+html[data-windows="11"] :is(.fast-start-head,.sm-head,.sm-foot,.sm-right){background:#e6edf8;color:#202d40}
+html[data-windows="11"] .sm-left{background:#f2f6fe}
+html[data-windows="11"] #version-shortcuts button{color:#142640;text-shadow:0 1px 2px #fff9}
+@media(max-width:700px){html[data-windows="11"] #taskbar{padding-left:0}html:is([data-windows="10"],[data-windows="11"]) #version-shortcuts{grid-template-rows:repeat(5,min(16vh,110px));grid-auto-columns:85px;gap:0}html:is([data-windows="10"],[data-windows="11"]) .task{max-width:90px}html[data-windows="11"] #version-wallpaper::before,html[data-windows="11"] #version-wallpaper::after{border-width:35px;left:25%;width:65%}}

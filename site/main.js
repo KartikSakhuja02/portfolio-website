@@ -16,6 +16,8 @@ import { getSite } from './lib/site.js';
 import { installCursors } from './lib/cursors.js';
 import { createWM } from './wm.js';
 import { createShell } from './shell.js';
+import {installDesktopTheme} from './lib/desktop-theme.js';
+installDesktopTheme();
 
 const params = new URLSearchParams(location.search);
 const SHOT = params.has('shot');
@@ -206,6 +208,8 @@ const cssScene = new THREE.Scene();
 // My Resume and My Projects are the two things a recruiter came for, so they are the biggest icons on the hill;
 // the rest are a little smaller than they were so those two read first.
 const ICONS_HERO = [
+  { key: 'github', label: 'GitHub', at: [640, 400], L: D + 600, px: 120, rot: [0.1, -0.35, 0.04] },
+  { key: 'update', label: 'Windows Update', at: [840, 240], L: D + 600, px: 120, rot: [0.1, -0.35, 0.04] },
   { key: 'music', label: 'Soothing Music', at: [296, 222], L: D + 900, px: 156, rot: [0.16, -0.42, -0.12] },
   { key: 'resume', label: 'My Resume', at: [1050, 150], L: D + 560, px: 172, rot: [0.10, -0.42, 0.07], sel: true },
   { key: 'games', label: 'Games', at: [1330, 172], L: D + 720, px: 138, rot: [0.42, -0.62, 0.02] },
@@ -217,6 +221,8 @@ const ICONS_HERO = [
 ];
 // portrait / phone: two columns the thumb can reach (authored in a 390 x 844 frame)
 const ICONS_GRID = [
+  { key: 'github', label: 'GitHub', at: [196, 310], L: D + 600, px: 64, rot: [0.1, -0.35, 0.04] },
+  { key: 'update', label: 'Windows Update', at: [196, 510], L: D + 600, px: 64, rot: [0.1, -0.35, 0.04] },
   { key: 'music', label: 'Soothing Music', at: [98, 150], L: D + 700, px: 92, rot: [0.16, -0.42, -0.12] },
   { key: 'resume', label: 'My Resume', at: [292, 136], L: D + 500, px: 102, rot: [0.10, -0.42, 0.07], sel: true },
   { key: 'games', label: 'Games', at: [98, 318], L: D + 600, px: 88, rot: [0.42, -0.62, 0.02] },
@@ -226,7 +232,7 @@ const ICONS_GRID = [
   { key: 'leetcode', label: 'LeetCode', at: [292, 746], clear: 60, px: 88, rot: [0.10, -0.34, 0.04] },
   { key: 'bin', label: 'Recycle Bin', at: [96, 772], ground: true, px: 102, rot: [0.03, -0.30, 0.0] },
 ];
-const ICON_APP = { music: 'music', resume: 'resume', games: 'games', contact: 'contact', projects: 'projects', leetcode: 'leetcode', about: 'about', bin: 'recycle' };
+const ICON_APP = { github: 'github', update: 'update', music: 'music', resume: 'resume', games: 'games', contact: 'contact', projects: 'projects', leetcode: 'leetcode', about: 'about', bin: 'recycle' };
 const ICONS = (GRID ? ICONS_GRID.map((ic) => {
   const gx = VW / 390, gy = VH / 844, gs = Math.min(1.6, Math.max(0.8, Math.min(gx, gy)));
   return { ...ic, at: [ic.at[0] * gx, ic.at[1] * gy], px: ic.px * gs };
@@ -529,6 +535,8 @@ let fxRenders = 0, shadowRenders = 0;
 let softwareWorldFrozen = false, softwareWorldTime = T_SHOT, softwareRefreshTimer = 0, softwareSizePending = false;
 // skipWorld: leave the hill as it was last drawn (it is hidden behind a full-size window, or this is an idle half-rate frame)
 function render(skipWorld) {
+  const modern = document.documentElement.dataset.windows !== 'xp';
+  if (modern) skipWorld = true;
   if (softwareWorldFrozen) skipWorld = true;
   if (!skipWorld) {
     sky.position.copy(camera.position);
@@ -537,7 +545,7 @@ function render(skipWorld) {
     composer.render();
   }
   if (cssDirty) { cssDirty = false; labelRenderer.render(labelScene, camera); cssRenderer.render(cssScene, camera); }
-  if (fxDirty) { renderFx(); fxRenders++; }
+  if (fxDirty && !modern) { renderFx(); fxRenders++; }
 }
 function renderOnce() {
   softwareWorldTime = T_SHOT + (performance.now() - t0) / 1000;

@@ -70,6 +70,17 @@ Project years are left blank because they were not specified in the resume. Both
 
 ## Hosting
 
+The laptop includes a GitHub shortcut for KartikSakhuja02. Its window loads public
+repository data from GitHub and links to the original profile and repositories.
+If GitHub is unavailable or rate limits the request, the original profile link
+remains available.
+
+Windows Update is a portfolio theme chooser for XP, Windows 10 and Windows 11.
+It changes the desktop wallpaper, shortcuts, taskbar, Start menu and window
+styling without reloading app instances. The choice is saved in the visitor's
+browser under `kartik.desktop.version`. These are simulated desktop themes,
+not operating system installations. XP remains the initial choice.
+
 Use `site` as the Vercel project root. The desktop, room, local project pages and API functions are served together. No build command is required. Run locally with Node rather than opening HTML files directly.
 
 For production admin and guestbook storage, configure `ADMIN_PASSWORD`, `SESSION_SECRET` and `BLOB_READ_WRITE_TOKEN`. To send contact messages directly, also configure `RESEND_API_KEY`, `CONTACT_TO` and `CONTACT_FROM`; otherwise the form opens a prefilled message in the visitor's email app. Optional Spotify API credentials: `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`.
