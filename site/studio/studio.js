@@ -14,6 +14,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let inside = false, frame = null, ready = false, pending = null;
 let powered = true;
 let startupSoundPending = false;
+let firstEntry = true;
 let fallbackTimer = 0, toastTimer = 0;
 let objects = null;
 let objectFocus = null, flight = 0;
@@ -199,7 +200,14 @@ function enter(target = null) {
   if (!powered) { toast('The laptop is off. Press its power button to start it.'); document.getElementById('laptop-power').focus({preventScroll:true}); return; }
   resetObjectFocus();
   if (target) pending = target;
-  if (softwareRenderer && (!frame || frame.hasAttribute('data-standby'))) startupSoundPending = true;
+  if (firstEntry) {
+    firstEntry = false;
+    startupSoundPending = true;
+    if (ready) {
+      startupSoundPending = false;
+      PowerSound.syncSettings();PowerSound.play('startup');
+    }
+  }
   ensureDesktop();
   dialog.close();
   inside = true;
@@ -251,6 +259,7 @@ function setLaptopPower(on) {
     PowerSound.play('shutdown');
     toast('Laptop powered off. Press the power button to start it again.');
   } else {
+    firstEntry = false;
     startupSoundPending = true;
     document.body.classList.add('laptop-booting');
     ensureDesktop();

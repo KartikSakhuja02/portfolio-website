@@ -1,6 +1,7 @@
 import {iconImg} from './icons.js';
 import * as Sound from './sound.js';
 import {installModernShell} from './modern-shell.js';
+import {installBackground} from './background.js';
 const KEY = 'kartik.desktop.version';
 const VERSIONS = ['xp', '10', '11'];
 export function getVersion() {
@@ -29,6 +30,7 @@ export function installDesktopTheme() {
     nav.append(button);
   }
   document.body.append(nav);
+  installBackground();
   installModernShell();
   const addUpdateNotice = () => {
     const tray = document.querySelector('#taskbar .tray');

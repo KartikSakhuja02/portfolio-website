@@ -469,6 +469,7 @@ export function createShell(stage, wm) {
     item(right, 'about', 'About Me');
     item(right, 'github', 'GitHub');
     item(right, 'update', 'Windows Update');
+    item(right, 'wallpaper', 'Background & sounds', undefined, false, 'paint');
     const g = item(right, 'games', 'Games');
     g.classList.add('has-sub');
     g.replaceWith(g.cloneNode(true));

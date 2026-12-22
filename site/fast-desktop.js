@@ -19,6 +19,12 @@ document.title = 'Kartik XP · Portfolio';
 const style = document.createElement('link'); style.rel='stylesheet'; style.href='/fast-desktop.css'; document.head.append(style);
 document.body.insertAdjacentHTML('afterbegin', `<video id="fast-world" poster="/media/world-${design.img}${suffix}.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="/media/world-${design.img}${suffix}.webm" type="video/webm"></video><nav id="fast-icons" aria-label="Desktop icons"></nav><div id="fast-windows"></div><div id="fast-start-menu" hidden><div class="fast-start-head">Kartik Sakhuja</div><div class="fast-start-items"></div></div><div id="fast-volume" hidden><label for="fast-volume-slider">Volume</label><input id="fast-volume-slider" type="range" min="0" max="100"></div><div id="fast-tod" hidden role="group" aria-label="Time of day"><strong>Time of day</strong><label><input type="radio" name="fast-tod" value="day"> Day</label><label><input type="radio" name="fast-tod" value="sunset"> Sunset</label><label><input type="radio" name="fast-tod" value="night"> Night</label></div>`);
 const worldVideo = document.getElementById('fast-world');
+let renderActive = true;
+function syncWorldVideo(){
+ if(renderActive && getVersion()==='xp' && document.documentElement.dataset.background!=='picture')worldVideo.play().catch(()=>{});
+ else worldVideo.pause();
+}
+addEventListener('kz-wallpaper',syncWorldVideo);
 const standby = window.frameElement?.hasAttribute('data-standby');
 if (standby) {
   document.body.hidden = true;
@@ -68,8 +74,8 @@ bar.querySelector('.sicon').append(iconCanvas('sun',2,{shadow:true}));
 for(const [slot,icon] of [['tod',timeOfDay==='night'?'moon':timeOfDay==='sunset'?'sunset':'sun'],['fx','fx'],['net','net']])bar.querySelector(`[data-t="${slot}"]`).append(iconCanvas(icon,2,{shadow:false}));
 bar.querySelector('[data-t="vol"]').append(iconCanvas('speaker',2,{shadow:false}));
 const tasks=bar.querySelector('.tasks'), start=bar.querySelector('#start'), menu=document.getElementById('fast-start-menu');
-const names={welcome:'Welcome to Kartik XP',games:'Games',recycle:'Recycle Bin'};
-const startIds=['resume','projects','leetcode','github','update','about','contact','music','games','notepad','paint','recycle'];
+const names={welcome:'Welcome to Kartik XP',games:'Games',recycle:'Recycle Bin',wallpaper:'Background & sounds'};
+const startIds=['resume','projects','leetcode','github','update','wallpaper','about','contact','music','games','notepad','paint','recycle'];
 for(const id of startIds){const b=document.createElement('button');b.type='button';b.className='fast-start-item';b.append(iconImg(id,26),document.createTextNode(names[id]||labels.get(id)?.title||id));b.onclick=()=>{Sound.play('click');menu.hidden=true;open(id)};menu.querySelector('.fast-start-items').append(b)}
 start.onclick=()=>{Sound.play('click');menu.hidden=!menu.hidden;start.setAttribute('aria-expanded',String(!menu.hidden))};
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#fast-start-menu,#start')) menu.hidden=true;if(!e.target.closest('#fast-volume,.tray [data-t="vol"]')) document.getElementById('fast-volume').hidden=true;if(!e.target.closest('#fast-tod,.tray [data-t="tod"]'))document.getElementById('fast-tod').hidden=true});
@@ -178,8 +184,7 @@ addEventListener('message', e => {
   if (e.origin !== location.origin || (e.source !== parent && e.source !== window) || !e.data) return;
   if (e.data.kz === 'open') open(e.data.id, e.data.args);
   if (e.data.kz === 'render-active') {
-    if (e.data.active && getVersion() === 'xp') worldVideo.play().catch(() => {});
-    else worldVideo.pause();
+    renderActive=!!e.data.active;syncWorldVideo();
   }
   if (e.data.kz === 'music-control') {
     if (e.data.command === 'mute') Sound.setMuted(!Sound.isMuted());
@@ -198,7 +203,7 @@ document.documentElement.classList.add('kz-fast-booting');
 if (getVersion() === 'xp') worldVideo.play().catch(() => {});
 setTimeout(() => document.documentElement.classList.remove('kz-fast-booting'), 850);
 installDesktopTheme();
-addEventListener('kz-desktop-version', () => { if(getVersion()==='xp') worldVideo.play().catch(()=>{}); else worldVideo.pause(); });
+addEventListener('kz-desktop-version', syncWorldVideo);
 if(getVersion()!=='xp')worldVideo.pause();
 const initial=q.get('open');if(initial)open(initial);else if(localStorage.getItem('kz.welcome')!=='0')open('welcome');
 window.__kzReady=true;

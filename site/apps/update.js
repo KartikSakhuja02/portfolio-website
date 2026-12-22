@@ -4,6 +4,11 @@ export default {
   mount(root,ctx) {
     root.innerHTML = '<div class="wu-scroll"><header><span class="wu-symbol">↻</span><p>WINDOWS UPDATE AVAILABLE</p><h1>A different era. Your desktop.</h1><p>Choose the Windows look you feel at home in.</p></header><div class="wu-options"></div><p class="wu-status" role="status"></p><p class="wu-note">These are interactive portfolio themes. You can switch back at any time. Your open apps and music stay with you.</p></div>';
     const status = root.querySelector('.wu-status');
+    const personalize=document.createElement('button');
+    personalize.className='wu-personalize';personalize.type='button';
+    personalize.textContent='Choose wallpapers & Windows sounds →';
+    personalize.onclick=()=>ctx.openApp('wallpaper');
+    root.querySelector('.wu-note').before(personalize);
     let timer = 0;
     for (const [id,name,copy] of [['xp','Windows XP','The original grassy desktop and blue Luna windows.'],['10','Windows 10','Blue light, a dark taskbar, and clean square windows.'],['11','Windows 11','Soft blue curves, a centered taskbar, and rounded windows.']]) {
       const button = document.createElement('button');

@@ -87,8 +87,24 @@ alphabetical app list and tile groups. Windows 11 uses pinned apps, an All apps
 view, recommended portfolio files and centered taskbar controls. The layout
 references are Microsoft's [Start menu guide](https://support.microsoft.com/en-us/windows/experience/personalization/customize-the-windows-start-menu)
 and [Windows 11 Start layout documentation](https://learn.microsoft.com/en-us/windows-hardware/customize/desktop/customize-the-windows-11-start-menu).
-The vector artwork and wallpaper treatments are recreations for this portfolio.
+The vector icons are recreations for this portfolio. The wallpaper gallery uses
+original Windows imagery with optimized copies for the web.
 Power commands in the embedded laptop use its existing shutdown and startup flow.
+
+Open **Background & sounds** from Start, from Windows Update, or by right clicking
+the desktop. Visitors can browse 356 wallpapers spanning Windows 95/98 through
+11, filter by release, search, and select a background independently of their
+desktop theme. Each theme remembers its own wallpaper. Custom images are resized
+and stored only in that visitor's browser. XP can return to its original animated
+world using the button in Personalization.
+
+Power sounds now use original audio recordings for XP, Windows 10's legacy
+startup chime and the Windows 11 startup resource. Windows 10 and 11 share an
+archived shutdown file, enabled initially in this portfolio and configurable in
+Personalization. The website's mute and volume controls still apply.
+See [Windows media credits](site/media/windows/CREDITS.md) for sources, collection
+scope and the distinction between archived shutdown audio and modern Windows'
+silent default shutdown.
 
 Use `site` as the Vercel project root. The desktop, room, local project pages and API functions are served together. No build command is required. Run locally with Node rather than opening HTML files directly.
 

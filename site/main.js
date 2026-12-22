@@ -536,7 +536,7 @@ let softwareWorldFrozen = false, softwareWorldTime = T_SHOT, softwareRefreshTime
 // skipWorld: leave the hill as it was last drawn (it is hidden behind a full-size window, or this is an idle half-rate frame)
 function render(skipWorld) {
   const modern = document.documentElement.dataset.windows !== 'xp';
-  if (modern) skipWorld = true;
+  if (modern || document.documentElement.dataset.background === 'picture') skipWorld = true;
   if (softwareWorldFrozen) skipWorld = true;
   if (!skipWorld) {
     sky.position.copy(camera.position);

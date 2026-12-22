@@ -25,6 +25,6 @@ export function modernIcon(key, size = 32) {
   const span = document.createElement('span');
   span.className = 'modern-glyph'; span.setAttribute('aria-hidden','true');
   span.style.width = span.style.height = size + 'px';
-  span.innerHTML = '<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="'+id+'" x2="0" y2="1"><stop stop-color="#ffe18a"/><stop offset="1" stop-color="#f6b53f"/></linearGradient></defs>'+(art[key] || art.games).replaceAll('#G','#'+id)+'</svg>';
+  span.innerHTML = '<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="'+id+'" x2="0" y2="1"><stop stop-color="#ffe18a"/><stop offset="1" stop-color="#f6b53f"/></linearGradient></defs>'+(art[key==='wallpaper'?'paint':key] || art.games).replaceAll('#G','#'+id)+'</svg>';
   return span;
 }

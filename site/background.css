@@ -1,0 +1,10 @@
+html[data-background="picture"] #version-wallpaper{display:block!important;position:fixed;inset:0;z-index:0;background-repeat:no-repeat;background-color:#163657}
+html[data-windows="10"] #version-wallpaper{background-image:url('/media/windows/wall-7a28caf28059.webp');background-size:cover;background-position:center}
+html[data-windows="11"] #version-wallpaper{background-image:url('/media/windows/wall-8a2ef1c4cd1f.webp');background-size:cover;background-position:center}
+html:is([data-windows="10"],[data-windows="11"]) #version-wallpaper::before,html:is([data-windows="10"],[data-windows="11"]) #version-wallpaper::after{display:none!important}
+html[data-background="picture"] #version-wallpaper::before,html[data-background="picture"] #version-wallpaper::after{display:none!important}
+html[data-background="picture"] :is(#gl,#grain,#crt,#fast-world,#fast-icons,#css3d-labels){visibility:hidden!important}
+html[data-background="picture"] #version-shortcuts{display:grid;position:fixed;inset:8px auto 55px 8px;grid-auto-flow:column;grid-template-rows:repeat(5,95px);grid-auto-columns:85px;gap:4px;z-index:1}
+html[data-background="picture"] #version-shortcuts button{color:white!important;text-shadow:0 1px 3px #000,0 0 3px #0008!important}
+.background-context{position:fixed;z-index:80;padding:5px;background:#f6f8fc;border:1px solid #c0ccdb;border-radius:5px;box-shadow:0 6px 25px #0004;color:#233b54;font:13px "Segoe UI",sans-serif}
+.background-context[hidden]{display:none}.background-context button{border:0;padding:11px;background:transparent;color:inherit;font:inherit;cursor:pointer}.background-context button:hover,.background-context button:focus-visible{background:#dfebfa}

@@ -1,3 +1,3 @@
 // App registry (owned by core). Each id is a module at apps/<id>.js (+ optional apps/<id>.css), see CONTRACT.md.
-export const APPS = ['about', 'resume', 'projects', 'leetcode', 'github', 'update', 'browser', 'media', 'contact', 'music', 'notepad', 'recycle', 'paint', 'mines', 'solitaire', 'pinball', 'guestbook', 'snake', 'inbox', 'reversi', 'typer'];
+export const APPS = ['about', 'resume', 'projects', 'leetcode', 'github', 'update', 'wallpaper', 'browser', 'media', 'contact', 'music', 'notepad', 'recycle', 'paint', 'mines', 'solitaire', 'pinball', 'guestbook', 'snake', 'inbox', 'reversi', 'typer'];
 export default APPS;

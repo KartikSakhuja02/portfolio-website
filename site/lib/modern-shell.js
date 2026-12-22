@@ -1,10 +1,11 @@
 import {modernIcon} from './modern-icons.js';
 import * as Sound from './sound.js';
+import {iconImg} from './icons.js';
 
 const APPS = [
   ['about','About Me'],['contact','Contact Me'],['games','Games'],['github','GitHub'],
   ['leetcode','LeetCode'],['projects','My Projects'],['resume','My Resume'],
-  ['notepad','Notepad'],['paint','Paint'],['recycle','Recycle Bin'],
+  ['wallpaper','Background & sounds'],['notepad','Notepad'],['paint','Paint'],['recycle','Recycle Bin'],
   ['music','Soothing Music'],['update','Settings'],
 ];
 const label = id => APPS.find(a=>a[0]===id)?.[1] || 'Kartik XP';
@@ -102,7 +103,7 @@ export function installModernShell() {
     }
     if(version==='10'){
       const rail=element('aside','modern-rail');
-      for(const id of ['about','resume','projects','update']){const b=appButton(id,'modern-rail-app');b.title=label(id);rail.append(b);}
+      for(const id of ['about','resume','wallpaper','update']){const b=appButton(id,'modern-rail-app');b.title=label(id);rail.append(b);}
       const list=element('div','modern-all-list');
       list.append(element('h2','modern-list-title','Recently added'),appButton('github','modern-list-app'),appButton('leetcode','modern-list-app'));
       drawList(APPS.map(a=>a[0]).sort((a,b)=>label(a).localeCompare(label(b))),list);
@@ -123,7 +124,7 @@ export function installModernShell() {
       else{
         const grid=element('div','modern-app-grid');
         for(const id of ['resume','projects','github','contact','about','leetcode','music','games','notepad','paint','recycle','update'])grid.append(appButton(id,'modern-grid-app'));
-        body.append(grid);
+        grid.append(appButton('wallpaper','modern-grid-app'));body.append(grid);
         const recommended=element('section','modern-recommended');
         recommended.append(element('h2','','Recommended'));
         const files=element('div','modern-recent-files');
@@ -202,11 +203,14 @@ export function installModernShell() {
   });
   observer.observe(document.body,{childList:true,subtree:true});
   decorate();
-  addEventListener('kz-desktop-version',()=>{
+  function refreshTheme(){
     closeMenu();volumePopup.hidden=true;
     for(const b of document.querySelectorAll('#version-shortcuts button')){
-      if(!b.dataset.modern){const id=b.dataset.app||APPS.find(a=>a[1]===b.getAttribute('aria-label'))?.[0];if(id){b.replaceChildren(modernIcon(id,48),element('span','',id==='update'?'Windows Update':label(id)));b.dataset.modern='1';}}
+      const id=b.dataset.app||APPS.find(a=>a[1]===b.getAttribute('aria-label'))?.[0];
+      if(id)b.replaceChildren(isModern()?modernIcon(id,48):iconImg(id,48),element('span','',id==='update'?'Windows Update':label(id)));
     }
-  });
+  }
+  addEventListener('kz-desktop-version',refreshTheme);
+  addEventListener('kz-wallpaper',refreshTheme);
   return {closeMenu};
 }

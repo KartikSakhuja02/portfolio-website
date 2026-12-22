@@ -1,4 +1,5 @@
 .app-update { background:#f5f8fd; color:#172a45; font:14px/1.5 "Segoe UI",Tahoma,sans-serif; }
+.wu-personalize{padding:10px 15px;border:1px solid #8eb9e3;border-radius:5px;background:#e5f2ff;color:#125a97;cursor:pointer;font:inherit}
 .wu-scroll { height:100%; overflow:auto; padding:26px; }.wu-scroll header { margin-bottom:22px; }.wu-symbol { float:right; font-size:48px; color:#1670d5; line-height:1; }
 .wu-scroll header p:first-of-type{font-size:10px;letter-spacing:.14em;color:#1766b1;font-weight:700}.wu-scroll h1{margin:7px 0;font-size:26px;line-height:1.2}.wu-scroll p{margin:8px 0;color:#57667b}
 .wu-options{display:grid;gap:10px}.wu-choice{display:flex;align-items:center;gap:18px;width:100%;padding:12px;background:white;color:inherit;text-align:left;border:1px solid #ccd7e6;border-radius:9px;cursor:pointer;font:inherit}

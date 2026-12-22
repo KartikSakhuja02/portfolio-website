@@ -6,6 +6,31 @@ try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && typeof
 const listeners = new Set();
 const voices = new Set();
 let unlocked = false;
+const powerBuffers=new Map();
+let powerTicket=0;
+function powerVersion(){
+  try{const v=localStorage.getItem('kartik.desktop.version');return ['xp','10','11'].includes(v)?v:'xp';}catch{return 'xp';}
+}
+function soundUrl(name){
+  const version=powerVersion();
+  if(version==='10'&&name==='startup')return '/media/windows/sounds/10-startup.mp3';
+  return '/media/windows/sounds/'+(name==='shutdown'&&version==='11'?'10':version)+'-'+name+'.wav';
+}
+async function powerBuffer(name){
+  const url=soundUrl(name);
+  if(!powerBuffers.has(url))powerBuffers.set(url,fetch(url).then(r=>{if(!r.ok)throw Error('Sound unavailable');return r.arrayBuffer();}).then(b=>ensure().decodeAudioData(b)).catch(e=>{powerBuffers.delete(url);throw e;}));
+  return powerBuffers.get(url);
+}
+export function shutdownEnabled(){
+  try{return localStorage.getItem('kartik.shutdown.sound')!=='off';}catch{return true;}
+}
+export function setShutdownEnabled(on){
+  try{localStorage.setItem('kartik.shutdown.sound',on?'on':'off');}catch{}
+}
+export function preloadPowerSounds(){
+  if(!ac)return;
+  for(const name of ['startup','shutdown'])powerBuffer(name).catch(()=>{});
+}
 function track(node) { voices.add(node); node.addEventListener('ended',()=>voices.delete(node),{once:true}); return node; }
 
 function gainValue() { return state.m ? 0 : state.v * state.v * 0.9; }
@@ -28,8 +53,11 @@ export function unlock() {
   unlocked = true;
   const a = ensure();
   if (a && a.state === 'suspended') a.resume().catch(() => {});
+  preloadPowerSounds();
 }
 ['pointerdown', 'keydown', 'touchend'].forEach((t) => addEventListener(t, unlock, { capture: true, passive: true }));
+addEventListener('kz-desktop-version',preloadPowerSounds);
+addEventListener('storage',event=>{if(event.key==='kartik.desktop.version')preloadPowerSounds();});
 
 export function getVolume() { return state.v; }
 export function isMuted() { return state.m; }
@@ -52,7 +80,7 @@ function save() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {}
   applySettings();
 }
-export function stop() { voices.forEach(node=>{try{node.stop();}catch{}}); voices.clear(); }
+export function stop() { ++powerTicket;voices.forEach(node=>{try{node.stop();}catch{}}); voices.clear(); }
 // a node app code can route its own audio through (respects master volume / mute)
 export function output() { const a = ensure(); return a ? master : null; }
 export function context() { return ensure(); }
@@ -127,10 +155,19 @@ const VOICES = {
   balloon(t) { tone('sine', 987.77, 987.77, t, 0.12, 0.08); tone('sine', 1318.5, 1318.5, t + 0.09, 0.22, 0.07); },
 };
 
-export function play(name) {
+export function play(name, options={}) {
   if (!unlocked || state.m || state.v <= 0) return;
   const a = ensure();
   if (!a || !VOICES[name]) return;
   if (a.state === 'suspended') a.resume().catch(() => {});
+  if(name==='startup'||name==='shutdown'){
+    if(name==='shutdown'&&!options.preview&&!shutdownEnabled())return;
+    const ticket=++powerTicket;
+    powerBuffer(name).then(buffer=>{
+      if(ticket!==powerTicket||state.m||state.v<=0)return;
+      const source=track(a.createBufferSource());source.buffer=buffer;source.connect(master);source.start();
+    }).catch(()=>{if(ticket===powerTicket)VOICES[name](a.currentTime+.01);});
+    return;
+  }
   try { VOICES[name](a.currentTime + 0.01); } catch (_) {}
 }

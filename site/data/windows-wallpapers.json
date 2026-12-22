@@ -1,0 +1,3565 @@
+{
+  "source": "https://github.com/bartekl1/windows-ui-assets",
+  "items": [
+    {
+      "id": "wall-d38dfd6066bd",
+      "version": "Windows 95 / 98",
+      "name": "Black Thatch",
+      "category": "4K",
+      "url": "/media/windows/wall-d38dfd6066bd.webp",
+      "thumb": "/media/windows/thumbs/wall-d38dfd6066bd.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-95-98.zip",
+      "sourcePath": "windows-95-98/Patterns/4K/Black Thatch.jpg"
+    },
+    {
+      "id": "wall-255694dec341",
+      "version": "Windows 95 / 98",
+      "name": "Blue rivets 4K",
+      "category": "4K",
+      "url": "/media/windows/wall-255694dec341.webp",
+      "thumb": "/media/windows/thumbs/wall-255694dec341.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-95-98.zip",
+      "sourcePath": "windows-95-98/Patterns/4K/Blue rivets 4K.jpg"
+    },
+    {
+      "id": "wall-f0e2bc3c19a2",
+      "version": "Windows 95 / 98",
+      "name": "Bubbles 4K",
+      "category": "4K",
+      "url": "/media/windows/wall-f0e2bc3c19a2.webp",
+      "thumb": "/media/windows/thumbs/wall-f0e2bc3c19a2.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-95-98.zip",
+      "sourcePath": "windows-95-98/Patterns/4K/Bubbles 4K.png"
+    },
+    {
+      "id": "wall-9d3d8f0ebbe3",
+      "version": "Windows 95 / 98",
+      "name": "Carved Stone 4K",
+      "category": "4K",
+      "url": "/media/windows/wall-9d3d8f0ebbe3.webp",
+      "thumb": "/media/windows/thumbs/wall-9d3d8f0ebbe3.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-95-98.zip",
+      "sourcePath": "windows-95-98/Patterns/4K/Carved Stone 4K.jpg"
+    },
+    {
+      "id": "wall-ec90c2f52c02",
+      "version": "Windows 95 / 98",
+      "name": "Circles 4K",
+      "category": "4K",
+      "url": "/media/windows/wall-ec90c2f52c02.webp",
+      "thumb": "/media/windows/thumbs/wall-ec90c2f52c02.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-95-98.zip",
+      "sourcePath": "windows-95-98/Patterns/4K/Circles 4K.jpg"
+    },
+    {
+      "id": "wall-db7fd827dea7",
+      "version": "Windows 95 / 98",
+      "name": "Forest 4K",
+      "category": "4K",
+      "url": "/media/windows/wall-db7fd827dea7.webp",
+      "thumb": "/media/windows/thumbs/wall-db7fd827dea7.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-95-98.zip",
+      "sourcePath": "windows-95-98/Patterns/4K/Forest 4K.jpg"
+    },
+    {
+      "id": "wall-a6926a5ccf69",
+      "version": "Windows 95 / 98",
+      "name": "Gold Weave 4K",
+      "category": "4K",
+      "url": "/media/windows/wall-a6926a5ccf69.webp",
+      "thumb": "/media/windows/thumbs/wall-a6926a5ccf69.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-95-98.zip",
+      "sourcePath": "windows-95-98/Patterns/4K/Gold Weave 4K.jpg"
+    },
+    {
+      "id": "wall-69bc51efedbe",
+      "version": "Windows 95 / 98",
+      "name": "Houndstooth 4K",
+      "category": "4K",
+      "url": "/media/windows/wall-69bc51efedbe.webp",
+      "thumb": "/media/windows/thumbs/wall-69bc51efedbe.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-95-98.zip",
+      "sourcePath": "windows-95-98/Patterns/4K/Houndstooth 4K.jpg"
+    },
+    {
+      "id": "wall-f37aff3c2536",
+      "version": "Windows 95 / 98",
+      "name": "Metal Links 4K",
+      "category": "4K",
+      "url": "/media/windows/wall-f37aff3c2536.webp",
+      "thumb": "/media/windows/thumbs/wall-f37aff3c2536.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-95-98.zip",
+      "sourcePath": "windows-95-98/Patterns/4K/Metal Links 4K.jpg"
+    },
+    {
+      "id": "wall-b1afedd86863",
+      "version": "Windows 95 / 98",
+      "name": "Pinstripe 4K",
+      "category": "4K",
+      "url": "/media/windows/wall-b1afedd86863.webp",
+      "thumb": "/media/windows/thumbs/wall-b1afedd86863.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-95-98.zip",
+      "sourcePath": "windows-95-98/Patterns/4K/Pinstripe 4K.jpg"
+    },
+    {
+      "id": "wall-9a3af7f1c5d7",
+      "version": "Windows 95 / 98",
+      "name": "Red bricks",
+      "category": "4K",
+      "url": "/media/windows/wall-9a3af7f1c5d7.webp",
+      "thumb": "/media/windows/thumbs/wall-9a3af7f1c5d7.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-95-98.zip",
+      "sourcePath": "windows-95-98/Patterns/4K/Red bricks.jpg"
+    },
+    {
+      "id": "wall-36b11db4089a",
+      "version": "Windows 95 / 98",
+      "name": "Sandstone",
+      "category": "4K",
+      "url": "/media/windows/wall-36b11db4089a.webp",
+      "thumb": "/media/windows/thumbs/wall-36b11db4089a.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-95-98.zip",
+      "sourcePath": "windows-95-98/Patterns/4K/Sandstone.jpg"
+    },
+    {
+      "id": "wall-d728cc6d0104",
+      "version": "Windows 95 / 98",
+      "name": "Stiches 4K",
+      "category": "4K",
+      "url": "/media/windows/wall-d728cc6d0104.webp",
+      "thumb": "/media/windows/thumbs/wall-d728cc6d0104.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-95-98.zip",
+      "sourcePath": "windows-95-98/Patterns/4K/Stiches 4K.jpg"
+    },
+    {
+      "id": "wall-3288d6ed8ae9",
+      "version": "Windows 95 / 98",
+      "name": "Straw mat 4K",
+      "category": "4K",
+      "url": "/media/windows/wall-3288d6ed8ae9.webp",
+      "thumb": "/media/windows/thumbs/wall-3288d6ed8ae9.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-95-98.zip",
+      "sourcePath": "windows-95-98/Patterns/4K/Straw mat 4K.jpg"
+    },
+    {
+      "id": "wall-2ae73d1337ab",
+      "version": "Windows 95 / 98",
+      "name": "Tiles 4K",
+      "category": "4K",
+      "url": "/media/windows/wall-2ae73d1337ab.webp",
+      "thumb": "/media/windows/thumbs/wall-2ae73d1337ab.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-95-98.zip",
+      "sourcePath": "windows-95-98/Patterns/4K/Tiles 4K.jpg"
+    },
+    {
+      "id": "wall-87e8175f5ac3",
+      "version": "Windows 95 / 98",
+      "name": "Triangles 4K",
+      "category": "4K",
+      "url": "/media/windows/wall-87e8175f5ac3.webp",
+      "thumb": "/media/windows/thumbs/wall-87e8175f5ac3.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-95-98.zip",
+      "sourcePath": "windows-95-98/Patterns/4K/Triangles 4K.jpg"
+    },
+    {
+      "id": "wall-a867fa313244",
+      "version": "Windows 95 / 98",
+      "name": "Waves 4K",
+      "category": "4K",
+      "url": "/media/windows/wall-a867fa313244.webp",
+      "thumb": "/media/windows/thumbs/wall-a867fa313244.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-95-98.zip",
+      "sourcePath": "windows-95-98/Patterns/4K/Waves 4K.jpg"
+    },
+    {
+      "id": "wall-1ca4503a3957",
+      "version": "Windows 95 / 98",
+      "name": "Windows 98 first boot 4K",
+      "category": "4K",
+      "url": "/media/windows/wall-1ca4503a3957.webp",
+      "thumb": "/media/windows/thumbs/wall-1ca4503a3957.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-95-98.zip",
+      "sourcePath": "windows-95-98/Patterns/4K/Windows 98 first boot 4K.jpg"
+    },
+    {
+      "id": "wall-a4beaa3c0fa8",
+      "version": "Windows 95 / 98",
+      "name": "Black Thatch",
+      "category": "Desktop",
+      "url": "/media/windows/wall-a4beaa3c0fa8.webp",
+      "thumb": "/media/windows/thumbs/wall-a4beaa3c0fa8.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-95-98.zip",
+      "sourcePath": "windows-95-98/Patterns/Black Thatch.bmp"
+    },
+    {
+      "id": "wall-5b5fa5dff055",
+      "version": "Windows 95 / 98",
+      "name": "Blue Rivets",
+      "category": "Desktop",
+      "url": "/media/windows/wall-5b5fa5dff055.webp",
+      "thumb": "/media/windows/thumbs/wall-5b5fa5dff055.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-95-98.zip",
+      "sourcePath": "windows-95-98/Patterns/Blue Rivets.bmp"
+    },
+    {
+      "id": "wall-bf48165d1e9c",
+      "version": "Windows 95 / 98",
+      "name": "Bubbles",
+      "category": "Desktop",
+      "url": "/media/windows/wall-bf48165d1e9c.webp",
+      "thumb": "/media/windows/thumbs/wall-bf48165d1e9c.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-95-98.zip",
+      "sourcePath": "windows-95-98/Patterns/Bubbles.bmp"
+    },
+    {
+      "id": "wall-d56142428eaa",
+      "version": "Windows 95 / 98",
+      "name": "Carved Stone",
+      "category": "Desktop",
+      "url": "/media/windows/wall-d56142428eaa.webp",
+      "thumb": "/media/windows/thumbs/wall-d56142428eaa.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-95-98.zip",
+      "sourcePath": "windows-95-98/Patterns/Carved Stone.bmp"
+    },
+    {
+      "id": "wall-d78446688004",
+      "version": "Windows 95 / 98",
+      "name": "Circles",
+      "category": "Desktop",
+      "url": "/media/windows/wall-d78446688004.webp",
+      "thumb": "/media/windows/thumbs/wall-d78446688004.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-95-98.zip",
+      "sourcePath": "windows-95-98/Patterns/Circles.bmp"
+    },
+    {
+      "id": "wall-86c6a32c19a3",
+      "version": "Windows 95 / 98",
+      "name": "Forest",
+      "category": "Desktop",
+      "url": "/media/windows/wall-86c6a32c19a3.webp",
+      "thumb": "/media/windows/thumbs/wall-86c6a32c19a3.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-95-98.zip",
+      "sourcePath": "windows-95-98/Patterns/Forest.bmp"
+    },
+    {
+      "id": "wall-ec0a70951305",
+      "version": "Windows 95 / 98",
+      "name": "Gold Weave",
+      "category": "Desktop",
+      "url": "/media/windows/wall-ec0a70951305.webp",
+      "thumb": "/media/windows/thumbs/wall-ec0a70951305.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-95-98.zip",
+      "sourcePath": "windows-95-98/Patterns/Gold Weave.bmp"
+    },
+    {
+      "id": "wall-9634ba9d7b83",
+      "version": "Windows 95 / 98",
+      "name": "Houndstooth",
+      "category": "Desktop",
+      "url": "/media/windows/wall-9634ba9d7b83.webp",
+      "thumb": "/media/windows/thumbs/wall-9634ba9d7b83.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-95-98.zip",
+      "sourcePath": "windows-95-98/Patterns/Houndstooth.bmp"
+    },
+    {
+      "id": "wall-2d4ef75a2fb2",
+      "version": "Windows 95 / 98",
+      "name": "Metal Links",
+      "category": "Desktop",
+      "url": "/media/windows/wall-2d4ef75a2fb2.webp",
+      "thumb": "/media/windows/thumbs/wall-2d4ef75a2fb2.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-95-98.zip",
+      "sourcePath": "windows-95-98/Patterns/Metal Links.bmp"
+    },
+    {
+      "id": "wall-df815c326510",
+      "version": "Windows 95 / 98",
+      "name": "Pinstripe",
+      "category": "Desktop",
+      "url": "/media/windows/wall-df815c326510.webp",
+      "thumb": "/media/windows/thumbs/wall-df815c326510.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-95-98.zip",
+      "sourcePath": "windows-95-98/Patterns/Pinstripe.bmp"
+    },
+    {
+      "id": "wall-5e807f00a146",
+      "version": "Windows 95 / 98",
+      "name": "Red Blocks",
+      "category": "Desktop",
+      "url": "/media/windows/wall-5e807f00a146.webp",
+      "thumb": "/media/windows/thumbs/wall-5e807f00a146.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-95-98.zip",
+      "sourcePath": "windows-95-98/Patterns/Red Blocks.bmp"
+    },
+    {
+      "id": "wall-72268925e6df",
+      "version": "Windows 95 / 98",
+      "name": "Sandstone",
+      "category": "Desktop",
+      "url": "/media/windows/wall-72268925e6df.webp",
+      "thumb": "/media/windows/thumbs/wall-72268925e6df.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-95-98.zip",
+      "sourcePath": "windows-95-98/Patterns/Sandstone.bmp"
+    },
+    {
+      "id": "wall-fc66e69db969",
+      "version": "Windows 95 / 98",
+      "name": "Stitches",
+      "category": "Desktop",
+      "url": "/media/windows/wall-fc66e69db969.webp",
+      "thumb": "/media/windows/thumbs/wall-fc66e69db969.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-95-98.zip",
+      "sourcePath": "windows-95-98/Patterns/Stitches.bmp"
+    },
+    {
+      "id": "wall-99e0ac7032e3",
+      "version": "Windows 95 / 98",
+      "name": "Straw Mat",
+      "category": "Desktop",
+      "url": "/media/windows/wall-99e0ac7032e3.webp",
+      "thumb": "/media/windows/thumbs/wall-99e0ac7032e3.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-95-98.zip",
+      "sourcePath": "windows-95-98/Patterns/Straw Mat.bmp"
+    },
+    {
+      "id": "wall-eeb6a7723cf9",
+      "version": "Windows 95 / 98",
+      "name": "Tiles",
+      "category": "Desktop",
+      "url": "/media/windows/wall-eeb6a7723cf9.webp",
+      "thumb": "/media/windows/thumbs/wall-eeb6a7723cf9.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-95-98.zip",
+      "sourcePath": "windows-95-98/Patterns/Tiles.bmp"
+    },
+    {
+      "id": "wall-10da04a0981b",
+      "version": "Windows 95 / 98",
+      "name": "Triangles",
+      "category": "Desktop",
+      "url": "/media/windows/wall-10da04a0981b.webp",
+      "thumb": "/media/windows/thumbs/wall-10da04a0981b.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-95-98.zip",
+      "sourcePath": "windows-95-98/Patterns/Triangles.bmp"
+    },
+    {
+      "id": "wall-9a8728383753",
+      "version": "Windows 95 / 98",
+      "name": "Waves",
+      "category": "Desktop",
+      "url": "/media/windows/wall-9a8728383753.webp",
+      "thumb": "/media/windows/thumbs/wall-9a8728383753.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-95-98.zip",
+      "sourcePath": "windows-95-98/Patterns/Waves.bmp"
+    },
+    {
+      "id": "wall-87ec5a45b065",
+      "version": "Windows 95 / 98",
+      "name": "Windows 98 First boot",
+      "category": "Desktop",
+      "url": "/media/windows/wall-87ec5a45b065.webp",
+      "thumb": "/media/windows/thumbs/wall-87ec5a45b065.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-95-98.zip",
+      "sourcePath": "windows-95-98/Patterns/Windows 98 First boot.bmp"
+    },
+    {
+      "id": "wall-26257e8ab36e",
+      "version": "Windows 95 / 98",
+      "name": "setup",
+      "category": "Desktop",
+      "url": "/media/windows/wall-26257e8ab36e.webp",
+      "thumb": "/media/windows/thumbs/wall-26257e8ab36e.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-95-98.zip",
+      "sourcePath": "windows-95-98/setup.bmp"
+    },
+    {
+      "id": "wall-9385a593b910",
+      "version": "Windows 95 / 98",
+      "name": "setup (Windows 98)",
+      "category": "Desktop",
+      "url": "/media/windows/wall-9385a593b910.webp",
+      "thumb": "/media/windows/thumbs/wall-9385a593b910.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-95-98.zip",
+      "sourcePath": "windows-95-98/setup (Windows 98).bmp"
+    },
+    {
+      "id": "wall-08e23893b349",
+      "version": "Windows 95 / 98",
+      "name": "win95",
+      "category": "Desktop",
+      "url": "/media/windows/wall-08e23893b349.webp",
+      "thumb": "/media/windows/thumbs/wall-08e23893b349.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-95-98.zip",
+      "sourcePath": "windows-95-98/win95.bmp"
+    },
+    {
+      "id": "wall-ad4e2871162e",
+      "version": "Windows 2000 / Me",
+      "name": "Boiling Point 4K",
+      "category": "4K",
+      "url": "/media/windows/wall-ad4e2871162e.webp",
+      "thumb": "/media/windows/thumbs/wall-ad4e2871162e.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-2000-me.zip",
+      "sourcePath": "windows-2000-me/Patterns/4K/Boiling Point 4K.jpg"
+    },
+    {
+      "id": "wall-db0aee33bcc6",
+      "version": "Windows 2000 / Me",
+      "name": "Fall Memories 4K",
+      "category": "4K",
+      "url": "/media/windows/wall-db0aee33bcc6.webp",
+      "thumb": "/media/windows/thumbs/wall-db0aee33bcc6.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-2000-me.zip",
+      "sourcePath": "windows-2000-me/Patterns/4K/Fall Memories 4K.jpg"
+    },
+    {
+      "id": "wall-2bce3b41be86",
+      "version": "Windows 2000 / Me",
+      "name": "Fly Away 4K",
+      "category": "4K",
+      "url": "/media/windows/wall-2bce3b41be86.webp",
+      "thumb": "/media/windows/thumbs/wall-2bce3b41be86.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-2000-me.zip",
+      "sourcePath": "windows-2000-me/Patterns/4K/Fly Away 4K.jpg"
+    },
+    {
+      "id": "wall-295edd101bcc",
+      "version": "Windows 2000 / Me",
+      "name": "Purplke Sponge 4K",
+      "category": "4K",
+      "url": "/media/windows/wall-295edd101bcc.webp",
+      "thumb": "/media/windows/thumbs/wall-295edd101bcc.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-2000-me.zip",
+      "sourcePath": "windows-2000-me/Patterns/4K/Purplke Sponge 4K.jpg"
+    },
+    {
+      "id": "wall-823677085f8f",
+      "version": "Windows 2000 / Me",
+      "name": "Solar Eclipse 4K",
+      "category": "4K",
+      "url": "/media/windows/wall-823677085f8f.webp",
+      "thumb": "/media/windows/thumbs/wall-823677085f8f.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-2000-me.zip",
+      "sourcePath": "windows-2000-me/Patterns/4K/Solar Eclipse 4K.jpg"
+    },
+    {
+      "id": "wall-aa879caf06fd",
+      "version": "Windows 2000 / Me",
+      "name": "Water color 4K",
+      "category": "4K",
+      "url": "/media/windows/wall-aa879caf06fd.webp",
+      "thumb": "/media/windows/thumbs/wall-aa879caf06fd.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-2000-me.zip",
+      "sourcePath": "windows-2000-me/Patterns/4K/Water color 4K.jpg"
+    },
+    {
+      "id": "wall-81f32fea88d6",
+      "version": "Windows 2000 / Me",
+      "name": "Boiling Point",
+      "category": "Desktop",
+      "url": "/media/windows/wall-81f32fea88d6.webp",
+      "thumb": "/media/windows/thumbs/wall-81f32fea88d6.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-2000-me.zip",
+      "sourcePath": "windows-2000-me/Patterns/Boiling Point.jpg"
+    },
+    {
+      "id": "wall-1fd0b872a8a2",
+      "version": "Windows 2000 / Me",
+      "name": "Chateau",
+      "category": "Desktop",
+      "url": "/media/windows/wall-1fd0b872a8a2.webp",
+      "thumb": "/media/windows/thumbs/wall-1fd0b872a8a2.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-2000-me.zip",
+      "sourcePath": "windows-2000-me/Chateau.jpg"
+    },
+    {
+      "id": "wall-047c30b32ac8",
+      "version": "Windows 2000 / Me",
+      "name": "Cliff in Clouds",
+      "category": "Desktop",
+      "url": "/media/windows/wall-047c30b32ac8.webp",
+      "thumb": "/media/windows/thumbs/wall-047c30b32ac8.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-2000-me.zip",
+      "sourcePath": "windows-2000-me/Windows Me exclusives/Cliff in Clouds.jpg"
+    },
+    {
+      "id": "wall-3111b9adcb6c",
+      "version": "Windows 2000 / Me",
+      "name": "Diagonal Sand",
+      "category": "Desktop",
+      "url": "/media/windows/wall-3111b9adcb6c.webp",
+      "thumb": "/media/windows/thumbs/wall-3111b9adcb6c.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-2000-me.zip",
+      "sourcePath": "windows-2000-me/Windows Me exclusives/Diagonal Sand.jpg"
+    },
+    {
+      "id": "wall-e7e325ff8818",
+      "version": "Windows 2000 / Me",
+      "name": "Fall Memories",
+      "category": "Desktop",
+      "url": "/media/windows/wall-e7e325ff8818.webp",
+      "thumb": "/media/windows/thumbs/wall-e7e325ff8818.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-2000-me.zip",
+      "sourcePath": "windows-2000-me/Patterns/Fall Memories.jpg"
+    },
+    {
+      "id": "wall-6f620cc0bdb5",
+      "version": "Windows 2000 / Me",
+      "name": "Fly Away",
+      "category": "Desktop",
+      "url": "/media/windows/wall-6f620cc0bdb5.webp",
+      "thumb": "/media/windows/thumbs/wall-6f620cc0bdb5.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-2000-me.zip",
+      "sourcePath": "windows-2000-me/Patterns/Fly Away.jpg"
+    },
+    {
+      "id": "wall-d5c1de7c30db",
+      "version": "Windows 2000 / Me",
+      "name": "Gold Petals",
+      "category": "Desktop",
+      "url": "/media/windows/wall-d5c1de7c30db.webp",
+      "thumb": "/media/windows/thumbs/wall-d5c1de7c30db.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-2000-me.zip",
+      "sourcePath": "windows-2000-me/Gold Petals.jpg"
+    },
+    {
+      "id": "wall-5b5ffcbb4699",
+      "version": "Windows 2000 / Me",
+      "name": "Iceberg",
+      "category": "Desktop",
+      "url": "/media/windows/wall-5b5ffcbb4699.webp",
+      "thumb": "/media/windows/thumbs/wall-5b5ffcbb4699.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-2000-me.zip",
+      "sourcePath": "windows-2000-me/Windows Me exclusives/Iceberg.jpg"
+    },
+    {
+      "id": "wall-4b6c24dac05e",
+      "version": "Windows 2000 / Me",
+      "name": "Ocean Wave",
+      "category": "Desktop",
+      "url": "/media/windows/wall-4b6c24dac05e.webp",
+      "thumb": "/media/windows/thumbs/wall-4b6c24dac05e.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-2000-me.zip",
+      "sourcePath": "windows-2000-me/Ocean Wave.jpg"
+    },
+    {
+      "id": "wall-b5ef77d4bbab",
+      "version": "Windows 2000 / Me",
+      "name": "Paradise",
+      "category": "Desktop",
+      "url": "/media/windows/wall-b5ef77d4bbab.webp",
+      "thumb": "/media/windows/thumbs/wall-b5ef77d4bbab.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-2000-me.zip",
+      "sourcePath": "windows-2000-me/Paradise.JPG"
+    },
+    {
+      "id": "wall-1191b4eb2f74",
+      "version": "Windows 2000 / Me",
+      "name": "Purple Sponge",
+      "category": "Desktop",
+      "url": "/media/windows/wall-1191b4eb2f74.webp",
+      "thumb": "/media/windows/thumbs/wall-1191b4eb2f74.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-2000-me.zip",
+      "sourcePath": "windows-2000-me/Patterns/Purple Sponge.jpg"
+    },
+    {
+      "id": "wall-f734328c2a1d",
+      "version": "Windows 2000 / Me",
+      "name": "Shed in Field",
+      "category": "Desktop",
+      "url": "/media/windows/wall-f734328c2a1d.webp",
+      "thumb": "/media/windows/thumbs/wall-f734328c2a1d.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-2000-me.zip",
+      "sourcePath": "windows-2000-me/Windows Me exclusives/Shed in Field.jpg"
+    },
+    {
+      "id": "wall-6113918c5bef",
+      "version": "Windows 2000 / Me",
+      "name": "Smokey Light",
+      "category": "Desktop",
+      "url": "/media/windows/wall-6113918c5bef.webp",
+      "thumb": "/media/windows/thumbs/wall-6113918c5bef.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-2000-me.zip",
+      "sourcePath": "windows-2000-me/Windows Me exclusives/Smokey Light.jpg"
+    },
+    {
+      "id": "wall-fd12c8bd0816",
+      "version": "Windows 2000 / Me",
+      "name": "Snow Trees",
+      "category": "Desktop",
+      "url": "/media/windows/wall-fd12c8bd0816.webp",
+      "thumb": "/media/windows/thumbs/wall-fd12c8bd0816.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-2000-me.zip",
+      "sourcePath": "windows-2000-me/Snow Trees.JPG"
+    },
+    {
+      "id": "wall-3c0102457e62",
+      "version": "Windows 2000 / Me",
+      "name": "Solar Eclipse",
+      "category": "Desktop",
+      "url": "/media/windows/wall-3c0102457e62.webp",
+      "thumb": "/media/windows/thumbs/wall-3c0102457e62.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-2000-me.zip",
+      "sourcePath": "windows-2000-me/Patterns/Solar Eclipse.jpg"
+    },
+    {
+      "id": "wall-b5c00190dc78",
+      "version": "Windows 2000 / Me",
+      "name": "Vinca",
+      "category": "Desktop",
+      "url": "/media/windows/wall-b5c00190dc78.webp",
+      "thumb": "/media/windows/thumbs/wall-b5c00190dc78.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-2000-me.zip",
+      "sourcePath": "windows-2000-me/Windows Me exclusives/Vinca.jpg"
+    },
+    {
+      "id": "wall-3f21cbe56bb0",
+      "version": "Windows 2000 / Me",
+      "name": "Water Color",
+      "category": "Desktop",
+      "url": "/media/windows/wall-3f21cbe56bb0.webp",
+      "thumb": "/media/windows/thumbs/wall-3f21cbe56bb0.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-2000-me.zip",
+      "sourcePath": "windows-2000-me/Patterns/Water Color.jpg"
+    },
+    {
+      "id": "wall-14a8d679b621",
+      "version": "Windows 2000 / Me",
+      "name": "Windows 2000",
+      "category": "Desktop",
+      "url": "/media/windows/wall-14a8d679b621.webp",
+      "thumb": "/media/windows/thumbs/wall-14a8d679b621.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-2000-me.zip",
+      "sourcePath": "windows-2000-me/Windows 2000 exclusives/Windows 2000.jpg"
+    },
+    {
+      "id": "wall-d98f0c4ec38b",
+      "version": "Windows 2000 / Me",
+      "name": "Windows Me",
+      "category": "Desktop",
+      "url": "/media/windows/wall-d98f0c4ec38b.webp",
+      "thumb": "/media/windows/thumbs/wall-d98f0c4ec38b.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-2000-me.zip",
+      "sourcePath": "windows-2000-me/Windows Me exclusives/Windows Me.jpg"
+    },
+    {
+      "id": "wall-076775ab4386",
+      "version": "Windows 2000 / Me",
+      "name": "Yosemite",
+      "category": "Desktop",
+      "url": "/media/windows/wall-076775ab4386.webp",
+      "thumb": "/media/windows/thumbs/wall-076775ab4386.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-2000-me.zip",
+      "sourcePath": "windows-2000-me/Windows Me exclusives/Yosemite.jpg"
+    },
+    {
+      "id": "wall-2f23f213dce6",
+      "version": "Windows 2000 / Me",
+      "name": "lanma256",
+      "category": "Desktop",
+      "url": "/media/windows/wall-2f23f213dce6.webp",
+      "thumb": "/media/windows/thumbs/wall-2f23f213dce6.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-2000-me.zip",
+      "sourcePath": "windows-2000-me/Windows 2000 exclusives/lanma256.bmp"
+    },
+    {
+      "id": "wall-58a8894c5cdc",
+      "version": "Windows 2000 / Me",
+      "name": "lanma256 (Advanced and Datacenter)",
+      "category": "Desktop",
+      "url": "/media/windows/wall-58a8894c5cdc.webp",
+      "thumb": "/media/windows/thumbs/wall-58a8894c5cdc.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-2000-me.zip",
+      "sourcePath": "windows-2000-me/Windows 2000 exclusives/lanma256 (Advanced and Datacenter).bmp"
+    },
+    {
+      "id": "wall-5c188e561ea4",
+      "version": "Windows 2000 / Me",
+      "name": "MillyBetaTester",
+      "category": "Microsoft MVP Tester Wallpapers",
+      "url": "/media/windows/wall-5c188e561ea4.webp",
+      "thumb": "/media/windows/thumbs/wall-5c188e561ea4.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-2000-me.zip",
+      "sourcePath": "windows-2000-me/Windows Me exclusives/Microsoft MVP Tester Wallpapers/MillyBetaTester.jpg"
+    },
+    {
+      "id": "wall-19a9fe4d151c",
+      "version": "Windows 2000 / Me",
+      "name": "MillyBetaTester2",
+      "category": "Microsoft MVP Tester Wallpapers",
+      "url": "/media/windows/wall-19a9fe4d151c.webp",
+      "thumb": "/media/windows/thumbs/wall-19a9fe4d151c.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-2000-me.zip",
+      "sourcePath": "windows-2000-me/Windows Me exclusives/Microsoft MVP Tester Wallpapers/MillyBetaTester2.jpg"
+    },
+    {
+      "id": "wall-1976df8e0583",
+      "version": "Windows 2000 / Me",
+      "name": "WinMil-HUGE",
+      "category": "Microsoft MVP Tester Wallpapers",
+      "url": "/media/windows/wall-1976df8e0583.webp",
+      "thumb": "/media/windows/thumbs/wall-1976df8e0583.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-2000-me.zip",
+      "sourcePath": "windows-2000-me/Windows Me exclusives/Microsoft MVP Tester Wallpapers/WinMil-HUGE.bmp"
+    },
+    {
+      "id": "wall-9268333b2f92",
+      "version": "Windows XP",
+      "name": "Bliss",
+      "category": "Desktop",
+      "url": "/media/windows/wall-9268333b2f92.webp",
+      "thumb": "/media/windows/thumbs/wall-9268333b2f92.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20XP/Desktop/Bliss.bmp",
+      "sourcePath": "Wallpapers/Windows XP/Desktop/Bliss.bmp"
+    },
+    {
+      "id": "wall-247bb54ee568",
+      "version": "Windows XP",
+      "name": "Ascent",
+      "category": "Desktop",
+      "url": "/media/windows/wall-247bb54ee568.webp",
+      "thumb": "/media/windows/thumbs/wall-247bb54ee568.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20XP/Desktop/Ascent.jpg",
+      "sourcePath": "Wallpapers/Windows XP/Desktop/Ascent.jpg"
+    },
+    {
+      "id": "wall-2cbc02344a5c",
+      "version": "Windows XP",
+      "name": "Autumn",
+      "category": "Desktop",
+      "url": "/media/windows/wall-2cbc02344a5c.webp",
+      "thumb": "/media/windows/thumbs/wall-2cbc02344a5c.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20XP/Desktop/Autumn.jpg",
+      "sourcePath": "Wallpapers/Windows XP/Desktop/Autumn.jpg"
+    },
+    {
+      "id": "wall-477897ef9991",
+      "version": "Windows XP",
+      "name": "Azul",
+      "category": "Desktop",
+      "url": "/media/windows/wall-477897ef9991.webp",
+      "thumb": "/media/windows/thumbs/wall-477897ef9991.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20XP/Desktop/Azul.jpg",
+      "sourcePath": "Wallpapers/Windows XP/Desktop/Azul.jpg"
+    },
+    {
+      "id": "wall-a1e835c515f9",
+      "version": "Windows XP",
+      "name": "Crystal",
+      "category": "Desktop",
+      "url": "/media/windows/wall-a1e835c515f9.webp",
+      "thumb": "/media/windows/thumbs/wall-a1e835c515f9.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20XP/Desktop/Crystal.jpg",
+      "sourcePath": "Wallpapers/Windows XP/Desktop/Crystal.jpg"
+    },
+    {
+      "id": "wall-3b74c6604034",
+      "version": "Windows XP",
+      "name": "Follow",
+      "category": "Desktop",
+      "url": "/media/windows/wall-3b74c6604034.webp",
+      "thumb": "/media/windows/thumbs/wall-3b74c6604034.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20XP/Desktop/Follow.jpg",
+      "sourcePath": "Wallpapers/Windows XP/Desktop/Follow.jpg"
+    },
+    {
+      "id": "wall-c7f94a15c45d",
+      "version": "Windows XP",
+      "name": "Friend",
+      "category": "Desktop",
+      "url": "/media/windows/wall-c7f94a15c45d.webp",
+      "thumb": "/media/windows/thumbs/wall-c7f94a15c45d.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20XP/Desktop/Friend.jpg",
+      "sourcePath": "Wallpapers/Windows XP/Desktop/Friend.jpg"
+    },
+    {
+      "id": "wall-fe140e2d1454",
+      "version": "Windows XP",
+      "name": "Home",
+      "category": "Desktop",
+      "url": "/media/windows/wall-fe140e2d1454.webp",
+      "thumb": "/media/windows/thumbs/wall-fe140e2d1454.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20XP/Desktop/Home.jpg",
+      "sourcePath": "Wallpapers/Windows XP/Desktop/Home.jpg"
+    },
+    {
+      "id": "wall-e75f0dbd2992",
+      "version": "Windows XP",
+      "name": "Moon flower",
+      "category": "Desktop",
+      "url": "/media/windows/wall-e75f0dbd2992.webp",
+      "thumb": "/media/windows/thumbs/wall-e75f0dbd2992.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20XP/Desktop/Moon%20flower.jpg",
+      "sourcePath": "Wallpapers/Windows XP/Desktop/Moon flower.jpg"
+    },
+    {
+      "id": "wall-82fbc38a3075",
+      "version": "Windows XP",
+      "name": "Peace",
+      "category": "Desktop",
+      "url": "/media/windows/wall-82fbc38a3075.webp",
+      "thumb": "/media/windows/thumbs/wall-82fbc38a3075.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20XP/Desktop/Peace.jpg",
+      "sourcePath": "Wallpapers/Windows XP/Desktop/Peace.jpg"
+    },
+    {
+      "id": "wall-64a084ce35db",
+      "version": "Windows XP",
+      "name": "Power",
+      "category": "Desktop",
+      "url": "/media/windows/wall-64a084ce35db.webp",
+      "thumb": "/media/windows/thumbs/wall-64a084ce35db.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20XP/Desktop/Power.jpg",
+      "sourcePath": "Wallpapers/Windows XP/Desktop/Power.jpg"
+    },
+    {
+      "id": "wall-19323aa07a91",
+      "version": "Windows XP",
+      "name": "Purple flower",
+      "category": "Desktop",
+      "url": "/media/windows/wall-19323aa07a91.webp",
+      "thumb": "/media/windows/thumbs/wall-19323aa07a91.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20XP/Desktop/Purple%20flower.jpg",
+      "sourcePath": "Wallpapers/Windows XP/Desktop/Purple flower.jpg"
+    },
+    {
+      "id": "wall-8f882233d960",
+      "version": "Windows XP",
+      "name": "Radiance",
+      "category": "Desktop",
+      "url": "/media/windows/wall-8f882233d960.webp",
+      "thumb": "/media/windows/thumbs/wall-8f882233d960.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20XP/Desktop/Radiance.jpg",
+      "sourcePath": "Wallpapers/Windows XP/Desktop/Radiance.jpg"
+    },
+    {
+      "id": "wall-e7090b1df27f",
+      "version": "Windows XP",
+      "name": "Red moon desert",
+      "category": "Desktop",
+      "url": "/media/windows/wall-e7090b1df27f.webp",
+      "thumb": "/media/windows/thumbs/wall-e7090b1df27f.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20XP/Desktop/Red%20moon%20desert.jpg",
+      "sourcePath": "Wallpapers/Windows XP/Desktop/Red moon desert.jpg"
+    },
+    {
+      "id": "wall-76977bc0d3f8",
+      "version": "Windows XP",
+      "name": "Ripple",
+      "category": "Desktop",
+      "url": "/media/windows/wall-76977bc0d3f8.webp",
+      "thumb": "/media/windows/thumbs/wall-76977bc0d3f8.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20XP/Desktop/Ripple.jpg",
+      "sourcePath": "Wallpapers/Windows XP/Desktop/Ripple.jpg"
+    },
+    {
+      "id": "wall-58273871588c",
+      "version": "Windows XP",
+      "name": "Stonehenge",
+      "category": "Desktop",
+      "url": "/media/windows/wall-58273871588c.webp",
+      "thumb": "/media/windows/thumbs/wall-58273871588c.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20XP/Desktop/Stonehenge.jpg",
+      "sourcePath": "Wallpapers/Windows XP/Desktop/Stonehenge.jpg"
+    },
+    {
+      "id": "wall-ff626a216331",
+      "version": "Windows XP",
+      "name": "Tulips",
+      "category": "Desktop",
+      "url": "/media/windows/wall-ff626a216331.webp",
+      "thumb": "/media/windows/thumbs/wall-ff626a216331.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20XP/Desktop/Tulips.jpg",
+      "sourcePath": "Wallpapers/Windows XP/Desktop/Tulips.jpg"
+    },
+    {
+      "id": "wall-862dd8e15d3c",
+      "version": "Windows XP",
+      "name": "Vortec space",
+      "category": "Desktop",
+      "url": "/media/windows/wall-862dd8e15d3c.webp",
+      "thumb": "/media/windows/thumbs/wall-862dd8e15d3c.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20XP/Desktop/Vortec%20space.jpg",
+      "sourcePath": "Wallpapers/Windows XP/Desktop/Vortec space.jpg"
+    },
+    {
+      "id": "wall-cc2ca9779246",
+      "version": "Windows XP",
+      "name": "Wind",
+      "category": "Desktop",
+      "url": "/media/windows/wall-cc2ca9779246.webp",
+      "thumb": "/media/windows/thumbs/wall-cc2ca9779246.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20XP/Desktop/Wind.jpg",
+      "sourcePath": "Wallpapers/Windows XP/Desktop/Wind.jpg"
+    },
+    {
+      "id": "wall-1561b7bb4d99",
+      "version": "Windows XP",
+      "name": "Windows XP",
+      "category": "Desktop",
+      "url": "/media/windows/wall-1561b7bb4d99.webp",
+      "thumb": "/media/windows/thumbs/wall-1561b7bb4d99.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20XP/Desktop/Windows%20XP.jpg",
+      "sourcePath": "Wallpapers/Windows XP/Desktop/Windows XP.jpg"
+    },
+    {
+      "id": "wall-462db1fbb5fc",
+      "version": "Windows Vista",
+      "name": "Aurora",
+      "category": "Desktop",
+      "url": "/media/windows/wall-462db1fbb5fc.webp",
+      "thumb": "/media/windows/thumbs/wall-462db1fbb5fc.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20Vista/Desktop/img24.jpg",
+      "sourcePath": "Wallpapers/Windows Vista/Desktop/img24.jpg"
+    },
+    {
+      "id": "wall-b1b6c129517e",
+      "version": "Windows Vista",
+      "name": "Desktop 1",
+      "category": "Desktop",
+      "url": "/media/windows/wall-b1b6c129517e.webp",
+      "thumb": "/media/windows/thumbs/wall-b1b6c129517e.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20Vista/Desktop/img1.jpg",
+      "sourcePath": "Wallpapers/Windows Vista/Desktop/img1.jpg"
+    },
+    {
+      "id": "wall-ad582a3d5146",
+      "version": "Windows Vista",
+      "name": "Desktop 10",
+      "category": "Desktop",
+      "url": "/media/windows/wall-ad582a3d5146.webp",
+      "thumb": "/media/windows/thumbs/wall-ad582a3d5146.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20Vista/Desktop/img10.jpg",
+      "sourcePath": "Wallpapers/Windows Vista/Desktop/img10.jpg"
+    },
+    {
+      "id": "wall-ff322ffeada5",
+      "version": "Windows Vista",
+      "name": "Desktop 11",
+      "category": "Desktop",
+      "url": "/media/windows/wall-ff322ffeada5.webp",
+      "thumb": "/media/windows/thumbs/wall-ff322ffeada5.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20Vista/Desktop/img11.jpg",
+      "sourcePath": "Wallpapers/Windows Vista/Desktop/img11.jpg"
+    },
+    {
+      "id": "wall-b1515a308880",
+      "version": "Windows Vista",
+      "name": "Desktop 12",
+      "category": "Desktop",
+      "url": "/media/windows/wall-b1515a308880.webp",
+      "thumb": "/media/windows/thumbs/wall-b1515a308880.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20Vista/Desktop/img12.jpg",
+      "sourcePath": "Wallpapers/Windows Vista/Desktop/img12.jpg"
+    },
+    {
+      "id": "wall-fde5a563b61c",
+      "version": "Windows Vista",
+      "name": "Desktop 13",
+      "category": "Desktop",
+      "url": "/media/windows/wall-fde5a563b61c.webp",
+      "thumb": "/media/windows/thumbs/wall-fde5a563b61c.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20Vista/Desktop/img13.jpg",
+      "sourcePath": "Wallpapers/Windows Vista/Desktop/img13.jpg"
+    },
+    {
+      "id": "wall-323bb75579ba",
+      "version": "Windows Vista",
+      "name": "Desktop 14",
+      "category": "Desktop",
+      "url": "/media/windows/wall-323bb75579ba.webp",
+      "thumb": "/media/windows/thumbs/wall-323bb75579ba.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20Vista/Desktop/img14.jpg",
+      "sourcePath": "Wallpapers/Windows Vista/Desktop/img14.jpg"
+    },
+    {
+      "id": "wall-d400f312cf75",
+      "version": "Windows Vista",
+      "name": "Desktop 15",
+      "category": "Desktop",
+      "url": "/media/windows/wall-d400f312cf75.webp",
+      "thumb": "/media/windows/thumbs/wall-d400f312cf75.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20Vista/Desktop/img15.jpg",
+      "sourcePath": "Wallpapers/Windows Vista/Desktop/img15.jpg"
+    },
+    {
+      "id": "wall-ce233d16e6a0",
+      "version": "Windows Vista",
+      "name": "Desktop 16",
+      "category": "Desktop",
+      "url": "/media/windows/wall-ce233d16e6a0.webp",
+      "thumb": "/media/windows/thumbs/wall-ce233d16e6a0.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20Vista/Desktop/img16.jpg",
+      "sourcePath": "Wallpapers/Windows Vista/Desktop/img16.jpg"
+    },
+    {
+      "id": "wall-ed31a23a0a98",
+      "version": "Windows Vista",
+      "name": "Desktop 17",
+      "category": "Desktop",
+      "url": "/media/windows/wall-ed31a23a0a98.webp",
+      "thumb": "/media/windows/thumbs/wall-ed31a23a0a98.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20Vista/Desktop/img17.jpg",
+      "sourcePath": "Wallpapers/Windows Vista/Desktop/img17.jpg"
+    },
+    {
+      "id": "wall-ee90352c0a41",
+      "version": "Windows Vista",
+      "name": "Desktop 18",
+      "category": "Desktop",
+      "url": "/media/windows/wall-ee90352c0a41.webp",
+      "thumb": "/media/windows/thumbs/wall-ee90352c0a41.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20Vista/Desktop/img18.jpg",
+      "sourcePath": "Wallpapers/Windows Vista/Desktop/img18.jpg"
+    },
+    {
+      "id": "wall-aa5b281a4964",
+      "version": "Windows Vista",
+      "name": "Desktop 19",
+      "category": "Desktop",
+      "url": "/media/windows/wall-aa5b281a4964.webp",
+      "thumb": "/media/windows/thumbs/wall-aa5b281a4964.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20Vista/Desktop/img19.jpg",
+      "sourcePath": "Wallpapers/Windows Vista/Desktop/img19.jpg"
+    },
+    {
+      "id": "wall-c11b2067cf92",
+      "version": "Windows Vista",
+      "name": "Desktop 2",
+      "category": "Desktop",
+      "url": "/media/windows/wall-c11b2067cf92.webp",
+      "thumb": "/media/windows/thumbs/wall-c11b2067cf92.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20Vista/Desktop/img2.jpg",
+      "sourcePath": "Wallpapers/Windows Vista/Desktop/img2.jpg"
+    },
+    {
+      "id": "wall-859dd087a19a",
+      "version": "Windows Vista",
+      "name": "Desktop 20",
+      "category": "Desktop",
+      "url": "/media/windows/wall-859dd087a19a.webp",
+      "thumb": "/media/windows/thumbs/wall-859dd087a19a.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20Vista/Desktop/img20.jpg",
+      "sourcePath": "Wallpapers/Windows Vista/Desktop/img20.jpg"
+    },
+    {
+      "id": "wall-af1489d0f9c1",
+      "version": "Windows Vista",
+      "name": "Desktop 21",
+      "category": "Desktop",
+      "url": "/media/windows/wall-af1489d0f9c1.webp",
+      "thumb": "/media/windows/thumbs/wall-af1489d0f9c1.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20Vista/Desktop/img21.jpg",
+      "sourcePath": "Wallpapers/Windows Vista/Desktop/img21.jpg"
+    },
+    {
+      "id": "wall-c3309d0df4dd",
+      "version": "Windows Vista",
+      "name": "Desktop 22",
+      "category": "Desktop",
+      "url": "/media/windows/wall-c3309d0df4dd.webp",
+      "thumb": "/media/windows/thumbs/wall-c3309d0df4dd.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20Vista/Desktop/img22.jpg",
+      "sourcePath": "Wallpapers/Windows Vista/Desktop/img22.jpg"
+    },
+    {
+      "id": "wall-324411a6db00",
+      "version": "Windows Vista",
+      "name": "Desktop 23",
+      "category": "Desktop",
+      "url": "/media/windows/wall-324411a6db00.webp",
+      "thumb": "/media/windows/thumbs/wall-324411a6db00.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20Vista/Desktop/img23.jpg",
+      "sourcePath": "Wallpapers/Windows Vista/Desktop/img23.jpg"
+    },
+    {
+      "id": "wall-1bde548dd4a5",
+      "version": "Windows Vista",
+      "name": "Desktop 25",
+      "category": "Desktop",
+      "url": "/media/windows/wall-1bde548dd4a5.webp",
+      "thumb": "/media/windows/thumbs/wall-1bde548dd4a5.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20Vista/Desktop/img25.jpg",
+      "sourcePath": "Wallpapers/Windows Vista/Desktop/img25.jpg"
+    },
+    {
+      "id": "wall-4a6752630ebc",
+      "version": "Windows Vista",
+      "name": "Desktop 26",
+      "category": "Desktop",
+      "url": "/media/windows/wall-4a6752630ebc.webp",
+      "thumb": "/media/windows/thumbs/wall-4a6752630ebc.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20Vista/Desktop/img26.jpg",
+      "sourcePath": "Wallpapers/Windows Vista/Desktop/img26.jpg"
+    },
+    {
+      "id": "wall-ef01c5bca225",
+      "version": "Windows Vista",
+      "name": "Desktop 27",
+      "category": "Desktop",
+      "url": "/media/windows/wall-ef01c5bca225.webp",
+      "thumb": "/media/windows/thumbs/wall-ef01c5bca225.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20Vista/Desktop/img27.jpg",
+      "sourcePath": "Wallpapers/Windows Vista/Desktop/img27.jpg"
+    },
+    {
+      "id": "wall-669062d1be87",
+      "version": "Windows Vista",
+      "name": "Desktop 28",
+      "category": "Desktop",
+      "url": "/media/windows/wall-669062d1be87.webp",
+      "thumb": "/media/windows/thumbs/wall-669062d1be87.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20Vista/Desktop/img28.jpg",
+      "sourcePath": "Wallpapers/Windows Vista/Desktop/img28.jpg"
+    },
+    {
+      "id": "wall-70f634cd2ed3",
+      "version": "Windows Vista",
+      "name": "Desktop 29",
+      "category": "Desktop",
+      "url": "/media/windows/wall-70f634cd2ed3.webp",
+      "thumb": "/media/windows/thumbs/wall-70f634cd2ed3.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20Vista/Desktop/img29.jpg",
+      "sourcePath": "Wallpapers/Windows Vista/Desktop/img29.jpg"
+    },
+    {
+      "id": "wall-5b831519143e",
+      "version": "Windows Vista",
+      "name": "Desktop 3",
+      "category": "Desktop",
+      "url": "/media/windows/wall-5b831519143e.webp",
+      "thumb": "/media/windows/thumbs/wall-5b831519143e.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20Vista/Desktop/img3.jpg",
+      "sourcePath": "Wallpapers/Windows Vista/Desktop/img3.jpg"
+    },
+    {
+      "id": "wall-d6fbb224c7cc",
+      "version": "Windows Vista",
+      "name": "Desktop 30",
+      "category": "Desktop",
+      "url": "/media/windows/wall-d6fbb224c7cc.webp",
+      "thumb": "/media/windows/thumbs/wall-d6fbb224c7cc.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20Vista/Desktop/img30.jpg",
+      "sourcePath": "Wallpapers/Windows Vista/Desktop/img30.jpg"
+    },
+    {
+      "id": "wall-50d931a20efc",
+      "version": "Windows Vista",
+      "name": "Desktop 31",
+      "category": "Desktop",
+      "url": "/media/windows/wall-50d931a20efc.webp",
+      "thumb": "/media/windows/thumbs/wall-50d931a20efc.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20Vista/Desktop/img31.jpg",
+      "sourcePath": "Wallpapers/Windows Vista/Desktop/img31.jpg"
+    },
+    {
+      "id": "wall-510de2d30fc6",
+      "version": "Windows Vista",
+      "name": "Desktop 32",
+      "category": "Desktop",
+      "url": "/media/windows/wall-510de2d30fc6.webp",
+      "thumb": "/media/windows/thumbs/wall-510de2d30fc6.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20Vista/Desktop/img32.jpg",
+      "sourcePath": "Wallpapers/Windows Vista/Desktop/img32.jpg"
+    },
+    {
+      "id": "wall-65d95f9c512b",
+      "version": "Windows Vista",
+      "name": "Desktop 33",
+      "category": "Desktop",
+      "url": "/media/windows/wall-65d95f9c512b.webp",
+      "thumb": "/media/windows/thumbs/wall-65d95f9c512b.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20Vista/Desktop/img33.jpg",
+      "sourcePath": "Wallpapers/Windows Vista/Desktop/img33.jpg"
+    },
+    {
+      "id": "wall-ff2234e18728",
+      "version": "Windows Vista",
+      "name": "Desktop 34",
+      "category": "Desktop",
+      "url": "/media/windows/wall-ff2234e18728.webp",
+      "thumb": "/media/windows/thumbs/wall-ff2234e18728.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20Vista/Desktop/img34.jpg",
+      "sourcePath": "Wallpapers/Windows Vista/Desktop/img34.jpg"
+    },
+    {
+      "id": "wall-2dd913795423",
+      "version": "Windows Vista",
+      "name": "Desktop 35",
+      "category": "Desktop",
+      "url": "/media/windows/wall-2dd913795423.webp",
+      "thumb": "/media/windows/thumbs/wall-2dd913795423.webp",
+      "sourcePath": "Wallpapers/Windows Vista/Desktop/img35.jpg",
+      "source": "https://github.com/bartekl1/windows-ui-assets"
+    },
+    {
+      "id": "wall-27cbffe95b81",
+      "version": "Windows Vista",
+      "name": "Desktop 36",
+      "category": "Desktop",
+      "url": "/media/windows/wall-27cbffe95b81.webp",
+      "thumb": "/media/windows/thumbs/wall-27cbffe95b81.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20Vista/Desktop/img36.jpg",
+      "sourcePath": "Wallpapers/Windows Vista/Desktop/img36.jpg"
+    },
+    {
+      "id": "wall-80193f077cf0",
+      "version": "Windows Vista",
+      "name": "Desktop 4",
+      "category": "Desktop",
+      "url": "/media/windows/wall-80193f077cf0.webp",
+      "thumb": "/media/windows/thumbs/wall-80193f077cf0.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20Vista/Desktop/img4.jpg",
+      "sourcePath": "Wallpapers/Windows Vista/Desktop/img4.jpg"
+    },
+    {
+      "id": "wall-1b7ee44f57c1",
+      "version": "Windows Vista",
+      "name": "Desktop 5",
+      "category": "Desktop",
+      "url": "/media/windows/wall-1b7ee44f57c1.webp",
+      "thumb": "/media/windows/thumbs/wall-1b7ee44f57c1.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20Vista/Desktop/img5.jpg",
+      "sourcePath": "Wallpapers/Windows Vista/Desktop/img5.jpg"
+    },
+    {
+      "id": "wall-c0f77f7ee7cb",
+      "version": "Windows Vista",
+      "name": "Desktop 6",
+      "category": "Desktop",
+      "url": "/media/windows/wall-c0f77f7ee7cb.webp",
+      "thumb": "/media/windows/thumbs/wall-c0f77f7ee7cb.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20Vista/Desktop/img6.jpg",
+      "sourcePath": "Wallpapers/Windows Vista/Desktop/img6.jpg"
+    },
+    {
+      "id": "wall-4cd11477307c",
+      "version": "Windows Vista",
+      "name": "Desktop 7",
+      "category": "Desktop",
+      "url": "/media/windows/wall-4cd11477307c.webp",
+      "thumb": "/media/windows/thumbs/wall-4cd11477307c.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20Vista/Desktop/img7.jpg",
+      "sourcePath": "Wallpapers/Windows Vista/Desktop/img7.jpg"
+    },
+    {
+      "id": "wall-2a87ff977da8",
+      "version": "Windows Vista",
+      "name": "Desktop 8",
+      "category": "Desktop",
+      "url": "/media/windows/wall-2a87ff977da8.webp",
+      "thumb": "/media/windows/thumbs/wall-2a87ff977da8.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%20Vista/Desktop/img8.jpg",
+      "sourcePath": "Wallpapers/Windows Vista/Desktop/img8.jpg"
+    },
+    {
+      "id": "wall-93c7b63728a6",
+      "version": "Windows Vista",
+      "name": "Desktop 9",
+      "category": "Desktop",
+      "url": "/media/windows/wall-93c7b63728a6.webp",
+      "thumb": "/media/windows/thumbs/wall-93c7b63728a6.webp",
+      "sourcePath": "Wallpapers/Windows Vista/Desktop/img9.jpg",
+      "source": "https://github.com/bartekl1/windows-ui-assets"
+    },
+    {
+      "id": "wall-825c1f36e563",
+      "version": "Windows 7",
+      "name": "Harmony",
+      "category": "Windows",
+      "url": "/media/windows/wall-825c1f36e563.webp",
+      "thumb": "/media/windows/thumbs/wall-825c1f36e563.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop/Windows/img0.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop/Windows/img0.jpg"
+    },
+    {
+      "id": "wall-abebff8f337b",
+      "version": "Windows 7",
+      "name": "Architecture 13",
+      "category": "Architecture",
+      "url": "/media/windows/wall-abebff8f337b.webp",
+      "thumb": "/media/windows/thumbs/wall-abebff8f337b.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop/Architecture/img13.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop/Architecture/img13.jpg"
+    },
+    {
+      "id": "wall-a666a244fe35",
+      "version": "Windows 7",
+      "name": "Architecture 14",
+      "category": "Architecture",
+      "url": "/media/windows/wall-a666a244fe35.webp",
+      "thumb": "/media/windows/thumbs/wall-a666a244fe35.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop/Architecture/img14.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop/Architecture/img14.jpg"
+    },
+    {
+      "id": "wall-741273d37fc4",
+      "version": "Windows 7",
+      "name": "Architecture 15",
+      "category": "Architecture",
+      "url": "/media/windows/wall-741273d37fc4.webp",
+      "thumb": "/media/windows/thumbs/wall-741273d37fc4.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop/Architecture/img15.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop/Architecture/img15.jpg"
+    },
+    {
+      "id": "wall-409135f724ce",
+      "version": "Windows 7",
+      "name": "Architecture 16",
+      "category": "Architecture",
+      "url": "/media/windows/wall-409135f724ce.webp",
+      "thumb": "/media/windows/thumbs/wall-409135f724ce.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop/Architecture/img16.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop/Architecture/img16.jpg"
+    },
+    {
+      "id": "wall-c2cae85e5dfa",
+      "version": "Windows 7",
+      "name": "Architecture 17",
+      "category": "Architecture",
+      "url": "/media/windows/wall-c2cae85e5dfa.webp",
+      "thumb": "/media/windows/thumbs/wall-c2cae85e5dfa.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop/Architecture/img17.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop/Architecture/img17.jpg"
+    },
+    {
+      "id": "wall-e90a1d23082e",
+      "version": "Windows 7",
+      "name": "Architecture 18",
+      "category": "Architecture",
+      "url": "/media/windows/wall-e90a1d23082e.webp",
+      "thumb": "/media/windows/thumbs/wall-e90a1d23082e.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop/Architecture/img18.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop/Architecture/img18.jpg"
+    },
+    {
+      "id": "wall-22be42454e10",
+      "version": "Windows 7",
+      "name": "Characters 19",
+      "category": "Characters",
+      "url": "/media/windows/wall-22be42454e10.webp",
+      "thumb": "/media/windows/thumbs/wall-22be42454e10.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop/Characters/img19.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop/Characters/img19.jpg"
+    },
+    {
+      "id": "wall-27e5eee633af",
+      "version": "Windows 7",
+      "name": "Characters 20",
+      "category": "Characters",
+      "url": "/media/windows/wall-27e5eee633af.webp",
+      "thumb": "/media/windows/thumbs/wall-27e5eee633af.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop/Characters/img20.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop/Characters/img20.jpg"
+    },
+    {
+      "id": "wall-facfa779380a",
+      "version": "Windows 7",
+      "name": "Characters 21",
+      "category": "Characters",
+      "url": "/media/windows/wall-facfa779380a.webp",
+      "thumb": "/media/windows/thumbs/wall-facfa779380a.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop/Characters/img21.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop/Characters/img21.jpg"
+    },
+    {
+      "id": "wall-6667861220f4",
+      "version": "Windows 7",
+      "name": "Characters 22",
+      "category": "Characters",
+      "url": "/media/windows/wall-6667861220f4.webp",
+      "thumb": "/media/windows/thumbs/wall-6667861220f4.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop/Characters/img22.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop/Characters/img22.jpg"
+    },
+    {
+      "id": "wall-a5da07650f7d",
+      "version": "Windows 7",
+      "name": "Characters 23",
+      "category": "Characters",
+      "url": "/media/windows/wall-a5da07650f7d.webp",
+      "thumb": "/media/windows/thumbs/wall-a5da07650f7d.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop/Characters/img23.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop/Characters/img23.jpg"
+    },
+    {
+      "id": "wall-e015d0d5a449",
+      "version": "Windows 7",
+      "name": "Characters 24",
+      "category": "Characters",
+      "url": "/media/windows/wall-e015d0d5a449.webp",
+      "thumb": "/media/windows/thumbs/wall-e015d0d5a449.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop/Characters/img24.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop/Characters/img24.jpg"
+    },
+    {
+      "id": "wall-01b7668df094",
+      "version": "Windows 7",
+      "name": "Landscapes 10",
+      "category": "Landscapes",
+      "url": "/media/windows/wall-01b7668df094.webp",
+      "thumb": "/media/windows/thumbs/wall-01b7668df094.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop/Landscapes/img10.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop/Landscapes/img10.jpg"
+    },
+    {
+      "id": "wall-c92266397172",
+      "version": "Windows 7",
+      "name": "Landscapes 11",
+      "category": "Landscapes",
+      "url": "/media/windows/wall-c92266397172.webp",
+      "thumb": "/media/windows/thumbs/wall-c92266397172.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop/Landscapes/img11.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop/Landscapes/img11.jpg"
+    },
+    {
+      "id": "wall-5b14dccf8748",
+      "version": "Windows 7",
+      "name": "Landscapes 12",
+      "category": "Landscapes",
+      "url": "/media/windows/wall-5b14dccf8748.webp",
+      "thumb": "/media/windows/thumbs/wall-5b14dccf8748.webp",
+      "sourcePath": "Wallpapers/Windows 7/Desktop/Landscapes/img12.jpg",
+      "source": "https://github.com/bartekl1/windows-ui-assets"
+    },
+    {
+      "id": "wall-e974f3ae5606",
+      "version": "Windows 7",
+      "name": "Landscapes 7",
+      "category": "Landscapes",
+      "url": "/media/windows/wall-e974f3ae5606.webp",
+      "thumb": "/media/windows/thumbs/wall-e974f3ae5606.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop/Landscapes/img7.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop/Landscapes/img7.jpg"
+    },
+    {
+      "id": "wall-478ca207326b",
+      "version": "Windows 7",
+      "name": "Landscapes 8",
+      "category": "Landscapes",
+      "url": "/media/windows/wall-478ca207326b.webp",
+      "thumb": "/media/windows/thumbs/wall-478ca207326b.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop/Landscapes/img8.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop/Landscapes/img8.jpg"
+    },
+    {
+      "id": "wall-f39ee8a3073f",
+      "version": "Windows 7",
+      "name": "Landscapes 9",
+      "category": "Landscapes",
+      "url": "/media/windows/wall-f39ee8a3073f.webp",
+      "thumb": "/media/windows/thumbs/wall-f39ee8a3073f.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop/Landscapes/img9.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop/Landscapes/img9.jpg"
+    },
+    {
+      "id": "wall-0dd4a43c626a",
+      "version": "Windows 7",
+      "name": "Nature 1",
+      "category": "Nature",
+      "url": "/media/windows/wall-0dd4a43c626a.webp",
+      "thumb": "/media/windows/thumbs/wall-0dd4a43c626a.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop/Nature/img1.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop/Nature/img1.jpg"
+    },
+    {
+      "id": "wall-fae778e84d28",
+      "version": "Windows 7",
+      "name": "Nature 2",
+      "category": "Nature",
+      "url": "/media/windows/wall-fae778e84d28.webp",
+      "thumb": "/media/windows/thumbs/wall-fae778e84d28.webp",
+      "sourcePath": "Wallpapers/Windows 7/Desktop/Nature/img2.jpg",
+      "source": "https://github.com/bartekl1/windows-ui-assets"
+    },
+    {
+      "id": "wall-7dc133b650ee",
+      "version": "Windows 7",
+      "name": "Nature 3",
+      "category": "Nature",
+      "url": "/media/windows/wall-7dc133b650ee.webp",
+      "thumb": "/media/windows/thumbs/wall-7dc133b650ee.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop/Nature/img3.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop/Nature/img3.jpg"
+    },
+    {
+      "id": "wall-ae8192bb81e4",
+      "version": "Windows 7",
+      "name": "Nature 4",
+      "category": "Nature",
+      "url": "/media/windows/wall-ae8192bb81e4.webp",
+      "thumb": "/media/windows/thumbs/wall-ae8192bb81e4.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop/Nature/img4.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop/Nature/img4.jpg"
+    },
+    {
+      "id": "wall-d8061355f5ee",
+      "version": "Windows 7",
+      "name": "Nature 5",
+      "category": "Nature",
+      "url": "/media/windows/wall-d8061355f5ee.webp",
+      "thumb": "/media/windows/thumbs/wall-d8061355f5ee.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop/Nature/img5.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop/Nature/img5.jpg"
+    },
+    {
+      "id": "wall-a457d08c27d6",
+      "version": "Windows 7",
+      "name": "Nature 6",
+      "category": "Nature",
+      "url": "/media/windows/wall-a457d08c27d6.webp",
+      "thumb": "/media/windows/thumbs/wall-a457d08c27d6.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop/Nature/img6.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop/Nature/img6.jpg"
+    },
+    {
+      "id": "wall-84a0622085a5",
+      "version": "Windows 7",
+      "name": "AU-wp1",
+      "category": "Regional · Australia",
+      "url": "/media/windows/wall-84a0622085a5.webp",
+      "thumb": "/media/windows/thumbs/wall-84a0622085a5.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Australia/AU-wp1.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Australia/AU-wp1.jpg"
+    },
+    {
+      "id": "wall-dcd8ef2f0225",
+      "version": "Windows 7",
+      "name": "AU-wp2",
+      "category": "Regional · Australia",
+      "url": "/media/windows/wall-dcd8ef2f0225.webp",
+      "thumb": "/media/windows/thumbs/wall-dcd8ef2f0225.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Australia/AU-wp2.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Australia/AU-wp2.jpg"
+    },
+    {
+      "id": "wall-44f09cb6f755",
+      "version": "Windows 7",
+      "name": "AU-wp3",
+      "category": "Regional · Australia",
+      "url": "/media/windows/wall-44f09cb6f755.webp",
+      "thumb": "/media/windows/thumbs/wall-44f09cb6f755.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Australia/AU-wp3.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Australia/AU-wp3.jpg"
+    },
+    {
+      "id": "wall-be5ae1cf7c36",
+      "version": "Windows 7",
+      "name": "AU-wp4",
+      "category": "Regional · Australia",
+      "url": "/media/windows/wall-be5ae1cf7c36.webp",
+      "thumb": "/media/windows/thumbs/wall-be5ae1cf7c36.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Australia/AU-wp4.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Australia/AU-wp4.jpg"
+    },
+    {
+      "id": "wall-16d2d89078a2",
+      "version": "Windows 7",
+      "name": "AU-wp5",
+      "category": "Regional · Australia",
+      "url": "/media/windows/wall-16d2d89078a2.webp",
+      "thumb": "/media/windows/thumbs/wall-16d2d89078a2.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Australia/AU-wp5.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Australia/AU-wp5.jpg"
+    },
+    {
+      "id": "wall-e1f984511aed",
+      "version": "Windows 7",
+      "name": "AU-wp6",
+      "category": "Regional · Australia",
+      "url": "/media/windows/wall-e1f984511aed.webp",
+      "thumb": "/media/windows/thumbs/wall-e1f984511aed.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Australia/AU-wp6.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Australia/AU-wp6.jpg"
+    },
+    {
+      "id": "wall-fec1124874ab",
+      "version": "Windows 7",
+      "name": "BR-wp1",
+      "category": "Regional · Brazil",
+      "url": "/media/windows/wall-fec1124874ab.webp",
+      "thumb": "/media/windows/thumbs/wall-fec1124874ab.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Brazil/BR-wp1.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Brazil/BR-wp1.jpg"
+    },
+    {
+      "id": "wall-f18281627c11",
+      "version": "Windows 7",
+      "name": "BR-wp2",
+      "category": "Regional · Brazil",
+      "url": "/media/windows/wall-f18281627c11.webp",
+      "thumb": "/media/windows/thumbs/wall-f18281627c11.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Brazil/BR-wp2.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Brazil/BR-wp2.jpg"
+    },
+    {
+      "id": "wall-c1c2e29b8d1b",
+      "version": "Windows 7",
+      "name": "BR-wp3",
+      "category": "Regional · Brazil",
+      "url": "/media/windows/wall-c1c2e29b8d1b.webp",
+      "thumb": "/media/windows/thumbs/wall-c1c2e29b8d1b.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Brazil/BR-wp3.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Brazil/BR-wp3.jpg"
+    },
+    {
+      "id": "wall-db2ae0bbd980",
+      "version": "Windows 7",
+      "name": "BR-wp4",
+      "category": "Regional · Brazil",
+      "url": "/media/windows/wall-db2ae0bbd980.webp",
+      "thumb": "/media/windows/thumbs/wall-db2ae0bbd980.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Brazil/BR-wp4.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Brazil/BR-wp4.jpg"
+    },
+    {
+      "id": "wall-b25561038bab",
+      "version": "Windows 7",
+      "name": "BR-wp5",
+      "category": "Regional · Brazil",
+      "url": "/media/windows/wall-b25561038bab.webp",
+      "thumb": "/media/windows/thumbs/wall-b25561038bab.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Brazil/BR-wp5.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Brazil/BR-wp5.jpg"
+    },
+    {
+      "id": "wall-867c3ad0b9a3",
+      "version": "Windows 7",
+      "name": "BR-wp6",
+      "category": "Regional · Brazil",
+      "url": "/media/windows/wall-867c3ad0b9a3.webp",
+      "thumb": "/media/windows/thumbs/wall-867c3ad0b9a3.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Brazil/BR-wp6.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Brazil/BR-wp6.jpg"
+    },
+    {
+      "id": "wall-950676736c4b",
+      "version": "Windows 7",
+      "name": "CA-wp1",
+      "category": "Regional · Canada",
+      "url": "/media/windows/wall-950676736c4b.webp",
+      "thumb": "/media/windows/thumbs/wall-950676736c4b.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Canada/CA-wp1.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Canada/CA-wp1.jpg"
+    },
+    {
+      "id": "wall-afc12cf08e59",
+      "version": "Windows 7",
+      "name": "CA-wp2",
+      "category": "Regional · Canada",
+      "url": "/media/windows/wall-afc12cf08e59.webp",
+      "thumb": "/media/windows/thumbs/wall-afc12cf08e59.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Canada/CA-wp2.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Canada/CA-wp2.jpg"
+    },
+    {
+      "id": "wall-cdd29440164d",
+      "version": "Windows 7",
+      "name": "CA-wp3",
+      "category": "Regional · Canada",
+      "url": "/media/windows/wall-cdd29440164d.webp",
+      "thumb": "/media/windows/thumbs/wall-cdd29440164d.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Canada/CA-wp3.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Canada/CA-wp3.jpg"
+    },
+    {
+      "id": "wall-b3a1cf72900d",
+      "version": "Windows 7",
+      "name": "CA-wp4",
+      "category": "Regional · Canada",
+      "url": "/media/windows/wall-b3a1cf72900d.webp",
+      "thumb": "/media/windows/thumbs/wall-b3a1cf72900d.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Canada/CA-wp4.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Canada/CA-wp4.jpg"
+    },
+    {
+      "id": "wall-db69b6168230",
+      "version": "Windows 7",
+      "name": "CA-wp5",
+      "category": "Regional · Canada",
+      "url": "/media/windows/wall-db69b6168230.webp",
+      "thumb": "/media/windows/thumbs/wall-db69b6168230.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Canada/CA-wp5.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Canada/CA-wp5.jpg"
+    },
+    {
+      "id": "wall-7a1364151ef4",
+      "version": "Windows 7",
+      "name": "CA-wp6",
+      "category": "Regional · Canada",
+      "url": "/media/windows/wall-7a1364151ef4.webp",
+      "thumb": "/media/windows/thumbs/wall-7a1364151ef4.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Canada/CA-wp6.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Canada/CA-wp6.jpg"
+    },
+    {
+      "id": "wall-f587a845437b",
+      "version": "Windows 7",
+      "name": "FR-wp1",
+      "category": "Regional · France",
+      "url": "/media/windows/wall-f587a845437b.webp",
+      "thumb": "/media/windows/thumbs/wall-f587a845437b.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/France/FR-wp1.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/France/FR-wp1.jpg"
+    },
+    {
+      "id": "wall-5aaf5a08397b",
+      "version": "Windows 7",
+      "name": "FR-wp2",
+      "category": "Regional · France",
+      "url": "/media/windows/wall-5aaf5a08397b.webp",
+      "thumb": "/media/windows/thumbs/wall-5aaf5a08397b.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/France/FR-wp2.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/France/FR-wp2.jpg"
+    },
+    {
+      "id": "wall-13d5d71d549c",
+      "version": "Windows 7",
+      "name": "FR-wp3",
+      "category": "Regional · France",
+      "url": "/media/windows/wall-13d5d71d549c.webp",
+      "thumb": "/media/windows/thumbs/wall-13d5d71d549c.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/France/FR-wp3.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/France/FR-wp3.jpg"
+    },
+    {
+      "id": "wall-753148a8a946",
+      "version": "Windows 7",
+      "name": "FR-wp4",
+      "category": "Regional · France",
+      "url": "/media/windows/wall-753148a8a946.webp",
+      "thumb": "/media/windows/thumbs/wall-753148a8a946.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/France/FR-wp4.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/France/FR-wp4.jpg"
+    },
+    {
+      "id": "wall-03a6661c4535",
+      "version": "Windows 7",
+      "name": "FR-wp5",
+      "category": "Regional · France",
+      "url": "/media/windows/wall-03a6661c4535.webp",
+      "thumb": "/media/windows/thumbs/wall-03a6661c4535.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/France/FR-wp5.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/France/FR-wp5.jpg"
+    },
+    {
+      "id": "wall-8eaf465c14b7",
+      "version": "Windows 7",
+      "name": "FR-wp6",
+      "category": "Regional · France",
+      "url": "/media/windows/wall-8eaf465c14b7.webp",
+      "thumb": "/media/windows/thumbs/wall-8eaf465c14b7.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/France/FR-wp6.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/France/FR-wp6.jpg"
+    },
+    {
+      "id": "wall-2f1f506acc60",
+      "version": "Windows 7",
+      "name": "DE-wp1",
+      "category": "Regional · Germany",
+      "url": "/media/windows/wall-2f1f506acc60.webp",
+      "thumb": "/media/windows/thumbs/wall-2f1f506acc60.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Germany/DE-wp1.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Germany/DE-wp1.jpg"
+    },
+    {
+      "id": "wall-1cffff8f76fb",
+      "version": "Windows 7",
+      "name": "DE-wp2",
+      "category": "Regional · Germany",
+      "url": "/media/windows/wall-1cffff8f76fb.webp",
+      "thumb": "/media/windows/thumbs/wall-1cffff8f76fb.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Germany/DE-wp2.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Germany/DE-wp2.jpg"
+    },
+    {
+      "id": "wall-ae72804fe26a",
+      "version": "Windows 7",
+      "name": "DE-wp3",
+      "category": "Regional · Germany",
+      "url": "/media/windows/wall-ae72804fe26a.webp",
+      "thumb": "/media/windows/thumbs/wall-ae72804fe26a.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Germany/DE-wp3.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Germany/DE-wp3.jpg"
+    },
+    {
+      "id": "wall-68d8df0d1222",
+      "version": "Windows 7",
+      "name": "DE-wp4",
+      "category": "Regional · Germany",
+      "url": "/media/windows/wall-68d8df0d1222.webp",
+      "thumb": "/media/windows/thumbs/wall-68d8df0d1222.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Germany/DE-wp4.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Germany/DE-wp4.jpg"
+    },
+    {
+      "id": "wall-a1d1c4888742",
+      "version": "Windows 7",
+      "name": "DE-wp5",
+      "category": "Regional · Germany",
+      "url": "/media/windows/wall-a1d1c4888742.webp",
+      "thumb": "/media/windows/thumbs/wall-a1d1c4888742.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Germany/DE-wp5.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Germany/DE-wp5.jpg"
+    },
+    {
+      "id": "wall-98630d476ee9",
+      "version": "Windows 7",
+      "name": "DE-wp6",
+      "category": "Regional · Germany",
+      "url": "/media/windows/wall-98630d476ee9.webp",
+      "thumb": "/media/windows/thumbs/wall-98630d476ee9.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Germany/DE-wp6.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Germany/DE-wp6.jpg"
+    },
+    {
+      "id": "wall-a1a9462b67cb",
+      "version": "Windows 7",
+      "name": "IN-wp1",
+      "category": "Regional · India",
+      "url": "/media/windows/wall-a1a9462b67cb.webp",
+      "thumb": "/media/windows/thumbs/wall-a1a9462b67cb.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/India/IN-wp1.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/India/IN-wp1.jpg"
+    },
+    {
+      "id": "wall-a4c766eb5cf9",
+      "version": "Windows 7",
+      "name": "IN-wp2",
+      "category": "Regional · India",
+      "url": "/media/windows/wall-a4c766eb5cf9.webp",
+      "thumb": "/media/windows/thumbs/wall-a4c766eb5cf9.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/India/IN-wp2.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/India/IN-wp2.jpg"
+    },
+    {
+      "id": "wall-d9f74e75bfcf",
+      "version": "Windows 7",
+      "name": "IN-wp3",
+      "category": "Regional · India",
+      "url": "/media/windows/wall-d9f74e75bfcf.webp",
+      "thumb": "/media/windows/thumbs/wall-d9f74e75bfcf.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/India/IN-wp3.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/India/IN-wp3.jpg"
+    },
+    {
+      "id": "wall-4b198efefa78",
+      "version": "Windows 7",
+      "name": "IN-wp4",
+      "category": "Regional · India",
+      "url": "/media/windows/wall-4b198efefa78.webp",
+      "thumb": "/media/windows/thumbs/wall-4b198efefa78.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/India/IN-wp4.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/India/IN-wp4.jpg"
+    },
+    {
+      "id": "wall-f5556d13087d",
+      "version": "Windows 7",
+      "name": "IN-wp5",
+      "category": "Regional · India",
+      "url": "/media/windows/wall-f5556d13087d.webp",
+      "thumb": "/media/windows/thumbs/wall-f5556d13087d.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/India/IN-wp5.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/India/IN-wp5.jpg"
+    },
+    {
+      "id": "wall-3c1672edbc78",
+      "version": "Windows 7",
+      "name": "IN-wp6",
+      "category": "Regional · India",
+      "url": "/media/windows/wall-3c1672edbc78.webp",
+      "thumb": "/media/windows/thumbs/wall-3c1672edbc78.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/India/IN-wp6.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/India/IN-wp6.jpg"
+    },
+    {
+      "id": "wall-889c6fdb04b6",
+      "version": "Windows 7",
+      "name": "IT-wp1",
+      "category": "Regional · Italy",
+      "url": "/media/windows/wall-889c6fdb04b6.webp",
+      "thumb": "/media/windows/thumbs/wall-889c6fdb04b6.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Italy/IT-wp1.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Italy/IT-wp1.jpg"
+    },
+    {
+      "id": "wall-a7c228aec0da",
+      "version": "Windows 7",
+      "name": "IT-wp2",
+      "category": "Regional · Italy",
+      "url": "/media/windows/wall-a7c228aec0da.webp",
+      "thumb": "/media/windows/thumbs/wall-a7c228aec0da.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Italy/IT-wp2.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Italy/IT-wp2.jpg"
+    },
+    {
+      "id": "wall-cafaaec2e4f5",
+      "version": "Windows 7",
+      "name": "IT-wp3",
+      "category": "Regional · Italy",
+      "url": "/media/windows/wall-cafaaec2e4f5.webp",
+      "thumb": "/media/windows/thumbs/wall-cafaaec2e4f5.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Italy/IT-wp3.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Italy/IT-wp3.jpg"
+    },
+    {
+      "id": "wall-c4c5e5c1c1a6",
+      "version": "Windows 7",
+      "name": "IT-wp4",
+      "category": "Regional · Italy",
+      "url": "/media/windows/wall-c4c5e5c1c1a6.webp",
+      "thumb": "/media/windows/thumbs/wall-c4c5e5c1c1a6.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Italy/IT-wp4.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Italy/IT-wp4.jpg"
+    },
+    {
+      "id": "wall-658e85725422",
+      "version": "Windows 7",
+      "name": "IT-wp5",
+      "category": "Regional · Italy",
+      "url": "/media/windows/wall-658e85725422.webp",
+      "thumb": "/media/windows/thumbs/wall-658e85725422.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Italy/IT-wp5.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Italy/IT-wp5.jpg"
+    },
+    {
+      "id": "wall-bcbd32f4a0af",
+      "version": "Windows 7",
+      "name": "IT-wp6",
+      "category": "Regional · Italy",
+      "url": "/media/windows/wall-bcbd32f4a0af.webp",
+      "thumb": "/media/windows/thumbs/wall-bcbd32f4a0af.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Italy/IT-wp6.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Italy/IT-wp6.jpg"
+    },
+    {
+      "id": "wall-756c6e08961f",
+      "version": "Windows 7",
+      "name": "JP-wp1",
+      "category": "Regional · Japan",
+      "url": "/media/windows/wall-756c6e08961f.webp",
+      "thumb": "/media/windows/thumbs/wall-756c6e08961f.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Japan/JP-wp1.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Japan/JP-wp1.jpg"
+    },
+    {
+      "id": "wall-df3258ee860f",
+      "version": "Windows 7",
+      "name": "JP-wp2",
+      "category": "Regional · Japan",
+      "url": "/media/windows/wall-df3258ee860f.webp",
+      "thumb": "/media/windows/thumbs/wall-df3258ee860f.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Japan/JP-wp2.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Japan/JP-wp2.jpg"
+    },
+    {
+      "id": "wall-41b918f2b08e",
+      "version": "Windows 7",
+      "name": "JP-wp3",
+      "category": "Regional · Japan",
+      "url": "/media/windows/wall-41b918f2b08e.webp",
+      "thumb": "/media/windows/thumbs/wall-41b918f2b08e.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Japan/JP-wp3.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Japan/JP-wp3.jpg"
+    },
+    {
+      "id": "wall-58c2598e5b4f",
+      "version": "Windows 7",
+      "name": "JP-wp4",
+      "category": "Regional · Japan",
+      "url": "/media/windows/wall-58c2598e5b4f.webp",
+      "thumb": "/media/windows/thumbs/wall-58c2598e5b4f.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Japan/JP-wp4.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Japan/JP-wp4.jpg"
+    },
+    {
+      "id": "wall-1fb885581577",
+      "version": "Windows 7",
+      "name": "JP-wp5",
+      "category": "Regional · Japan",
+      "url": "/media/windows/wall-1fb885581577.webp",
+      "thumb": "/media/windows/thumbs/wall-1fb885581577.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Japan/JP-wp5.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Japan/JP-wp5.jpg"
+    },
+    {
+      "id": "wall-1d30a63bf626",
+      "version": "Windows 7",
+      "name": "JP-wp6",
+      "category": "Regional · Japan",
+      "url": "/media/windows/wall-1d30a63bf626.webp",
+      "thumb": "/media/windows/thumbs/wall-1d30a63bf626.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Japan/JP-wp6.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Japan/JP-wp6.jpg"
+    },
+    {
+      "id": "wall-ce59f70ec9d9",
+      "version": "Windows 7",
+      "name": "KR-wp1",
+      "category": "Regional · Korea",
+      "url": "/media/windows/wall-ce59f70ec9d9.webp",
+      "thumb": "/media/windows/thumbs/wall-ce59f70ec9d9.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Korea/KR-wp1.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Korea/KR-wp1.jpg"
+    },
+    {
+      "id": "wall-7d2fb6cea476",
+      "version": "Windows 7",
+      "name": "KR-wp2",
+      "category": "Regional · Korea",
+      "url": "/media/windows/wall-7d2fb6cea476.webp",
+      "thumb": "/media/windows/thumbs/wall-7d2fb6cea476.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Korea/KR-wp2.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Korea/KR-wp2.jpg"
+    },
+    {
+      "id": "wall-0612a6b7ee87",
+      "version": "Windows 7",
+      "name": "KR-wp3",
+      "category": "Regional · Korea",
+      "url": "/media/windows/wall-0612a6b7ee87.webp",
+      "thumb": "/media/windows/thumbs/wall-0612a6b7ee87.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Korea/KR-wp3.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Korea/KR-wp3.jpg"
+    },
+    {
+      "id": "wall-d3fb3b83a602",
+      "version": "Windows 7",
+      "name": "KR-wp4",
+      "category": "Regional · Korea",
+      "url": "/media/windows/wall-d3fb3b83a602.webp",
+      "thumb": "/media/windows/thumbs/wall-d3fb3b83a602.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Korea/KR-wp4.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Korea/KR-wp4.jpg"
+    },
+    {
+      "id": "wall-40adf95db933",
+      "version": "Windows 7",
+      "name": "KR-wp5",
+      "category": "Regional · Korea",
+      "url": "/media/windows/wall-40adf95db933.webp",
+      "thumb": "/media/windows/thumbs/wall-40adf95db933.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Korea/KR-wp5.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Korea/KR-wp5.jpg"
+    },
+    {
+      "id": "wall-4d93e40f490b",
+      "version": "Windows 7",
+      "name": "KR-wp6",
+      "category": "Regional · Korea",
+      "url": "/media/windows/wall-4d93e40f490b.webp",
+      "thumb": "/media/windows/thumbs/wall-4d93e40f490b.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Korea/KR-wp6.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Korea/KR-wp6.jpg"
+    },
+    {
+      "id": "wall-06770971383a",
+      "version": "Windows 7",
+      "name": "MX-wp1",
+      "category": "Regional · Mexico",
+      "url": "/media/windows/wall-06770971383a.webp",
+      "thumb": "/media/windows/thumbs/wall-06770971383a.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Mexico/MX-wp1.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Mexico/MX-wp1.jpg"
+    },
+    {
+      "id": "wall-64c5321678e0",
+      "version": "Windows 7",
+      "name": "MX-wp2",
+      "category": "Regional · Mexico",
+      "url": "/media/windows/wall-64c5321678e0.webp",
+      "thumb": "/media/windows/thumbs/wall-64c5321678e0.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Mexico/MX-wp2.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Mexico/MX-wp2.jpg"
+    },
+    {
+      "id": "wall-e327bdfd8b7a",
+      "version": "Windows 7",
+      "name": "MX-wp3",
+      "category": "Regional · Mexico",
+      "url": "/media/windows/wall-e327bdfd8b7a.webp",
+      "thumb": "/media/windows/thumbs/wall-e327bdfd8b7a.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Mexico/MX-wp3.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Mexico/MX-wp3.jpg"
+    },
+    {
+      "id": "wall-01f555e17ef5",
+      "version": "Windows 7",
+      "name": "MX-wp4",
+      "category": "Regional · Mexico",
+      "url": "/media/windows/wall-01f555e17ef5.webp",
+      "thumb": "/media/windows/thumbs/wall-01f555e17ef5.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Mexico/MX-wp4.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Mexico/MX-wp4.jpg"
+    },
+    {
+      "id": "wall-1c74ff2851fe",
+      "version": "Windows 7",
+      "name": "MX-wp5",
+      "category": "Regional · Mexico",
+      "url": "/media/windows/wall-1c74ff2851fe.webp",
+      "thumb": "/media/windows/thumbs/wall-1c74ff2851fe.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Mexico/MX-wp5.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Mexico/MX-wp5.jpg"
+    },
+    {
+      "id": "wall-e39290cfce7f",
+      "version": "Windows 7",
+      "name": "MX-wp6",
+      "category": "Regional · Mexico",
+      "url": "/media/windows/wall-e39290cfce7f.webp",
+      "thumb": "/media/windows/thumbs/wall-e39290cfce7f.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Mexico/MX-wp6.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Mexico/MX-wp6.jpg"
+    },
+    {
+      "id": "wall-6836d3037aa4",
+      "version": "Windows 7",
+      "name": "NL-wp1",
+      "category": "Regional · Netherlands",
+      "url": "/media/windows/wall-6836d3037aa4.webp",
+      "thumb": "/media/windows/thumbs/wall-6836d3037aa4.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Netherlands/NL-wp1.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Netherlands/NL-wp1.jpg"
+    },
+    {
+      "id": "wall-8fb1bfe270f6",
+      "version": "Windows 7",
+      "name": "NL-wp2",
+      "category": "Regional · Netherlands",
+      "url": "/media/windows/wall-8fb1bfe270f6.webp",
+      "thumb": "/media/windows/thumbs/wall-8fb1bfe270f6.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Netherlands/NL-wp2.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Netherlands/NL-wp2.jpg"
+    },
+    {
+      "id": "wall-5f7834b1f947",
+      "version": "Windows 7",
+      "name": "NL-wp3",
+      "category": "Regional · Netherlands",
+      "url": "/media/windows/wall-5f7834b1f947.webp",
+      "thumb": "/media/windows/thumbs/wall-5f7834b1f947.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Netherlands/NL-wp3.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Netherlands/NL-wp3.jpg"
+    },
+    {
+      "id": "wall-20ed11544343",
+      "version": "Windows 7",
+      "name": "NL-wp4",
+      "category": "Regional · Netherlands",
+      "url": "/media/windows/wall-20ed11544343.webp",
+      "thumb": "/media/windows/thumbs/wall-20ed11544343.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Netherlands/NL-wp4.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Netherlands/NL-wp4.jpg"
+    },
+    {
+      "id": "wall-af27e2d966a0",
+      "version": "Windows 7",
+      "name": "NL-wp5",
+      "category": "Regional · Netherlands",
+      "url": "/media/windows/wall-af27e2d966a0.webp",
+      "thumb": "/media/windows/thumbs/wall-af27e2d966a0.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Netherlands/NL-wp5.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Netherlands/NL-wp5.jpg"
+    },
+    {
+      "id": "wall-6f976e14c064",
+      "version": "Windows 7",
+      "name": "NL-wp6",
+      "category": "Regional · Netherlands",
+      "url": "/media/windows/wall-6f976e14c064.webp",
+      "thumb": "/media/windows/thumbs/wall-6f976e14c064.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Netherlands/NL-wp6.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Netherlands/NL-wp6.jpg"
+    },
+    {
+      "id": "wall-16e413675e61",
+      "version": "Windows 7",
+      "name": "PL-wp1",
+      "category": "Regional · Poland",
+      "url": "/media/windows/wall-16e413675e61.webp",
+      "thumb": "/media/windows/thumbs/wall-16e413675e61.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Poland/PL-wp1.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Poland/PL-wp1.jpg"
+    },
+    {
+      "id": "wall-aba3ccc2111d",
+      "version": "Windows 7",
+      "name": "PL-wp2",
+      "category": "Regional · Poland",
+      "url": "/media/windows/wall-aba3ccc2111d.webp",
+      "thumb": "/media/windows/thumbs/wall-aba3ccc2111d.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Poland/PL-wp2.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Poland/PL-wp2.jpg"
+    },
+    {
+      "id": "wall-abf38ffe6efb",
+      "version": "Windows 7",
+      "name": "PL-wp3",
+      "category": "Regional · Poland",
+      "url": "/media/windows/wall-abf38ffe6efb.webp",
+      "thumb": "/media/windows/thumbs/wall-abf38ffe6efb.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Poland/PL-wp3.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Poland/PL-wp3.jpg"
+    },
+    {
+      "id": "wall-f80a0a2dd7ce",
+      "version": "Windows 7",
+      "name": "PL-wp4",
+      "category": "Regional · Poland",
+      "url": "/media/windows/wall-f80a0a2dd7ce.webp",
+      "thumb": "/media/windows/thumbs/wall-f80a0a2dd7ce.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Poland/PL-wp4.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Poland/PL-wp4.jpg"
+    },
+    {
+      "id": "wall-6deba29c1f61",
+      "version": "Windows 7",
+      "name": "PL-wp5",
+      "category": "Regional · Poland",
+      "url": "/media/windows/wall-6deba29c1f61.webp",
+      "thumb": "/media/windows/thumbs/wall-6deba29c1f61.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Poland/PL-wp5.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Poland/PL-wp5.jpg"
+    },
+    {
+      "id": "wall-22623a44e718",
+      "version": "Windows 7",
+      "name": "PL-wp6",
+      "category": "Regional · Poland",
+      "url": "/media/windows/wall-22623a44e718.webp",
+      "thumb": "/media/windows/thumbs/wall-22623a44e718.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Poland/PL-wp6.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Poland/PL-wp6.jpg"
+    },
+    {
+      "id": "wall-5678fbea40cb",
+      "version": "Windows 7",
+      "name": "RU-wp1",
+      "category": "Regional · Russia",
+      "url": "/media/windows/wall-5678fbea40cb.webp",
+      "thumb": "/media/windows/thumbs/wall-5678fbea40cb.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Russia/RU-wp1.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Russia/RU-wp1.jpg"
+    },
+    {
+      "id": "wall-6ce7ff857ee5",
+      "version": "Windows 7",
+      "name": "RU-wp2",
+      "category": "Regional · Russia",
+      "url": "/media/windows/wall-6ce7ff857ee5.webp",
+      "thumb": "/media/windows/thumbs/wall-6ce7ff857ee5.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Russia/RU-wp2.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Russia/RU-wp2.jpg"
+    },
+    {
+      "id": "wall-67c884ab0913",
+      "version": "Windows 7",
+      "name": "RU-wp3",
+      "category": "Regional · Russia",
+      "url": "/media/windows/wall-67c884ab0913.webp",
+      "thumb": "/media/windows/thumbs/wall-67c884ab0913.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Russia/RU-wp3.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Russia/RU-wp3.jpg"
+    },
+    {
+      "id": "wall-847ebc46fcc4",
+      "version": "Windows 7",
+      "name": "RU-wp4",
+      "category": "Regional · Russia",
+      "url": "/media/windows/wall-847ebc46fcc4.webp",
+      "thumb": "/media/windows/thumbs/wall-847ebc46fcc4.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Russia/RU-wp4.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Russia/RU-wp4.jpg"
+    },
+    {
+      "id": "wall-cdeff981931a",
+      "version": "Windows 7",
+      "name": "RU-wp5",
+      "category": "Regional · Russia",
+      "url": "/media/windows/wall-cdeff981931a.webp",
+      "thumb": "/media/windows/thumbs/wall-cdeff981931a.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Russia/RU-wp5.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Russia/RU-wp5.jpg"
+    },
+    {
+      "id": "wall-deebeab01db0",
+      "version": "Windows 7",
+      "name": "RU-wp6",
+      "category": "Regional · Russia",
+      "url": "/media/windows/wall-deebeab01db0.webp",
+      "thumb": "/media/windows/thumbs/wall-deebeab01db0.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Russia/RU-wp6.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Russia/RU-wp6.jpg"
+    },
+    {
+      "id": "wall-18916cf04356",
+      "version": "Windows 7",
+      "name": "ZA-wp1",
+      "category": "Regional · South Africa",
+      "url": "/media/windows/wall-18916cf04356.webp",
+      "thumb": "/media/windows/thumbs/wall-18916cf04356.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/South%20Africa/ZA-wp1.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/South Africa/ZA-wp1.jpg"
+    },
+    {
+      "id": "wall-0817c93234c5",
+      "version": "Windows 7",
+      "name": "ZA-wp2",
+      "category": "Regional · South Africa",
+      "url": "/media/windows/wall-0817c93234c5.webp",
+      "thumb": "/media/windows/thumbs/wall-0817c93234c5.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/South%20Africa/ZA-wp2.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/South Africa/ZA-wp2.jpg"
+    },
+    {
+      "id": "wall-b81e02d35dfe",
+      "version": "Windows 7",
+      "name": "ZA-wp3",
+      "category": "Regional · South Africa",
+      "url": "/media/windows/wall-b81e02d35dfe.webp",
+      "thumb": "/media/windows/thumbs/wall-b81e02d35dfe.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/South%20Africa/ZA-wp3.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/South Africa/ZA-wp3.jpg"
+    },
+    {
+      "id": "wall-33c5201da146",
+      "version": "Windows 7",
+      "name": "ZA-wp4",
+      "category": "Regional · South Africa",
+      "url": "/media/windows/wall-33c5201da146.webp",
+      "thumb": "/media/windows/thumbs/wall-33c5201da146.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/South%20Africa/ZA-wp4.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/South Africa/ZA-wp4.jpg"
+    },
+    {
+      "id": "wall-dd46c7ba96f1",
+      "version": "Windows 7",
+      "name": "ZA-wp5",
+      "category": "Regional · South Africa",
+      "url": "/media/windows/wall-dd46c7ba96f1.webp",
+      "thumb": "/media/windows/thumbs/wall-dd46c7ba96f1.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/South%20Africa/ZA-wp5.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/South Africa/ZA-wp5.jpg"
+    },
+    {
+      "id": "wall-eb4f46c3d440",
+      "version": "Windows 7",
+      "name": "ZA-wp6",
+      "category": "Regional · South Africa",
+      "url": "/media/windows/wall-eb4f46c3d440.webp",
+      "thumb": "/media/windows/thumbs/wall-eb4f46c3d440.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/South%20Africa/ZA-wp6.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/South Africa/ZA-wp6.jpg"
+    },
+    {
+      "id": "wall-0fc4dae560ad",
+      "version": "Windows 7",
+      "name": "ES-wp1",
+      "category": "Regional · Spain",
+      "url": "/media/windows/wall-0fc4dae560ad.webp",
+      "thumb": "/media/windows/thumbs/wall-0fc4dae560ad.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Spain/ES-wp1.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Spain/ES-wp1.jpg"
+    },
+    {
+      "id": "wall-4ec8a9968df6",
+      "version": "Windows 7",
+      "name": "ES-wp2",
+      "category": "Regional · Spain",
+      "url": "/media/windows/wall-4ec8a9968df6.webp",
+      "thumb": "/media/windows/thumbs/wall-4ec8a9968df6.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Spain/ES-wp2.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Spain/ES-wp2.jpg"
+    },
+    {
+      "id": "wall-6c37540e8605",
+      "version": "Windows 7",
+      "name": "ES-wp3",
+      "category": "Regional · Spain",
+      "url": "/media/windows/wall-6c37540e8605.webp",
+      "thumb": "/media/windows/thumbs/wall-6c37540e8605.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Spain/ES-wp3.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Spain/ES-wp3.jpg"
+    },
+    {
+      "id": "wall-f32bf6a4f3ab",
+      "version": "Windows 7",
+      "name": "ES-wp4",
+      "category": "Regional · Spain",
+      "url": "/media/windows/wall-f32bf6a4f3ab.webp",
+      "thumb": "/media/windows/thumbs/wall-f32bf6a4f3ab.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Spain/ES-wp4.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Spain/ES-wp4.jpg"
+    },
+    {
+      "id": "wall-b5a9e020f4ce",
+      "version": "Windows 7",
+      "name": "ES-wp5",
+      "category": "Regional · Spain",
+      "url": "/media/windows/wall-b5a9e020f4ce.webp",
+      "thumb": "/media/windows/thumbs/wall-b5a9e020f4ce.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Spain/ES-wp5.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Spain/ES-wp5.jpg"
+    },
+    {
+      "id": "wall-c4942c300c5c",
+      "version": "Windows 7",
+      "name": "ES-wp6",
+      "category": "Regional · Spain",
+      "url": "/media/windows/wall-c4942c300c5c.webp",
+      "thumb": "/media/windows/thumbs/wall-c4942c300c5c.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Spain/ES-wp6.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Spain/ES-wp6.jpg"
+    },
+    {
+      "id": "wall-952e1a96672e",
+      "version": "Windows 7",
+      "name": "TR-wp1",
+      "category": "Regional · Turkey",
+      "url": "/media/windows/wall-952e1a96672e.webp",
+      "thumb": "/media/windows/thumbs/wall-952e1a96672e.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Turkey/TR-wp1.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Turkey/TR-wp1.jpg"
+    },
+    {
+      "id": "wall-cda80daf2fe3",
+      "version": "Windows 7",
+      "name": "TR-wp2",
+      "category": "Regional · Turkey",
+      "url": "/media/windows/wall-cda80daf2fe3.webp",
+      "thumb": "/media/windows/thumbs/wall-cda80daf2fe3.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Turkey/TR-wp2.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Turkey/TR-wp2.jpg"
+    },
+    {
+      "id": "wall-f1a1424c483a",
+      "version": "Windows 7",
+      "name": "TR-wp3",
+      "category": "Regional · Turkey",
+      "url": "/media/windows/wall-f1a1424c483a.webp",
+      "thumb": "/media/windows/thumbs/wall-f1a1424c483a.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Turkey/TR-wp3.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Turkey/TR-wp3.jpg"
+    },
+    {
+      "id": "wall-f73e7cab9c57",
+      "version": "Windows 7",
+      "name": "TR-wp4",
+      "category": "Regional · Turkey",
+      "url": "/media/windows/wall-f73e7cab9c57.webp",
+      "thumb": "/media/windows/thumbs/wall-f73e7cab9c57.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Turkey/TR-wp4.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Turkey/TR-wp4.jpg"
+    },
+    {
+      "id": "wall-347ea68546c7",
+      "version": "Windows 7",
+      "name": "TR-wp5",
+      "category": "Regional · Turkey",
+      "url": "/media/windows/wall-347ea68546c7.webp",
+      "thumb": "/media/windows/thumbs/wall-347ea68546c7.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Turkey/TR-wp5.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Turkey/TR-wp5.jpg"
+    },
+    {
+      "id": "wall-1f696a4efc2a",
+      "version": "Windows 7",
+      "name": "TR-wp6",
+      "category": "Regional · Turkey",
+      "url": "/media/windows/wall-1f696a4efc2a.webp",
+      "thumb": "/media/windows/thumbs/wall-1f696a4efc2a.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/Turkey/TR-wp6.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/Turkey/TR-wp6.jpg"
+    },
+    {
+      "id": "wall-1dd0f977d5d1",
+      "version": "Windows 7",
+      "name": "GB-wp1",
+      "category": "Regional · United Kingdom",
+      "url": "/media/windows/wall-1dd0f977d5d1.webp",
+      "thumb": "/media/windows/thumbs/wall-1dd0f977d5d1.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/United%20Kingdom/GB-wp1.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/United Kingdom/GB-wp1.jpg"
+    },
+    {
+      "id": "wall-936543cbee17",
+      "version": "Windows 7",
+      "name": "GB-wp2",
+      "category": "Regional · United Kingdom",
+      "url": "/media/windows/wall-936543cbee17.webp",
+      "thumb": "/media/windows/thumbs/wall-936543cbee17.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/United%20Kingdom/GB-wp2.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/United Kingdom/GB-wp2.jpg"
+    },
+    {
+      "id": "wall-2652998d067d",
+      "version": "Windows 7",
+      "name": "GB-wp3",
+      "category": "Regional · United Kingdom",
+      "url": "/media/windows/wall-2652998d067d.webp",
+      "thumb": "/media/windows/thumbs/wall-2652998d067d.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/United%20Kingdom/GB-wp3.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/United Kingdom/GB-wp3.jpg"
+    },
+    {
+      "id": "wall-58d3f36faf10",
+      "version": "Windows 7",
+      "name": "GB-wp4",
+      "category": "Regional · United Kingdom",
+      "url": "/media/windows/wall-58d3f36faf10.webp",
+      "thumb": "/media/windows/thumbs/wall-58d3f36faf10.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/United%20Kingdom/GB-wp4.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/United Kingdom/GB-wp4.jpg"
+    },
+    {
+      "id": "wall-b34696b56784",
+      "version": "Windows 7",
+      "name": "GB-wp5",
+      "category": "Regional · United Kingdom",
+      "url": "/media/windows/wall-b34696b56784.webp",
+      "thumb": "/media/windows/thumbs/wall-b34696b56784.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/United%20Kingdom/GB-wp5.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/United Kingdom/GB-wp5.jpg"
+    },
+    {
+      "id": "wall-ead359cab02a",
+      "version": "Windows 7",
+      "name": "GB-wp6",
+      "category": "Regional · United Kingdom",
+      "url": "/media/windows/wall-ead359cab02a.webp",
+      "thumb": "/media/windows/thumbs/wall-ead359cab02a.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/United%20Kingdom/GB-wp6.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/United Kingdom/GB-wp6.jpg"
+    },
+    {
+      "id": "wall-e0e6bbfe8fd7",
+      "version": "Windows 7",
+      "name": "US-wp1",
+      "category": "Regional · United States",
+      "url": "/media/windows/wall-e0e6bbfe8fd7.webp",
+      "thumb": "/media/windows/thumbs/wall-e0e6bbfe8fd7.webp",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/United States/US-wp1.jpg",
+      "source": "https://github.com/bartekl1/windows-ui-assets"
+    },
+    {
+      "id": "wall-b18e56a6ed84",
+      "version": "Windows 7",
+      "name": "US-wp2",
+      "category": "Regional · United States",
+      "url": "/media/windows/wall-b18e56a6ed84.webp",
+      "thumb": "/media/windows/thumbs/wall-b18e56a6ed84.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/United%20States/US-wp2.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/United States/US-wp2.jpg"
+    },
+    {
+      "id": "wall-332781f2b2da",
+      "version": "Windows 7",
+      "name": "US-wp3",
+      "category": "Regional · United States",
+      "url": "/media/windows/wall-332781f2b2da.webp",
+      "thumb": "/media/windows/thumbs/wall-332781f2b2da.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/United%20States/US-wp3.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/United States/US-wp3.jpg"
+    },
+    {
+      "id": "wall-987a412e4305",
+      "version": "Windows 7",
+      "name": "US-wp4",
+      "category": "Regional · United States",
+      "url": "/media/windows/wall-987a412e4305.webp",
+      "thumb": "/media/windows/thumbs/wall-987a412e4305.webp",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/United States/US-wp4.jpg",
+      "source": "https://github.com/bartekl1/windows-ui-assets"
+    },
+    {
+      "id": "wall-a874856cb8c8",
+      "version": "Windows 7",
+      "name": "US-wp5",
+      "category": "Regional · United States",
+      "url": "/media/windows/wall-a874856cb8c8.webp",
+      "thumb": "/media/windows/thumbs/wall-a874856cb8c8.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/United%20States/US-wp5.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/United States/US-wp5.jpg"
+    },
+    {
+      "id": "wall-b1d240cdf1d1",
+      "version": "Windows 7",
+      "name": "US-wp6",
+      "category": "Regional · United States",
+      "url": "/media/windows/wall-b1d240cdf1d1.webp",
+      "thumb": "/media/windows/thumbs/wall-b1d240cdf1d1.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop%20Regional/United%20States/US-wp6.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop Regional/United States/US-wp6.jpg"
+    },
+    {
+      "id": "wall-64c703bc410b",
+      "version": "Windows 7",
+      "name": "Scenes 25",
+      "category": "Scenes",
+      "url": "/media/windows/wall-64c703bc410b.webp",
+      "thumb": "/media/windows/thumbs/wall-64c703bc410b.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop/Scenes/img25.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop/Scenes/img25.jpg"
+    },
+    {
+      "id": "wall-0d72439d5a8f",
+      "version": "Windows 7",
+      "name": "Scenes 26",
+      "category": "Scenes",
+      "url": "/media/windows/wall-0d72439d5a8f.webp",
+      "thumb": "/media/windows/thumbs/wall-0d72439d5a8f.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop/Scenes/img26.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop/Scenes/img26.jpg"
+    },
+    {
+      "id": "wall-7a3d4d7c1d7c",
+      "version": "Windows 7",
+      "name": "Scenes 27",
+      "category": "Scenes",
+      "url": "/media/windows/wall-7a3d4d7c1d7c.webp",
+      "thumb": "/media/windows/thumbs/wall-7a3d4d7c1d7c.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop/Scenes/img27.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop/Scenes/img27.jpg"
+    },
+    {
+      "id": "wall-74ade157d17f",
+      "version": "Windows 7",
+      "name": "Scenes 28",
+      "category": "Scenes",
+      "url": "/media/windows/wall-74ade157d17f.webp",
+      "thumb": "/media/windows/thumbs/wall-74ade157d17f.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop/Scenes/img28.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop/Scenes/img28.jpg"
+    },
+    {
+      "id": "wall-9cdf11dbf3ab",
+      "version": "Windows 7",
+      "name": "Scenes 29",
+      "category": "Scenes",
+      "url": "/media/windows/wall-9cdf11dbf3ab.webp",
+      "thumb": "/media/windows/thumbs/wall-9cdf11dbf3ab.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop/Scenes/img29.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop/Scenes/img29.jpg"
+    },
+    {
+      "id": "wall-f7f1df0b35d3",
+      "version": "Windows 7",
+      "name": "Scenes 30",
+      "category": "Scenes",
+      "url": "/media/windows/wall-f7f1df0b35d3.webp",
+      "thumb": "/media/windows/thumbs/wall-f7f1df0b35d3.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%207/Desktop/Scenes/img30.jpg",
+      "sourcePath": "Wallpapers/Windows 7/Desktop/Scenes/img30.jpg"
+    },
+    {
+      "id": "wall-e72f6772637d",
+      "version": "Windows 8",
+      "name": "Desktop 0 (8)",
+      "category": "Desktop",
+      "url": "/media/windows/wall-e72f6772637d.webp",
+      "thumb": "/media/windows/thumbs/wall-e72f6772637d.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-8.zip",
+      "sourcePath": "windows-8/img0 (8).jpg"
+    },
+    {
+      "id": "wall-8f49849be249",
+      "version": "Windows 8",
+      "name": "Desktop 1",
+      "category": "Desktop",
+      "url": "/media/windows/wall-8f49849be249.webp",
+      "thumb": "/media/windows/thumbs/wall-8f49849be249.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-8.zip",
+      "sourcePath": "windows-8/img1.jpg"
+    },
+    {
+      "id": "wall-e2a481fbfa5b",
+      "version": "Windows 8",
+      "name": "Desktop 10",
+      "category": "Desktop",
+      "url": "/media/windows/wall-e2a481fbfa5b.webp",
+      "thumb": "/media/windows/thumbs/wall-e2a481fbfa5b.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-8.zip",
+      "sourcePath": "windows-8/img10.jpg"
+    },
+    {
+      "id": "wall-d8e7237e8ac2",
+      "version": "Windows 8",
+      "name": "Desktop 100 (8)",
+      "category": "Desktop",
+      "url": "/media/windows/wall-d8e7237e8ac2.webp",
+      "thumb": "/media/windows/thumbs/wall-d8e7237e8ac2.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-8.zip",
+      "sourcePath": "windows-8/Lock Screen/img100 (8).png"
+    },
+    {
+      "id": "wall-7a07b60ba905",
+      "version": "Windows 8",
+      "name": "Desktop 100 (Server 2012)",
+      "category": "Desktop",
+      "url": "/media/windows/wall-7a07b60ba905.webp",
+      "thumb": "/media/windows/thumbs/wall-7a07b60ba905.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-8.zip",
+      "sourcePath": "windows-8/Lock Screen/img100 (Server 2012).jpg"
+    },
+    {
+      "id": "wall-5250f7b64dcd",
+      "version": "Windows 8",
+      "name": "Desktop 101",
+      "category": "Desktop",
+      "url": "/media/windows/wall-5250f7b64dcd.webp",
+      "thumb": "/media/windows/thumbs/wall-5250f7b64dcd.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-8.zip",
+      "sourcePath": "windows-8/Lock Screen/img101.jpg"
+    },
+    {
+      "id": "wall-c7de5695647f",
+      "version": "Windows 8",
+      "name": "Desktop 102",
+      "category": "Desktop",
+      "url": "/media/windows/wall-c7de5695647f.webp",
+      "thumb": "/media/windows/thumbs/wall-c7de5695647f.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-8.zip",
+      "sourcePath": "windows-8/Lock Screen/img102.png"
+    },
+    {
+      "id": "wall-e4619afbea70",
+      "version": "Windows 8",
+      "name": "Desktop 103",
+      "category": "Desktop",
+      "url": "/media/windows/wall-e4619afbea70.webp",
+      "thumb": "/media/windows/thumbs/wall-e4619afbea70.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-8.zip",
+      "sourcePath": "windows-8/Lock Screen/img103.jpg"
+    },
+    {
+      "id": "wall-12dcb32acc11",
+      "version": "Windows 8",
+      "name": "Desktop 104 (8)",
+      "category": "Desktop",
+      "url": "/media/windows/wall-12dcb32acc11.webp",
+      "thumb": "/media/windows/thumbs/wall-12dcb32acc11.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-8.zip",
+      "sourcePath": "windows-8/Lock Screen/img104 (8).jpg"
+    },
+    {
+      "id": "wall-318e33a7d7ff",
+      "version": "Windows 8",
+      "name": "Desktop 105",
+      "category": "Desktop",
+      "url": "/media/windows/wall-318e33a7d7ff.webp",
+      "thumb": "/media/windows/thumbs/wall-318e33a7d7ff.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-8.zip",
+      "sourcePath": "windows-8/Lock Screen/img105.jpg"
+    },
+    {
+      "id": "wall-5ebc990380cd",
+      "version": "Windows 8",
+      "name": "Desktop 11",
+      "category": "Desktop",
+      "url": "/media/windows/wall-5ebc990380cd.webp",
+      "thumb": "/media/windows/thumbs/wall-5ebc990380cd.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-8.zip",
+      "sourcePath": "windows-8/img11.jpg"
+    },
+    {
+      "id": "wall-23409e8b351a",
+      "version": "Windows 8",
+      "name": "Desktop 12",
+      "category": "Desktop",
+      "url": "/media/windows/wall-23409e8b351a.webp",
+      "thumb": "/media/windows/thumbs/wall-23409e8b351a.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-8.zip",
+      "sourcePath": "windows-8/img12.jpg"
+    },
+    {
+      "id": "wall-9f1dabadc338",
+      "version": "Windows 8",
+      "name": "Desktop 2",
+      "category": "Desktop",
+      "url": "/media/windows/wall-9f1dabadc338.webp",
+      "thumb": "/media/windows/thumbs/wall-9f1dabadc338.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-8.zip",
+      "sourcePath": "windows-8/img2.jpg"
+    },
+    {
+      "id": "wall-b5ce75b828c8",
+      "version": "Windows 8",
+      "name": "Desktop 3",
+      "category": "Desktop",
+      "url": "/media/windows/wall-b5ce75b828c8.webp",
+      "thumb": "/media/windows/thumbs/wall-b5ce75b828c8.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-8.zip",
+      "sourcePath": "windows-8/img3.jpg"
+    },
+    {
+      "id": "wall-fc1de2052ebe",
+      "version": "Windows 8",
+      "name": "Desktop 4",
+      "category": "Desktop",
+      "url": "/media/windows/wall-fc1de2052ebe.webp",
+      "thumb": "/media/windows/thumbs/wall-fc1de2052ebe.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-8.zip",
+      "sourcePath": "windows-8/img4.jpg"
+    },
+    {
+      "id": "wall-31bd493a424b",
+      "version": "Windows 8",
+      "name": "Desktop 5",
+      "category": "Desktop",
+      "url": "/media/windows/wall-31bd493a424b.webp",
+      "thumb": "/media/windows/thumbs/wall-31bd493a424b.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-8.zip",
+      "sourcePath": "windows-8/img5.jpg"
+    },
+    {
+      "id": "wall-0c4bdc14ef54",
+      "version": "Windows 8",
+      "name": "Desktop 6",
+      "category": "Desktop",
+      "url": "/media/windows/wall-0c4bdc14ef54.webp",
+      "thumb": "/media/windows/thumbs/wall-0c4bdc14ef54.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-8.zip",
+      "sourcePath": "windows-8/img6.jpg"
+    },
+    {
+      "id": "wall-76bf64b30a46",
+      "version": "Windows 8",
+      "name": "Desktop 7",
+      "category": "Desktop",
+      "url": "/media/windows/wall-76bf64b30a46.webp",
+      "thumb": "/media/windows/thumbs/wall-76bf64b30a46.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-8.zip",
+      "sourcePath": "windows-8/img7.jpg"
+    },
+    {
+      "id": "wall-3a5bd7e67101",
+      "version": "Windows 8",
+      "name": "Desktop 8",
+      "category": "Desktop",
+      "url": "/media/windows/wall-3a5bd7e67101.webp",
+      "thumb": "/media/windows/thumbs/wall-3a5bd7e67101.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-8.zip",
+      "sourcePath": "windows-8/img8.jpg"
+    },
+    {
+      "id": "wall-fe95652c6ea6",
+      "version": "Windows 8",
+      "name": "Desktop 9",
+      "category": "Desktop",
+      "url": "/media/windows/wall-fe95652c6ea6.webp",
+      "thumb": "/media/windows/thumbs/wall-fe95652c6ea6.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-8.zip",
+      "sourcePath": "windows-8/img9.jpg"
+    },
+    {
+      "id": "wall-3d6b1456b7bb",
+      "version": "Windows 8",
+      "name": "Windows Server 2012 R2",
+      "category": "Desktop",
+      "url": "/media/windows/wall-3d6b1456b7bb.webp",
+      "thumb": "/media/windows/thumbs/wall-3d6b1456b7bb.webp",
+      "source": "https://archives.oinam.com/windows-wallpaper/windows-8.zip",
+      "sourcePath": "windows-8/Windows Server 2012 R2.jpg"
+    },
+    {
+      "id": "wall-1c9430e9cd0e",
+      "version": "Windows 8.1",
+      "name": "Flowers 10",
+      "category": "Flowers",
+      "url": "/media/windows/wall-1c9430e9cd0e.webp",
+      "thumb": "/media/windows/thumbs/wall-1c9430e9cd0e.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%208.1/Desktop/Flowers/img10.jpg",
+      "sourcePath": "Wallpapers/Windows 8.1/Desktop/Flowers/img10.jpg"
+    },
+    {
+      "id": "wall-cfaaef1ccf27",
+      "version": "Windows 8.1",
+      "name": "Flowers 11",
+      "category": "Flowers",
+      "url": "/media/windows/wall-cfaaef1ccf27.webp",
+      "thumb": "/media/windows/thumbs/wall-cfaaef1ccf27.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%208.1/Desktop/Flowers/img11.jpg",
+      "sourcePath": "Wallpapers/Windows 8.1/Desktop/Flowers/img11.jpg"
+    },
+    {
+      "id": "wall-56f0ae7e1613",
+      "version": "Windows 8.1",
+      "name": "Flowers 12",
+      "category": "Flowers",
+      "url": "/media/windows/wall-56f0ae7e1613.webp",
+      "thumb": "/media/windows/thumbs/wall-56f0ae7e1613.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%208.1/Desktop/Flowers/img12.jpg",
+      "sourcePath": "Wallpapers/Windows 8.1/Desktop/Flowers/img12.jpg"
+    },
+    {
+      "id": "wall-dfdf2c54936b",
+      "version": "Windows 8.1",
+      "name": "Flowers 7",
+      "category": "Flowers",
+      "url": "/media/windows/wall-dfdf2c54936b.webp",
+      "thumb": "/media/windows/thumbs/wall-dfdf2c54936b.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%208.1/Desktop/Flowers/img7.jpg",
+      "sourcePath": "Wallpapers/Windows 8.1/Desktop/Flowers/img7.jpg"
+    },
+    {
+      "id": "wall-9a52e4f7f26b",
+      "version": "Windows 8.1",
+      "name": "Flowers 8",
+      "category": "Flowers",
+      "url": "/media/windows/wall-9a52e4f7f26b.webp",
+      "thumb": "/media/windows/thumbs/wall-9a52e4f7f26b.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%208.1/Desktop/Flowers/img8.jpg",
+      "sourcePath": "Wallpapers/Windows 8.1/Desktop/Flowers/img8.jpg"
+    },
+    {
+      "id": "wall-b80d5fc9f484",
+      "version": "Windows 8.1",
+      "name": "Flowers 9",
+      "category": "Flowers",
+      "url": "/media/windows/wall-b80d5fc9f484.webp",
+      "thumb": "/media/windows/thumbs/wall-b80d5fc9f484.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%208.1/Desktop/Flowers/img9.jpg",
+      "sourcePath": "Wallpapers/Windows 8.1/Desktop/Flowers/img9.jpg"
+    },
+    {
+      "id": "wall-9457b80f79a1",
+      "version": "Windows 8.1",
+      "name": "Lines and colors 1",
+      "category": "Lines and colors",
+      "url": "/media/windows/wall-9457b80f79a1.webp",
+      "thumb": "/media/windows/thumbs/wall-9457b80f79a1.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%208.1/Desktop/Lines%20and%20colors/img1.jpg",
+      "sourcePath": "Wallpapers/Windows 8.1/Desktop/Lines and colors/img1.jpg"
+    },
+    {
+      "id": "wall-41dd7f3d220d",
+      "version": "Windows 8.1",
+      "name": "Lines and colors 13",
+      "category": "Lines and colors",
+      "url": "/media/windows/wall-41dd7f3d220d.webp",
+      "thumb": "/media/windows/thumbs/wall-41dd7f3d220d.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%208.1/Desktop/Lines%20and%20colors/img13.jpg",
+      "sourcePath": "Wallpapers/Windows 8.1/Desktop/Lines and colors/img13.jpg"
+    },
+    {
+      "id": "wall-4f3401a57348",
+      "version": "Windows 8.1",
+      "name": "Lines and colors 2",
+      "category": "Lines and colors",
+      "url": "/media/windows/wall-4f3401a57348.webp",
+      "thumb": "/media/windows/thumbs/wall-4f3401a57348.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%208.1/Desktop/Lines%20and%20colors/img2.jpg",
+      "sourcePath": "Wallpapers/Windows 8.1/Desktop/Lines and colors/img2.jpg"
+    },
+    {
+      "id": "wall-e9ea972814a8",
+      "version": "Windows 8.1",
+      "name": "Lines and colors 3",
+      "category": "Lines and colors",
+      "url": "/media/windows/wall-e9ea972814a8.webp",
+      "thumb": "/media/windows/thumbs/wall-e9ea972814a8.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%208.1/Desktop/Lines%20and%20colors/img3.jpg",
+      "sourcePath": "Wallpapers/Windows 8.1/Desktop/Lines and colors/img3.jpg"
+    },
+    {
+      "id": "wall-02de08960217",
+      "version": "Windows 8.1",
+      "name": "Lines and colors 4",
+      "category": "Lines and colors",
+      "url": "/media/windows/wall-02de08960217.webp",
+      "thumb": "/media/windows/thumbs/wall-02de08960217.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%208.1/Desktop/Lines%20and%20colors/img4.jpg",
+      "sourcePath": "Wallpapers/Windows 8.1/Desktop/Lines and colors/img4.jpg"
+    },
+    {
+      "id": "wall-94f2e520adf6",
+      "version": "Windows 8.1",
+      "name": "Lines and colors 5",
+      "category": "Lines and colors",
+      "url": "/media/windows/wall-94f2e520adf6.webp",
+      "thumb": "/media/windows/thumbs/wall-94f2e520adf6.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%208.1/Desktop/Lines%20and%20colors/img5.jpg",
+      "sourcePath": "Wallpapers/Windows 8.1/Desktop/Lines and colors/img5.jpg"
+    },
+    {
+      "id": "wall-a0996f687848",
+      "version": "Windows 8.1",
+      "name": "Lines and colors 6",
+      "category": "Lines and colors",
+      "url": "/media/windows/wall-a0996f687848.webp",
+      "thumb": "/media/windows/thumbs/wall-a0996f687848.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%208.1/Desktop/Lines%20and%20colors/img6.jpg",
+      "sourcePath": "Wallpapers/Windows 8.1/Desktop/Lines and colors/img6.jpg"
+    },
+    {
+      "id": "wall-26ef987587c5",
+      "version": "Windows 8.1",
+      "name": "Lock screen 100",
+      "category": "Lock screen",
+      "url": "/media/windows/wall-26ef987587c5.webp",
+      "thumb": "/media/windows/thumbs/wall-26ef987587c5.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%208.1/Lock%20screen/img100.jpg",
+      "sourcePath": "Wallpapers/Windows 8.1/Lock screen/img100.jpg"
+    },
+    {
+      "id": "wall-0f5a802f42c2",
+      "version": "Windows 8.1",
+      "name": "Lock screen 101",
+      "category": "Lock screen",
+      "url": "/media/windows/wall-0f5a802f42c2.webp",
+      "thumb": "/media/windows/thumbs/wall-0f5a802f42c2.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%208.1/Lock%20screen/img101.png",
+      "sourcePath": "Wallpapers/Windows 8.1/Lock screen/img101.png"
+    },
+    {
+      "id": "wall-38f724859497",
+      "version": "Windows 8.1",
+      "name": "Lock screen 102",
+      "category": "Lock screen",
+      "url": "/media/windows/wall-38f724859497.webp",
+      "thumb": "/media/windows/thumbs/wall-38f724859497.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%208.1/Lock%20screen/img102.jpg",
+      "sourcePath": "Wallpapers/Windows 8.1/Lock screen/img102.jpg"
+    },
+    {
+      "id": "wall-c2e21923dcf3",
+      "version": "Windows 8.1",
+      "name": "Lock screen 103",
+      "category": "Lock screen",
+      "url": "/media/windows/wall-c2e21923dcf3.webp",
+      "thumb": "/media/windows/thumbs/wall-c2e21923dcf3.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%208.1/Lock%20screen/img103.png",
+      "sourcePath": "Wallpapers/Windows 8.1/Lock screen/img103.png"
+    },
+    {
+      "id": "wall-486a41ef887e",
+      "version": "Windows 8.1",
+      "name": "Lock screen 104",
+      "category": "Lock screen",
+      "url": "/media/windows/wall-486a41ef887e.webp",
+      "thumb": "/media/windows/thumbs/wall-486a41ef887e.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%208.1/Lock%20screen/img104.jpg",
+      "sourcePath": "Wallpapers/Windows 8.1/Lock screen/img104.jpg"
+    },
+    {
+      "id": "wall-6b3b7a1b426b",
+      "version": "Windows 8.1",
+      "name": "Lock screen 105",
+      "category": "Lock screen",
+      "url": "/media/windows/wall-6b3b7a1b426b.webp",
+      "thumb": "/media/windows/thumbs/wall-6b3b7a1b426b.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%208.1/Lock%20screen/img105.jpg",
+      "sourcePath": "Wallpapers/Windows 8.1/Lock screen/img105.jpg"
+    },
+    {
+      "id": "wall-ad366edb1b6a",
+      "version": "Windows 8.1",
+      "name": "Windows 0",
+      "category": "Windows",
+      "url": "/media/windows/wall-ad366edb1b6a.webp",
+      "thumb": "/media/windows/thumbs/wall-ad366edb1b6a.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%208.1/Desktop/Windows/img0.jpg",
+      "sourcePath": "Wallpapers/Windows 8.1/Desktop/Windows/img0.jpg"
+    },
+    {
+      "id": "wall-7a28caf28059",
+      "version": "Windows 10",
+      "name": "Hero",
+      "category": "Windows",
+      "url": "/media/windows/wall-7a28caf28059.webp",
+      "thumb": "/media/windows/thumbs/wall-7a28caf28059.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2010/Desktop/Windows/img0.jpg",
+      "sourcePath": "Wallpapers/Windows 10/Desktop/Windows/img0.jpg"
+    },
+    {
+      "id": "wall-4931c8c07e7a",
+      "version": "Windows 10",
+      "name": "Flowers 10",
+      "category": "Flowers",
+      "url": "/media/windows/wall-4931c8c07e7a.webp",
+      "thumb": "/media/windows/thumbs/wall-4931c8c07e7a.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2010/Desktop/Flowers/img10.jpg",
+      "sourcePath": "Wallpapers/Windows 10/Desktop/Flowers/img10.jpg"
+    },
+    {
+      "id": "wall-fa3cafa63d6a",
+      "version": "Windows 10",
+      "name": "Flowers 11",
+      "category": "Flowers",
+      "url": "/media/windows/wall-fa3cafa63d6a.webp",
+      "thumb": "/media/windows/thumbs/wall-fa3cafa63d6a.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2010/Desktop/Flowers/img11.jpg",
+      "sourcePath": "Wallpapers/Windows 10/Desktop/Flowers/img11.jpg"
+    },
+    {
+      "id": "wall-948c6a8527aa",
+      "version": "Windows 10",
+      "name": "Flowers 12",
+      "category": "Flowers",
+      "url": "/media/windows/wall-948c6a8527aa.webp",
+      "thumb": "/media/windows/thumbs/wall-948c6a8527aa.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2010/Desktop/Flowers/img12.jpg",
+      "sourcePath": "Wallpapers/Windows 10/Desktop/Flowers/img12.jpg"
+    },
+    {
+      "id": "wall-f90a1f481755",
+      "version": "Windows 10",
+      "name": "Flowers 7",
+      "category": "Flowers",
+      "url": "/media/windows/wall-f90a1f481755.webp",
+      "thumb": "/media/windows/thumbs/wall-f90a1f481755.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2010/Desktop/Flowers/img7.jpg",
+      "sourcePath": "Wallpapers/Windows 10/Desktop/Flowers/img7.jpg"
+    },
+    {
+      "id": "wall-a868c0d02b6e",
+      "version": "Windows 10",
+      "name": "Flowers 8",
+      "category": "Flowers",
+      "url": "/media/windows/wall-a868c0d02b6e.webp",
+      "thumb": "/media/windows/thumbs/wall-a868c0d02b6e.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2010/Desktop/Flowers/img8.jpg",
+      "sourcePath": "Wallpapers/Windows 10/Desktop/Flowers/img8.jpg"
+    },
+    {
+      "id": "wall-f50b8e8bffd1",
+      "version": "Windows 10",
+      "name": "Flowers 9",
+      "category": "Flowers",
+      "url": "/media/windows/wall-f50b8e8bffd1.webp",
+      "thumb": "/media/windows/thumbs/wall-f50b8e8bffd1.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2010/Desktop/Flowers/img9.jpg",
+      "sourcePath": "Wallpapers/Windows 10/Desktop/Flowers/img9.jpg"
+    },
+    {
+      "id": "wall-a845b5941fbd",
+      "version": "Windows 10",
+      "name": "Lock screen 100",
+      "category": "Lock screen",
+      "url": "/media/windows/wall-a845b5941fbd.webp",
+      "thumb": "/media/windows/thumbs/wall-a845b5941fbd.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2010/Lock%20screen/img100.jpg",
+      "sourcePath": "Wallpapers/Windows 10/Lock screen/img100.jpg"
+    },
+    {
+      "id": "wall-c615c0a826ed",
+      "version": "Windows 10",
+      "name": "Lock screen 101",
+      "category": "Lock screen",
+      "url": "/media/windows/wall-c615c0a826ed.webp",
+      "thumb": "/media/windows/thumbs/wall-c615c0a826ed.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2010/Lock%20screen/img101.png",
+      "sourcePath": "Wallpapers/Windows 10/Lock screen/img101.png"
+    },
+    {
+      "id": "wall-cde28c4a7eb7",
+      "version": "Windows 10",
+      "name": "Lock screen 102",
+      "category": "Lock screen",
+      "url": "/media/windows/wall-cde28c4a7eb7.webp",
+      "thumb": "/media/windows/thumbs/wall-cde28c4a7eb7.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2010/Lock%20screen/img102.jpg",
+      "sourcePath": "Wallpapers/Windows 10/Lock screen/img102.jpg"
+    },
+    {
+      "id": "wall-a742f55d3228",
+      "version": "Windows 10",
+      "name": "Lock screen 103",
+      "category": "Lock screen",
+      "url": "/media/windows/wall-a742f55d3228.webp",
+      "thumb": "/media/windows/thumbs/wall-a742f55d3228.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2010/Lock%20screen/img103.png",
+      "sourcePath": "Wallpapers/Windows 10/Lock screen/img103.png"
+    },
+    {
+      "id": "wall-738a76de6640",
+      "version": "Windows 10",
+      "name": "Lock screen 104",
+      "category": "Lock screen",
+      "url": "/media/windows/wall-738a76de6640.webp",
+      "thumb": "/media/windows/thumbs/wall-738a76de6640.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2010/Lock%20screen/img104.jpg",
+      "sourcePath": "Wallpapers/Windows 10/Lock screen/img104.jpg"
+    },
+    {
+      "id": "wall-856b31f32a5b",
+      "version": "Windows 10",
+      "name": "Lock screen 105",
+      "category": "Lock screen",
+      "url": "/media/windows/wall-856b31f32a5b.webp",
+      "thumb": "/media/windows/thumbs/wall-856b31f32a5b.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2010/Lock%20screen/img105.jpg",
+      "sourcePath": "Wallpapers/Windows 10/Lock screen/img105.jpg"
+    },
+    {
+      "id": "wall-74e2b9b5a4d8",
+      "version": "Windows 10",
+      "name": "Windows 10 1",
+      "category": "Windows 10",
+      "url": "/media/windows/wall-74e2b9b5a4d8.webp",
+      "thumb": "/media/windows/thumbs/wall-74e2b9b5a4d8.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2010/Desktop/Windows%2010/img1.jpg",
+      "sourcePath": "Wallpapers/Windows 10/Desktop/Windows 10/img1.jpg"
+    },
+    {
+      "id": "wall-60b35020cb71",
+      "version": "Windows 10",
+      "name": "Windows 10 13",
+      "category": "Windows 10",
+      "url": "/media/windows/wall-60b35020cb71.webp",
+      "thumb": "/media/windows/thumbs/wall-60b35020cb71.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2010/Desktop/Windows%2010/img13.jpg",
+      "sourcePath": "Wallpapers/Windows 10/Desktop/Windows 10/img13.jpg"
+    },
+    {
+      "id": "wall-77dcb50e55f9",
+      "version": "Windows 10",
+      "name": "Windows 10 2",
+      "category": "Windows 10",
+      "url": "/media/windows/wall-77dcb50e55f9.webp",
+      "thumb": "/media/windows/thumbs/wall-77dcb50e55f9.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2010/Desktop/Windows%2010/img2.jpg",
+      "sourcePath": "Wallpapers/Windows 10/Desktop/Windows 10/img2.jpg"
+    },
+    {
+      "id": "wall-1d65140fa9f2",
+      "version": "Windows 10",
+      "name": "Windows 10 3",
+      "category": "Windows 10",
+      "url": "/media/windows/wall-1d65140fa9f2.webp",
+      "thumb": "/media/windows/thumbs/wall-1d65140fa9f2.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2010/Desktop/Windows%2010/img3.jpg",
+      "sourcePath": "Wallpapers/Windows 10/Desktop/Windows 10/img3.jpg"
+    },
+    {
+      "id": "wall-e94ae4fe35b0",
+      "version": "Windows 10",
+      "name": "Windows 10 4",
+      "category": "Windows 10",
+      "url": "/media/windows/wall-e94ae4fe35b0.webp",
+      "thumb": "/media/windows/thumbs/wall-e94ae4fe35b0.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2010/Desktop/Windows%2010/img4.jpg",
+      "sourcePath": "Wallpapers/Windows 10/Desktop/Windows 10/img4.jpg"
+    },
+    {
+      "id": "wall-22e6c0916b2f",
+      "version": "Windows 11",
+      "name": "Bloom · Dark",
+      "category": "Windows",
+      "url": "/media/windows/wall-22e6c0916b2f.webp",
+      "thumb": "/media/windows/thumbs/wall-22e6c0916b2f.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2011/Desktop/Windows/img19.jpg",
+      "sourcePath": "Wallpapers/Windows 11/Desktop/Windows/img19.jpg"
+    },
+    {
+      "id": "wall-8a2ef1c4cd1f",
+      "version": "Windows 11",
+      "name": "Bloom · Light",
+      "category": "Windows",
+      "url": "/media/windows/wall-8a2ef1c4cd1f.webp",
+      "thumb": "/media/windows/thumbs/wall-8a2ef1c4cd1f.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2011/Desktop/Windows/img0.jpg",
+      "sourcePath": "Wallpapers/Windows 11/Desktop/Windows/img0.jpg"
+    },
+    {
+      "id": "wall-8b50437dbada",
+      "version": "Windows 11",
+      "name": "Captured Motion 24",
+      "category": "Captured Motion",
+      "url": "/media/windows/wall-8b50437dbada.webp",
+      "thumb": "/media/windows/thumbs/wall-8b50437dbada.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2011/Desktop/Captured%20Motion/img24.jpg",
+      "sourcePath": "Wallpapers/Windows 11/Desktop/Captured Motion/img24.jpg"
+    },
+    {
+      "id": "wall-8d78be7643a7",
+      "version": "Windows 11",
+      "name": "Captured Motion 25",
+      "category": "Captured Motion",
+      "url": "/media/windows/wall-8d78be7643a7.webp",
+      "thumb": "/media/windows/thumbs/wall-8d78be7643a7.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2011/Desktop/Captured%20Motion/img25.jpg",
+      "sourcePath": "Wallpapers/Windows 11/Desktop/Captured Motion/img25.jpg"
+    },
+    {
+      "id": "wall-ecbca04ec967",
+      "version": "Windows 11",
+      "name": "Captured Motion 26",
+      "category": "Captured Motion",
+      "url": "/media/windows/wall-ecbca04ec967.webp",
+      "thumb": "/media/windows/thumbs/wall-ecbca04ec967.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2011/Desktop/Captured%20Motion/img26.jpg",
+      "sourcePath": "Wallpapers/Windows 11/Desktop/Captured Motion/img26.jpg"
+    },
+    {
+      "id": "wall-2372fb6f8d61",
+      "version": "Windows 11",
+      "name": "Captured Motion 27",
+      "category": "Captured Motion",
+      "url": "/media/windows/wall-2372fb6f8d61.webp",
+      "thumb": "/media/windows/thumbs/wall-2372fb6f8d61.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2011/Desktop/Captured%20Motion/img27.jpg",
+      "sourcePath": "Wallpapers/Windows 11/Desktop/Captured Motion/img27.jpg"
+    },
+    {
+      "id": "wall-818efcc76259",
+      "version": "Windows 11",
+      "name": "Flow 32",
+      "category": "Flow",
+      "url": "/media/windows/wall-818efcc76259.webp",
+      "thumb": "/media/windows/thumbs/wall-818efcc76259.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2011/Desktop/Flow/img32.jpg",
+      "sourcePath": "Wallpapers/Windows 11/Desktop/Flow/img32.jpg"
+    },
+    {
+      "id": "wall-8030e4b93d07",
+      "version": "Windows 11",
+      "name": "Flow 33",
+      "category": "Flow",
+      "url": "/media/windows/wall-8030e4b93d07.webp",
+      "thumb": "/media/windows/thumbs/wall-8030e4b93d07.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2011/Desktop/Flow/img33.jpg",
+      "sourcePath": "Wallpapers/Windows 11/Desktop/Flow/img33.jpg"
+    },
+    {
+      "id": "wall-e7fb007c1d3a",
+      "version": "Windows 11",
+      "name": "Flow 34",
+      "category": "Flow",
+      "url": "/media/windows/wall-e7fb007c1d3a.webp",
+      "thumb": "/media/windows/thumbs/wall-e7fb007c1d3a.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2011/Desktop/Flow/img34.jpg",
+      "sourcePath": "Wallpapers/Windows 11/Desktop/Flow/img34.jpg"
+    },
+    {
+      "id": "wall-7467e632d189",
+      "version": "Windows 11",
+      "name": "Flow 35",
+      "category": "Flow",
+      "url": "/media/windows/wall-7467e632d189.webp",
+      "thumb": "/media/windows/thumbs/wall-7467e632d189.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2011/Desktop/Flow/img35.jpg",
+      "sourcePath": "Wallpapers/Windows 11/Desktop/Flow/img35.jpg"
+    },
+    {
+      "id": "wall-b4f91ff0b2b8",
+      "version": "Windows 11",
+      "name": "Glow 20",
+      "category": "Glow",
+      "url": "/media/windows/wall-b4f91ff0b2b8.webp",
+      "thumb": "/media/windows/thumbs/wall-b4f91ff0b2b8.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2011/Desktop/Glow/img20.jpg",
+      "sourcePath": "Wallpapers/Windows 11/Desktop/Glow/img20.jpg"
+    },
+    {
+      "id": "wall-3fb9a3e44347",
+      "version": "Windows 11",
+      "name": "Glow 21",
+      "category": "Glow",
+      "url": "/media/windows/wall-3fb9a3e44347.webp",
+      "thumb": "/media/windows/thumbs/wall-3fb9a3e44347.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2011/Desktop/Glow/img21.jpg",
+      "sourcePath": "Wallpapers/Windows 11/Desktop/Glow/img21.jpg"
+    },
+    {
+      "id": "wall-1e28a5606eda",
+      "version": "Windows 11",
+      "name": "Glow 22",
+      "category": "Glow",
+      "url": "/media/windows/wall-1e28a5606eda.webp",
+      "thumb": "/media/windows/thumbs/wall-1e28a5606eda.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2011/Desktop/Glow/img22.jpg",
+      "sourcePath": "Wallpapers/Windows 11/Desktop/Glow/img22.jpg"
+    },
+    {
+      "id": "wall-20e8ae27b0b0",
+      "version": "Windows 11",
+      "name": "Glow 23",
+      "category": "Glow",
+      "url": "/media/windows/wall-20e8ae27b0b0.webp",
+      "thumb": "/media/windows/thumbs/wall-20e8ae27b0b0.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2011/Desktop/Glow/img23.jpg",
+      "sourcePath": "Wallpapers/Windows 11/Desktop/Glow/img23.jpg"
+    },
+    {
+      "id": "wall-4fa8ee5932ef",
+      "version": "Windows 11",
+      "name": "TouchKeyboardThemeDark000",
+      "category": "Keyboard",
+      "url": "/media/windows/wall-4fa8ee5932ef.webp",
+      "thumb": "/media/windows/thumbs/wall-4fa8ee5932ef.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2011/Keyboard/TouchKeyboardThemeDark000.jpg",
+      "sourcePath": "Wallpapers/Windows 11/Keyboard/TouchKeyboardThemeDark000.jpg"
+    },
+    {
+      "id": "wall-ff2b23875e37",
+      "version": "Windows 11",
+      "name": "TouchKeyboardThemeDark001",
+      "category": "Keyboard",
+      "url": "/media/windows/wall-ff2b23875e37.webp",
+      "thumb": "/media/windows/thumbs/wall-ff2b23875e37.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2011/Keyboard/TouchKeyboardThemeDark001.jpg",
+      "sourcePath": "Wallpapers/Windows 11/Keyboard/TouchKeyboardThemeDark001.jpg"
+    },
+    {
+      "id": "wall-59d826f99f09",
+      "version": "Windows 11",
+      "name": "TouchKeyboardThemeDark002",
+      "category": "Keyboard",
+      "url": "/media/windows/wall-59d826f99f09.webp",
+      "thumb": "/media/windows/thumbs/wall-59d826f99f09.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2011/Keyboard/TouchKeyboardThemeDark002.jpg",
+      "sourcePath": "Wallpapers/Windows 11/Keyboard/TouchKeyboardThemeDark002.jpg"
+    },
+    {
+      "id": "wall-e5b23309fd6d",
+      "version": "Windows 11",
+      "name": "TouchKeyboardThemeDark003",
+      "category": "Keyboard",
+      "url": "/media/windows/wall-e5b23309fd6d.webp",
+      "thumb": "/media/windows/thumbs/wall-e5b23309fd6d.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2011/Keyboard/TouchKeyboardThemeDark003.jpg",
+      "sourcePath": "Wallpapers/Windows 11/Keyboard/TouchKeyboardThemeDark003.jpg"
+    },
+    {
+      "id": "wall-8c90013fc75a",
+      "version": "Windows 11",
+      "name": "TouchKeyboardThemeLight000",
+      "category": "Keyboard",
+      "url": "/media/windows/wall-8c90013fc75a.webp",
+      "thumb": "/media/windows/thumbs/wall-8c90013fc75a.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2011/Keyboard/TouchKeyboardThemeLight000.jpg",
+      "sourcePath": "Wallpapers/Windows 11/Keyboard/TouchKeyboardThemeLight000.jpg"
+    },
+    {
+      "id": "wall-6f2926847ec6",
+      "version": "Windows 11",
+      "name": "TouchKeyboardThemeLight001",
+      "category": "Keyboard",
+      "url": "/media/windows/wall-6f2926847ec6.webp",
+      "thumb": "/media/windows/thumbs/wall-6f2926847ec6.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2011/Keyboard/TouchKeyboardThemeLight001.jpg",
+      "sourcePath": "Wallpapers/Windows 11/Keyboard/TouchKeyboardThemeLight001.jpg"
+    },
+    {
+      "id": "wall-b3392e25fc4b",
+      "version": "Windows 11",
+      "name": "TouchKeyboardThemeLight002",
+      "category": "Keyboard",
+      "url": "/media/windows/wall-b3392e25fc4b.webp",
+      "thumb": "/media/windows/thumbs/wall-b3392e25fc4b.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2011/Keyboard/TouchKeyboardThemeLight002.jpg",
+      "sourcePath": "Wallpapers/Windows 11/Keyboard/TouchKeyboardThemeLight002.jpg"
+    },
+    {
+      "id": "wall-fccc3c0140d1",
+      "version": "Windows 11",
+      "name": "TouchKeyboardThemeLight003",
+      "category": "Keyboard",
+      "url": "/media/windows/wall-fccc3c0140d1.webp",
+      "thumb": "/media/windows/thumbs/wall-fccc3c0140d1.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2011/Keyboard/TouchKeyboardThemeLight003.jpg",
+      "sourcePath": "Wallpapers/Windows 11/Keyboard/TouchKeyboardThemeLight003.jpg"
+    },
+    {
+      "id": "wall-e71910597f54",
+      "version": "Windows 11",
+      "name": "Lock screen 100",
+      "category": "Lock screen",
+      "url": "/media/windows/wall-e71910597f54.webp",
+      "thumb": "/media/windows/thumbs/wall-e71910597f54.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2011/Lock%20screen/img100.jpg",
+      "sourcePath": "Wallpapers/Windows 11/Lock screen/img100.jpg"
+    },
+    {
+      "id": "wall-883a0dc963e0",
+      "version": "Windows 11",
+      "name": "Lock screen 101",
+      "category": "Lock screen",
+      "url": "/media/windows/wall-883a0dc963e0.webp",
+      "thumb": "/media/windows/thumbs/wall-883a0dc963e0.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2011/Lock%20screen/img101.jpg",
+      "sourcePath": "Wallpapers/Windows 11/Lock screen/img101.jpg"
+    },
+    {
+      "id": "wall-9761cba12206",
+      "version": "Windows 11",
+      "name": "Lock screen 102",
+      "category": "Lock screen",
+      "url": "/media/windows/wall-9761cba12206.webp",
+      "thumb": "/media/windows/thumbs/wall-9761cba12206.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2011/Lock%20screen/img102.jpg",
+      "sourcePath": "Wallpapers/Windows 11/Lock screen/img102.jpg"
+    },
+    {
+      "id": "wall-f820e0f01d85",
+      "version": "Windows 11",
+      "name": "Lock screen 103",
+      "category": "Lock screen",
+      "url": "/media/windows/wall-f820e0f01d85.webp",
+      "thumb": "/media/windows/thumbs/wall-f820e0f01d85.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2011/Lock%20screen/img103.jpg",
+      "sourcePath": "Wallpapers/Windows 11/Lock screen/img103.jpg"
+    },
+    {
+      "id": "wall-1cef3d3b007d",
+      "version": "Windows 11",
+      "name": "Lock screen 104",
+      "category": "Lock screen",
+      "url": "/media/windows/wall-1cef3d3b007d.webp",
+      "thumb": "/media/windows/thumbs/wall-1cef3d3b007d.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2011/Lock%20screen/img104.jpg",
+      "sourcePath": "Wallpapers/Windows 11/Lock screen/img104.jpg"
+    },
+    {
+      "id": "wall-4e464fd575cd",
+      "version": "Windows 11",
+      "name": "Lock screen 105",
+      "category": "Lock screen",
+      "url": "/media/windows/wall-4e464fd575cd.webp",
+      "thumb": "/media/windows/thumbs/wall-4e464fd575cd.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2011/Lock%20screen/img105.jpg",
+      "sourcePath": "Wallpapers/Windows 11/Lock screen/img105.jpg"
+    },
+    {
+      "id": "wall-bcd971b6a5c1",
+      "version": "Windows 11",
+      "name": "Sunrise 28",
+      "category": "Sunrise",
+      "url": "/media/windows/wall-bcd971b6a5c1.webp",
+      "thumb": "/media/windows/thumbs/wall-bcd971b6a5c1.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2011/Desktop/Sunrise/img28.jpg",
+      "sourcePath": "Wallpapers/Windows 11/Desktop/Sunrise/img28.jpg"
+    },
+    {
+      "id": "wall-29d57944299d",
+      "version": "Windows 11",
+      "name": "Sunrise 29",
+      "category": "Sunrise",
+      "url": "/media/windows/wall-29d57944299d.webp",
+      "thumb": "/media/windows/thumbs/wall-29d57944299d.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2011/Desktop/Sunrise/img29.jpg",
+      "sourcePath": "Wallpapers/Windows 11/Desktop/Sunrise/img29.jpg"
+    },
+    {
+      "id": "wall-1cc151071e19",
+      "version": "Windows 11",
+      "name": "Sunrise 30",
+      "category": "Sunrise",
+      "url": "/media/windows/wall-1cc151071e19.webp",
+      "thumb": "/media/windows/thumbs/wall-1cc151071e19.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2011/Desktop/Sunrise/img30.jpg",
+      "sourcePath": "Wallpapers/Windows 11/Desktop/Sunrise/img30.jpg"
+    },
+    {
+      "id": "wall-0766b92a3c9a",
+      "version": "Windows 11",
+      "name": "Sunrise 31",
+      "category": "Sunrise",
+      "url": "/media/windows/wall-0766b92a3c9a.webp",
+      "thumb": "/media/windows/thumbs/wall-0766b92a3c9a.webp",
+      "source": "https://raw.githubusercontent.com/bartekl1/windows-ui-assets/21970f48b8f66b4d44742cb30388c1454512d681/Wallpapers/Windows%2011/Desktop/Sunrise/img31.jpg",
+      "sourcePath": "Wallpapers/Windows 11/Desktop/Sunrise/img31.jpg"
+    }
+  ]
+}
