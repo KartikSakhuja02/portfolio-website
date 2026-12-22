@@ -1,5 +1,6 @@
 import {iconImg} from './icons.js';
 import * as Sound from './sound.js';
+import {installModernShell} from './modern-shell.js';
 const KEY = 'kartik.desktop.version';
 const VERSIONS = ['xp', '10', '11'];
 export function getVersion() {
@@ -21,12 +22,14 @@ export function installDesktopTheme() {
   nav.id = 'version-shortcuts'; nav.setAttribute('aria-label','Desktop shortcuts');
   for (const [id, label] of [['resume','My Resume'],['projects','My Projects'],['about','About Me'],['contact','Contact Me'],['github','GitHub'],['leetcode','LeetCode'],['music','Soothing Music'],['games','Games'],['recycle','Recycle Bin'],['update','Windows Update']]) {
     const button = document.createElement('button');
+    button.dataset.app = id;
     button.type = 'button'; button.append(iconImg(id,48), document.createTextNode(label));
     button.setAttribute('aria-label',label);
     button.onclick = () => { Sound.play('click'); window.postMessage({kz:'open',id},location.origin); };
     nav.append(button);
   }
   document.body.append(nav);
+  installModernShell();
   const addUpdateNotice = () => {
     const tray = document.querySelector('#taskbar .tray');
     if (!tray) return false;

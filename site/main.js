@@ -570,7 +570,7 @@ function scheduleSoftwareWorldRefresh(delay = 0) {
 // ------------------------------------------------------------------ pointer: 3D cursor, parallax, icon hover / select / open
 const ptr = { x: -1, y: -1, nx: 0, ny: 0, has: false, t: 0, moved: false, overUI: true, inside: false, touch: IS_TOUCH, down: null };
 stage.pointer = ptr;
-const UI_SEL = '.kz-win, #taskbar, .kz-menu, .kz-popup, .kz-balloon, .kz-screen, .kz-tip';
+const UI_SEL = '#modern-start, .modern-volume, #version-shortcuts, .modern-tray, .modern-pinned-bar, .modern-task-search, .kz-win, #taskbar, .kz-menu, .kz-popup, .kz-balloon, .kz-screen, .kz-tip';
 let holdCount = 0;          // > 0 while a window is being dragged/resized (camera eases to rest)
 function setHold(on) { holdCount = Math.max(0, holdCount + (on ? 1 : -1)); }
 function setCursorVisible(on) {

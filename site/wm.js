@@ -25,7 +25,7 @@ export function createWM(stage) {
   const unitPlane = new THREE.PlaneGeometry(1, 1);
   const cssCamera = document.querySelector('#css3d > div > div');
   const vw = () => stage.view.w, vh = () => stage.view.h;
-  const workH = () => vh() - TASKBAR_H;
+  const workH = () => vh() - (document.documentElement.dataset.windows !== 'xp' ? 48 : TASKBAR_H);
 
   function on(ev, fn) { if (!listeners.has(ev)) listeners.set(ev, new Set()); listeners.get(ev).add(fn); return () => listeners.get(ev).delete(fn); }
   function emit(ev, ...a) { (listeners.get(ev) || []).forEach((f) => { try { f(...a); } catch (e) { console.warn(e); } }); }
@@ -164,6 +164,7 @@ export function createWM(stage) {
       client.appendChild(root);
       face.append(tb, client);
       el.appendChild(face);
+      el.dataset.app = this.id;
       this.el = el; this.face = face; this.titleEl = tt; this.client = client; this.root = root;
       if (this.hasStatus) this.addStatus();
       // resize grips live on the rim
@@ -327,6 +328,11 @@ export function createWM(stage) {
     }
     // animate from pose `a` to pose `b` (b = null -> the live rest pose, so focus/z changes mid-flight are honoured)
     animate(a, b, dur, ease, done) {
+      if (['10','11'].includes(document.documentElement.dataset.windows)) {
+        a = { ...a, quat: new THREE.Quaternion() };
+        if (b) b = { ...b, quat: new THREE.Quaternion() };
+        dur = Math.min(dur, 220);
+      }
       this.anim = { a: { pos: a.pos.clone(), quat: a.quat.clone(), s: a.s, op: a.op }, b, t0: performance.now(), dur, ease, done };
       this.applyPose(a);
     }

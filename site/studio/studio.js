@@ -290,6 +290,11 @@ addEventListener('keydown', event => {
 addEventListener('message', event => {
   if (!powered || event.origin !== location.origin || event.source !== frame?.contentWindow || !event.data) return;
   if (event.data.kz === 'ready') markReady();
+  if (event.data.kz === 'power') {
+    const restart = event.data.command === 'restart';
+    setLaptopPower(false);
+    if (restart) setTimeout(() => setLaptopPower(true), 1400);
+  }
   if (event.data.kz === 'music-state') {
     const state = event.data, player = document.getElementById('room-music');
     player.hidden = !state.available;

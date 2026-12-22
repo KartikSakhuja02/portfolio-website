@@ -77,7 +77,7 @@ const clock=bar.querySelector('.clock'); function tick(){clock.textContent=new D
 const volume=document.getElementById('fast-volume'), slider=document.getElementById('fast-volume-slider');
 function syncVolume(){slider.value=String(Math.round(Sound.getVolume()*100));bar.querySelector('[data-t="vol"]').classList.toggle('dim',Sound.isMuted())} Sound.onChange(syncVolume);syncVolume();
 bar.querySelector('[data-t="vol"]').onclick=()=>{Sound.play('click');volume.hidden=!volume.hidden;syncVolume()};
-slider.oninput=()=>{Sound.setMuted(false);Sound.setVolume(Number(slider.value)/100)};
+slider.oninput=()=>{const value=Number(slider.value)/100;Sound.setMuted(false);Sound.setVolume(value)};
 const todMenu=document.getElementById('fast-tod'), todButton=bar.querySelector('[data-t="tod"]');
 todMenu.querySelector(`[value="${timeOfDay}"]`).checked=true;
 todButton.onclick=()=>{Sound.play('click');todMenu.hidden=!todMenu.hidden};
@@ -94,8 +94,30 @@ todMenu.onchange=e=>{
 };
 
 function activate(win){ if(active&&active!==win) active.el.classList.add('inactive');active=win;win.el.classList.remove('inactive');win.el.style.zIndex=String(++z);for(const w of windows.values())w.task?.classList.toggle('active',w===win&&w.visible); }
-function close(win){Sound.play('close');if(win.id==='music'){win.visible=false;win.el.hidden=true;win.task?.classList.remove('active');return}win.instance?.unmount?.();win.el.remove();win.task?.remove();windows.delete(win.id);if(active===win)active=null;}
-function makeTask(win){const b=document.createElement('button');b.type='button';b.className='task';b.setAttribute('role','listitem');const ico=document.createElement('span');ico.className='ticon16';ico.append(iconCanvas(win.def.icon||win.id,2,{shadow:true}));const title=document.createElement('span');title.className='tt';title.textContent=win.def.title||win.id;b.append(ico,title);b.onclick=()=>{if(!win.visible){Sound.play('restore');win.visible=true;win.el.hidden=false;activate(win)}else if(active===win){Sound.play('minimize');win.visible=false;win.el.hidden=true;b.classList.remove('active')}else{Sound.play('click');activate(win)}};tasks.append(b);win.task=b;}
+function modernMotion(win, closing, done) {
+  win.motion?.cancel();
+  if(getVersion()==='xp'||matchMedia('(prefers-reduced-motion: reduce)').matches){done?.();return;}
+  const rect=win.el.getBoundingClientRect(),task=win.task?.getBoundingClientRect();
+  const x=task?task.left+task.width/2-rect.left-rect.width/2:0;
+  const y=task?task.top-rect.top:25;
+  const frames=closing?[{opacity:1,transform:'none'},{opacity:0,transform:'translate('+x+'px,'+y+'px) scale(.15)'}]:[{opacity:0,transform:'translateY(14px) scale(.95)'},{opacity:1,transform:'none'}];
+  const animation=win.el.animate(frames,{duration:closing?170:200,easing:'cubic-bezier(.2,.8,.2,1)'});
+  win.motion=animation;
+  animation.finished.then(()=>{if(win.motion===animation){win.motion=null;done?.();}}).catch(()=>{});
+}
+function minimize(win){
+  Sound.play('minimize');win.visible=false;win.task?.classList.remove('active');
+  modernMotion(win,true,()=>{win.el.hidden=true;});
+}
+function restore(win){
+  win.motion?.cancel();win.visible=true;win.el.hidden=false;activate(win);modernMotion(win,false);
+}
+function close(win){
+  Sound.play('close');
+  if(win.id==='music'){win.visible=false;win.task?.classList.remove('active');modernMotion(win,true,()=>{win.el.hidden=true;});return;}
+  modernMotion(win,true,()=>{win.instance?.unmount?.();win.el.remove();win.task?.remove();windows.delete(win.id);if(active===win)active=null;});
+}
+function makeTask(win){const b=document.createElement('button');b.type='button';b.className='task';b.dataset.app=win.id;b.setAttribute('role','listitem');const ico=document.createElement('span');ico.className='ticon16';ico.append(iconCanvas(win.def.icon||win.id,2,{shadow:true}));const title=document.createElement('span');title.className='tt';title.textContent=win.def.title||win.id;b.append(ico,title);b.onclick=()=>{if(!win.visible){Sound.play('restore');restore(win)}else if(active===win){minimize(win)}else{Sound.play('click');activate(win)}};tasks.append(b);win.task=b;}
 function drag(win, tb) {
   tb.addEventListener('pointerdown', e => {
     if (e.button !== 0 || e.target.closest('.caps') || mobile) return;
@@ -129,13 +151,13 @@ function welcomeDef(){return {id:'welcome',title:'Welcome to Kartik XP',icon:'ab
 function gamesDef(){return {id:'games',title:'Games',icon:'games',size:[470,350],mount(root,ctx){root.classList.add('kz-explorer');const ids=['mines','solitaire','pinball','snake','reversi','typer','inbox'];const names=['Mines','Solitaire','Pinball','Snake','Reversi','Type Racer','Inbox'];const view=document.createElement('div');view.className='kz-ex-view';ids.forEach((id,i)=>{const b=document.createElement('button');b.className='kz-ex-item';b.append(iconImg(id,40),document.createTextNode(names[i]));b.onclick=()=>ctx.openApp(id);view.append(b)});root.append(view);return {}}}}
 async function open(id,args=null){
   if(id==='bin')id='recycle';
-  const old=windows.get(id);if(old){Sound.play('restore');old.visible=true;old.el.hidden=false;activate(old);return old}
+  const old=windows.get(id);if(old){Sound.play('restore');restore(old);return old}
   let def;
   try { def=id==='welcome'?welcomeDef():id==='games'?gamesDef():(await import(`./apps/${id}.js`)).default; if(!def||typeof def.mount!=='function')throw Error('Program unavailable'); if(id!=='welcome'&&id!=='games'&&def.css!==false)loadCSS(id); }
   catch(e){console.error(e);return null}
   if(id!=='welcome')Sound.play('open');
   const win={id,def,args,visible:true,instance:null,task:null};
-  const el=document.createElement('div');el.className='fast-window kz-win'+(def.dialog?' dialog':'');el.setAttribute('role','dialog');el.setAttribute('aria-label',def.title||id);
+  const el=document.createElement('div');el.className='fast-window kz-win'+(def.dialog?' dialog':'');el.dataset.app=id;el.setAttribute('role','dialog');el.setAttribute('aria-label',def.title||id);
   const [cw,ch]=def.size==='auto'?[460,160]:Array.isArray(def.size)?def.size:[480,360];
   const w=Math.min(cw+8,innerWidth-16),h=Math.min(ch+38,innerHeight-54),off=(cascade++%6)*23;
   Object.assign(el.style,{width:w+'px',height:h+'px',left:Math.max(4,Math.round((innerWidth-w)/2-30+off))+'px',top:Math.max(4,Math.round((innerHeight-40-h)/2-25+off))+'px'});
@@ -145,11 +167,11 @@ async function open(id,args=null){
   win.el=el;win.root=el.querySelector('.app-root');win.max=false;layer.append(el);windows.set(id,win);makeTask(win);activate(win);drag(win,el.querySelector('.titlebar'));
   el.addEventListener('pointerdown',()=>activate(win));
   el.querySelector('.cap.close').onclick=()=>close(win);
-  el.querySelector('.cap.min').onclick=()=>{Sound.play('minimize');win.visible=false;el.hidden=true;win.task?.classList.remove('active')};
-  function maximize(){if(!win.max){win.prev={left:el.style.left,top:el.style.top,width:el.style.width,height:el.style.height};Object.assign(el.style,{left:'4px',top:'4px',width:'calc(100vw - 8px)',height:'calc(100vh - 48px)'});win.max=true}else{Object.assign(el.style,win.prev);win.max=false}win.instance?.onResize?.(el.clientWidth-8,el.clientHeight-38)}
+  el.querySelector('.cap.min').onclick=()=>minimize(win);
+  function maximize(){if(!win.max){win.prev={left:el.style.left,top:el.style.top,width:el.style.width,height:el.style.height};Object.assign(el.style,{left:'4px',top:'4px',width:'calc(100vw - 8px)',height:'calc(100vh - 48px)'});win.max=true}else{Object.assign(el.style,win.prev);win.max=false}el.classList.toggle('max',win.max);win.instance?.onResize?.(el.clientWidth-8,el.clientHeight-38)}
   el.querySelector('.cap.max').onclick=maximize;el.querySelector('.titlebar').ondblclick=e=>{if(!e.target.closest('.caps'))maximize()};
   const ctx={args,openApp:(app,a)=>open(app,a),setTitle:t=>{title.textContent=t;win.task.querySelector('.tt').textContent=t},close:()=>close(win),toggleMaximize:maximize,isMaximized:()=>win.max,setStatus:s=>{if(!win.status){win.status=document.createElement('div');win.status.className='xp-statusbar kz-status';win.status.innerHTML='<span class="xp-status-cell"></span>';el.querySelector('.kz-face').append(win.status)}win.status.firstChild.textContent=s},site:getSite(),icon:(key,px=16)=>iconImg(key,px),sound:name=>Sound.play(name),isMobile:mobile,shield:()=>{},resize:(ww,hh)=>{if(!win.max&&!mobile){el.style.width=Math.min(innerWidth-16,ww+8)+'px';el.style.height=Math.min(innerHeight-54,hh+38)+'px'}}};
-  try{win.instance=await def.mount(win.root,ctx)||{};win.instance?.onResize?.(el.clientWidth-8,el.clientHeight-38)}catch(e){console.error(e);win.root.textContent='This program could not open.'}
+  try{win.instance=await def.mount(win.root,ctx)||{};el.classList.toggle('max',win.max);win.instance?.onResize?.(el.clientWidth-8,el.clientHeight-38)}catch(e){console.error(e);win.root.textContent='This program could not open.'}
   return win;
 }
 addEventListener('message', e => {

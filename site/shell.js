@@ -303,6 +303,7 @@ export function createShell(stage, wm) {
   wm.on('open', (win) => {
     if (win.id === 'error') return; // XP shows message boxes without their own button: keep the bar tidy
     const b = h('button', 'task');
+    b.dataset.app = win.def.icon || win.id;
     b.type = 'button'; b.setAttribute('role', 'listitem');
     const ic = h('span', 'ticon16'); ic.appendChild(iconCanvas(win.def.icon || win.id, 2, { shadow: true }));
     b.append(ic, h('span', 'tt', win.title));
