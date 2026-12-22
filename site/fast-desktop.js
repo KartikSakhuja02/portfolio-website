@@ -25,25 +25,29 @@ const placements = mobile ? [
   ['music','Soothing Music',48,43,105,150], ['resume','My Resume',235,53,107,151],
   ['games','Games',51,232,101,140], ['contact','Contact Me',239,227,110,135],
   ['projects','My Projects',18,409,125,160], ['about','About Me',225,455,114,140],
+  ['leetcode','LeetCode',216,656,115,126],
   ['recycle','Recycle Bin',44,603,126,135]
 ] : room ? [
   ['music','Soothing Music',255,76,124,128], ['resume','My Resume',820,0,137,177],
   ['games','Games',1060,0,151,161], ['contact','Contact Me',1103,173,148,120],
   ['projects','My Projects',172,278,148,152], ['about','About Me',957,405,155,159],
+  ['leetcode','LeetCode',596,420,130,136],
   ['recycle','Recycle Bin',85,423,215,157]
 ] : [
   ['music','Soothing Music',348,166,156,166], ['resume','My Resume',1211,62,172,234],
   ['games','Games',1588,80,139,197], ['contact','Contact Me',1638,338,155,142],
   ['projects','My Projects',205,493,166,220], ['about','About Me',1406,675,154,235],
+  ['leetcode','LeetCode',756,750,154,182],
   ['recycle','Recycle Bin',219,688,190,275]
 ];
 const iconNav = document.getElementById('fast-icons');
 const labels = new Map();
 for (const [id,label,x,y,w,h] of placements) {
-  const b=document.createElement('button'); b.className='fast-icon'+(id==='resume'?' selected':''); b.type='button';
+  const b=document.createElement('button'); b.className='fast-icon'+(id==='resume'?' selected':'')+(id==='leetcode'?' fast-icon-new':''); b.type='button';
   b.setAttribute('aria-label',label); b.title=label;
   Object.assign(b.style,{left:`${x/design.w*100}%`,top:`${y/design.h*100}%`,width:`${w/design.w*100}%`,height:`${h/design.h*100}%`});
   b.innerHTML=`<span class="fast-label"></span>`; b.querySelector('span').textContent=label;
+  if(id==='leetcode') b.prepend(iconImg('leetcode', mobile?68:96));
   b.addEventListener('click',()=>{ Sound.play('click'); open(id); });
   b.addEventListener('dblclick',()=>{ Sound.play('open'); open(id); });
   iconNav.append(b); labels.set(id,b);
@@ -57,7 +61,7 @@ for(const [slot,icon] of [['tod',timeOfDay==='night'?'moon':timeOfDay==='sunset'
 bar.querySelector('[data-t="vol"]').append(iconCanvas('speaker',2,{shadow:false}));
 const tasks=bar.querySelector('.tasks'), start=bar.querySelector('#start'), menu=document.getElementById('fast-start-menu');
 const names={welcome:'Welcome to Kartik XP',games:'Games',recycle:'Recycle Bin'};
-const startIds=['resume','projects','about','contact','music','games','notepad','paint','recycle'];
+const startIds=['resume','projects','leetcode','about','contact','music','games','notepad','paint','recycle'];
 for(const id of startIds){const b=document.createElement('button');b.type='button';b.className='fast-start-item';b.append(iconImg(id,26),document.createTextNode(names[id]||labels.get(id)?.title||id));b.onclick=()=>{Sound.play('click');menu.hidden=true;open(id)};menu.querySelector('.fast-start-items').append(b)}
 start.onclick=()=>{Sound.play('click');menu.hidden=!menu.hidden;start.setAttribute('aria-expanded',String(!menu.hidden))};
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#fast-start-menu,#start')) menu.hidden=true;if(!e.target.closest('#fast-volume,.tray [data-t="vol"]')) document.getElementById('fast-volume').hidden=true;if(!e.target.closest('#fast-tod,.tray [data-t="tod"]'))document.getElementById('fast-tod').hidden=true});

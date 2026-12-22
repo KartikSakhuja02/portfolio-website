@@ -1,0 +1,122 @@
+{
+  "username": "kart11k",
+  "profileUrl": "https://leetcode.com/u/kart11k/",
+  "name": "Kartik Sakhuja",
+  "avatar": "https://assets.leetcode.com/users/default_avatar.jpg",
+  "ranking": 4934723,
+  "solved": {
+    "total": 19,
+    "easy": 15,
+    "medium": 4,
+    "hard": 0
+  },
+  "acceptedSubmissions": 34,
+  "streak": 5,
+  "activeDays": 10,
+  "activity": [
+    {
+      "day": "2026-11-04",
+      "count": 3
+    },
+    {
+      "day": "2026-11-09",
+      "count": 2
+    },
+    {
+      "day": "2026-11-10",
+      "count": 2
+    },
+    {
+      "day": "2026-11-11",
+      "count": 10
+    },
+    {
+      "day": "2026-11-12",
+      "count": 7
+    },
+    {
+      "day": "2026-11-13",
+      "count": 5
+    },
+    {
+      "day": "2026-11-19",
+      "count": 3
+    },
+    {
+      "day": "2026-11-20",
+      "count": 1
+    },
+    {
+      "day": "2026-12-20",
+      "count": 5
+    },
+    {
+      "day": "2026-12-21",
+      "count": 2
+    }
+  ],
+  "recent": [
+    {
+      "title": "Sort Colors",
+      "slug": "sort-colors",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "3Sum",
+      "slug": "3sum",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Two Sum II - Input Array Is Sorted",
+      "slug": "two-sum-ii-input-array-is-sorted",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Valid Anagram",
+      "slug": "valid-anagram",
+      "date": "2026-11-20"
+    },
+    {
+      "title": "Contains Duplicate",
+      "slug": "contains-duplicate",
+      "date": "2026-11-19"
+    },
+    {
+      "title": "Two Sum",
+      "slug": "two-sum",
+      "date": "2026-11-19"
+    },
+    {
+      "title": "Valid Palindrome",
+      "slug": "valid-palindrome",
+      "date": "2026-11-13"
+    },
+    {
+      "title": "Palindrome Number",
+      "slug": "palindrome-number",
+      "date": "2026-11-13"
+    },
+    {
+      "title": "Fibonacci Number",
+      "slug": "fibonacci-number",
+      "date": "2026-11-13"
+    },
+    {
+      "title": "Two Sum",
+      "slug": "two-sum",
+      "date": "2026-11-13"
+    },
+    {
+      "title": "Count Primes",
+      "slug": "count-primes",
+      "date": "2026-11-12"
+    },
+    {
+      "title": "Add Digits",
+      "slug": "add-digits",
+      "date": "2026-11-12"
+    }
+  ],
+  "updatedAt": "2026-12-22T05:11:55.143Z",
+  "source": "snapshot"
+}

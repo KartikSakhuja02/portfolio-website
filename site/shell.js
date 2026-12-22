@@ -462,6 +462,7 @@ export function createShell(stage, wm) {
     };
     item(left, 'projects', 'My Projects', 'AI, full-stack apps and analytics', true);
     item(left, 'resume', 'My Resume', 'Experience, skills, education', true);
+    item(left, 'leetcode', 'LeetCode', 'Solved problems and activity', true);
     item(left, 'contact', 'Contact Me', 'Send me a message', true);
     item(left, 'music', 'Soothing Music', 'Music for a quiet moment', true);
     item(right, 'about', 'About Me');

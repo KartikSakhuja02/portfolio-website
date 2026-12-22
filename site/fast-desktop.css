@@ -8,6 +8,9 @@ html.kz-fast, html.kz-fast body { background: #2265bd; }
 #fast-icons { position: fixed; inset: 0; z-index: 1; }
 .fast-icon { position: absolute; padding: 0; border: 0; background: transparent; cursor: pointer; }
 .fast-icon:focus-visible { outline: 2px dotted #fff; outline-offset: 2px; }
+.fast-icon-new { display: flex; align-items: flex-start; justify-content: center; }
+.fast-icon-new > img { margin-top: 6%; width: min(72%, 96px) !important; height: auto !important; object-fit: contain; filter: drop-shadow(0 8px 7px #0b263488); animation: fast-leetcode-bob 3.8s ease-in-out infinite; }
+@keyframes fast-leetcode-bob { 50% { transform: translateY(-6px) rotate(-3deg); } }
 .fast-icon::after { content: ''; position: absolute; inset: 4px 6px 22px; border-radius: 40%; box-shadow: 0 0 24px 10px #d9ecff55; opacity: 0; transition: opacity .2s; pointer-events: none; }
 .fast-icon:hover::after, .fast-icon:focus-visible::after { opacity: 1; }
 .fast-icon:hover .fast-label, .fast-icon:focus-visible .fast-label { background: rgba(47,98,201,.48); }
@@ -33,7 +36,7 @@ html.kz-fast, html.kz-fast body { background: #2265bd; }
 #fast-tod strong, #fast-tod label { display: block; margin-bottom: 5px; }
 #fast-tod input { accent-color: #245edc; }
 .fast-clock { white-space: nowrap; }
-@media (prefers-reduced-motion: reduce) { .fast-window { animation: none; } .fast-icon::after, .fast-label { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .fast-window, .fast-icon-new > img { animation: none; } .fast-icon::after, .fast-label { transition: none; } }
 @media (max-width: 700px) {
   .fast-label { font-size: 13px; }
   .fast-window:not(.dialog) { left: 4px !important; top: 4px !important; width: calc(100vw - 8px) !important; height: calc(100vh - 48px) !important; }

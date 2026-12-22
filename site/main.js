@@ -211,6 +211,7 @@ const ICONS_HERO = [
   { key: 'games', label: 'Games', at: [1330, 172], L: D + 720, px: 138, rot: [0.42, -0.62, 0.02] },
   { key: 'contact', label: 'Contact Me', at: [1392, 384], L: D + 380, px: 138, rot: [0.12, -0.45, 0.10] },
   { key: 'projects', label: 'My Projects', at: [292, 540], clear: 150, px: 216, rot: [0.12, -0.40, -0.04] },
+  { key: 'leetcode', label: 'LeetCode', at: [820, 790], clear: 100, px: 144, rot: [0.10, -0.34, 0.04] },
   { key: 'about', label: 'About Me', at: [1306, 708], clear: 34, px: 164, rot: [0.10, -0.62, 0.0] },
   { key: 'bin', label: 'Recycle Bin', at: [190, 914], ground: true, px: 170, rot: [0.03, -0.30, 0.0] },
 ];
@@ -222,9 +223,10 @@ const ICONS_GRID = [
   { key: 'contact', label: 'Contact Me', at: [292, 326], L: D + 420, px: 86, rot: [0.12, -0.45, 0.10] },
   { key: 'projects', label: 'My Projects', at: [98, 516], clear: 120, px: 116, rot: [0.12, -0.40, -0.04] },
   { key: 'about', label: 'About Me', at: [292, 540], clear: 40, px: 94, rot: [0.10, -0.62, 0.0] },
+  { key: 'leetcode', label: 'LeetCode', at: [292, 746], clear: 60, px: 88, rot: [0.10, -0.34, 0.04] },
   { key: 'bin', label: 'Recycle Bin', at: [96, 772], ground: true, px: 102, rot: [0.03, -0.30, 0.0] },
 ];
-const ICON_APP = { music: 'music', resume: 'resume', games: 'games', contact: 'contact', projects: 'projects', about: 'about', bin: 'recycle' };
+const ICON_APP = { music: 'music', resume: 'resume', games: 'games', contact: 'contact', projects: 'projects', leetcode: 'leetcode', about: 'about', bin: 'recycle' };
 const ICONS = (GRID ? ICONS_GRID.map((ic) => {
   const gx = VW / 390, gy = VH / 844, gs = Math.min(1.6, Math.max(0.8, Math.min(gx, gy)));
   return { ...ic, at: [ic.at[0] * gx, ic.at[1] * gy], px: ic.px * gs };
