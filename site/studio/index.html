@@ -9,7 +9,7 @@
       const gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true, powerPreference: 'high-performance' });
       const ext = gl?.getExtension('WEBGL_debug_renderer_info');
       const name = gl && String(ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
-      if (!gl || /swiftshader|llvmpipe|softpipe|software rasterizer/i.test(name)) document.documentElement.classList.add('software-renderer');
+      if (!gl || /swiftshader|llvmpipe|softpipe|software rasterizer|microsoft basic render driver|\bwarp\b/i.test(name)) document.documentElement.classList.add('software-renderer');
       gl?.getExtension('WEBGL_lose_context')?.loseContext();
     } catch { document.documentElement.classList.add('software-renderer'); }
   </script>

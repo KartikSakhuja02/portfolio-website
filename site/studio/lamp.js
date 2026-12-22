@@ -10,6 +10,8 @@ const MIN = .12, MAX = 1, HOLD_MS = 450;
 export function installLamp({ discover, onChange }) {
   const root = document.documentElement, body = document.body;
   const readout = document.getElementById('lamp-readout');
+  const photo = document.querySelector('.room-photo');
+  const lightSources = ['lamp-pool', 'lamp-emitter', 'screen'].map(id => document.getElementById(id));
   const colour = document.getElementById('lamp-colour');
   const level = document.getElementById('lamp-level');
   const switches = [];
@@ -30,9 +32,11 @@ export function installLamp({ discover, onChange }) {
     body.dataset.lampMode = String(mode);
     body.classList.toggle('dimmed', !on);
     root.style.setProperty('--lamp-rgb', MODES[mode].rgb);
-    root.style.setProperty('--lamp-level', on ? brightness : 0);
-    root.style.setProperty('--photo-light', on ? .66 + brightness * .38 : .58);
-    root.style.setProperty('--lamp-meter', `${on ? pct : 0}%`);
+    // Keep continuous brightness changes local to the elements that use them.
+    for (const source of lightSources) source.style.setProperty('--lamp-level', on ? brightness : 0);
+    photo.style.setProperty('--photo-light', on ? .66 + brightness * .38 : .58);
+    readout.style.setProperty('--lamp-meter', `${on ? pct : 0}%`);
+    if (press?.held && level.textContent === `${pct}%` && colour.textContent === MODES[mode].name) return;
     colour.textContent = MODES[mode].name;
     level.textContent = on ? `${pct}%` : 'OFF';
     for (const button of switches) {

@@ -53,10 +53,12 @@ export function installObjects({ enter, toast, focusObject, resetObjectFocus, is
   function hideTooltip() { tooltip.hidden = true; tooltipTarget = null; }
   function showTooltip(button, event = null) {
     if (isInside() || event?.pointerType === 'touch') return;
-    tooltipTarget = button;
-    tooltip.textContent = button.dataset.hint;
-    tooltip.hidden = false;
-    const r = button.getBoundingClientRect(), width = tooltip.offsetWidth;
+    if (tooltipTarget !== button) {
+      tooltipTarget = button;
+      tooltip.textContent = button.dataset.hint;
+      tooltip.hidden = false;
+    }
+    const r = event ? null : button.getBoundingClientRect(), width = tooltip.offsetWidth;
     const x = event ? event.clientX + 14 : r.left + r.width / 2 - width / 2;
     const y = event ? event.clientY - 43 : r.top - 44;
     tooltip.style.left = Math.max(10, Math.min(innerWidth - width - 10, x)) + 'px';
@@ -150,12 +152,16 @@ export function installObjects({ enter, toast, focusObject, resetObjectFocus, is
     document.getElementById('fairy-glows').append(bulb);
   }
   function updateVisibility() {
-    for (const b of hotspots) {
-      b.disabled = isInside();
+    const inside = isInside();
+    const visible = hotspots.map(b => {
+      if (inside || b.id === 'lamp-head') return false;
       const r = b.getBoundingClientRect();
-      const visible = r.left + r.width / 2 >= 0 && r.left + r.width / 2 <= innerWidth && r.top + r.height / 2 >= 0 && r.top + r.height / 2 <= innerHeight;
-      b.tabIndex = b.id === 'lamp-head' || !visible || isInside() ? -1 : 0;
-    }
+      return r.left + r.width / 2 >= 0 && r.left + r.width / 2 <= innerWidth && r.top + r.height / 2 >= 0 && r.top + r.height / 2 <= innerHeight;
+    });
+    hotspots.forEach((b, i) => {
+      b.disabled = inside;
+      b.tabIndex = visible[i] ? 0 : -1;
+    });
     if (tooltipTarget && !isInside()) showTooltip(tooltipTarget);
   }
   paintDiscovery(); updateVisibility();

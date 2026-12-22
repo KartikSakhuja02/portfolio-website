@@ -3,6 +3,7 @@
 import { iconImg, iconCanvas } from './lib/icons.js';
 import { getSite } from './lib/site.js';
 import * as Sound from './lib/sound.js';
+import './lib/boot.js';
 
 const q = new URLSearchParams(location.search);
 const mobile = innerWidth < 768 || innerWidth / innerHeight < .8;
@@ -11,15 +12,18 @@ const design = mobile ? {w:390,h:844,img:'mobile'} : room ? {w:1280,h:694,img:'r
 let timeOfDay = 'day';
 try { const saved = localStorage.getItem('kz.tod'); if (['day','sunset','night'].includes(saved)) timeOfDay = saved; } catch {}
 const suffix = timeOfDay === 'day' ? '' : `-${timeOfDay}`;
-document.documentElement.className = 'kz-fast kz-fast-booting' + (mobile ? ' kz-mobile' : '');
+document.documentElement.className = 'kz-fast' + (mobile ? ' kz-mobile' : '');
 document.documentElement.dataset.tod = timeOfDay;
 document.title = 'Kartik XP · Portfolio';
 const style = document.createElement('link'); style.rel='stylesheet'; style.href='/fast-desktop.css'; document.head.append(style);
 document.body.insertAdjacentHTML('afterbegin', `<video id="fast-world" poster="/media/world-${design.img}${suffix}.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="/media/world-${design.img}${suffix}.webm" type="video/webm"></video><nav id="fast-icons" aria-label="Desktop icons"></nav><div id="fast-windows"></div><div id="fast-start-menu" hidden><div class="fast-start-head">Kartik Sakhuja</div><div class="fast-start-items"></div></div><div id="fast-volume" hidden><label for="fast-volume-slider">Volume</label><input id="fast-volume-slider" type="range" min="0" max="100"></div><div id="fast-tod" hidden role="group" aria-label="Time of day"><strong>Time of day</strong><label><input type="radio" name="fast-tod" value="day"> Day</label><label><input type="radio" name="fast-tod" value="sunset"> Sunset</label><label><input type="radio" name="fast-tod" value="night"> Night</label></div>`);
 const worldVideo = document.getElementById('fast-world');
-worldVideo.play().catch(() => {});
-await import('./lib/boot.js');
-setTimeout(() => document.documentElement.classList.remove('kz-fast-booting'), 850);
+const standby = window.frameElement?.hasAttribute('data-standby');
+if (standby) {
+  document.body.hidden = true;
+  worldVideo.autoplay = false;
+  worldVideo.pause();
+}
 
 const placements = mobile ? [
   ['music','Soothing Music',48,43,105,150], ['resume','My Resume',235,53,107,151],
@@ -88,7 +92,33 @@ todMenu.onchange=e=>{
 function activate(win){ if(active&&active!==win) active.el.classList.add('inactive');active=win;win.el.classList.remove('inactive');win.el.style.zIndex=String(++z);for(const w of windows.values())w.task?.classList.toggle('active',w===win&&w.visible); }
 function close(win){Sound.play('close');if(win.id==='music'){win.visible=false;win.el.hidden=true;win.task?.classList.remove('active');return}win.instance?.unmount?.();win.el.remove();win.task?.remove();windows.delete(win.id);if(active===win)active=null;}
 function makeTask(win){const b=document.createElement('button');b.type='button';b.className='task';b.setAttribute('role','listitem');const ico=document.createElement('span');ico.className='ticon16';ico.append(iconCanvas(win.def.icon||win.id,2,{shadow:true}));const title=document.createElement('span');title.className='tt';title.textContent=win.def.title||win.id;b.append(ico,title);b.onclick=()=>{if(!win.visible){Sound.play('restore');win.visible=true;win.el.hidden=false;activate(win)}else if(active===win){Sound.play('minimize');win.visible=false;win.el.hidden=true;b.classList.remove('active')}else{Sound.play('click');activate(win)}};tasks.append(b);win.task=b;}
-function drag(win,tb){tb.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('.caps')||mobile)return;activate(win);const rect=win.el.getBoundingClientRect(),dx=e.clientX-rect.left,dy=e.clientY-rect.top;tb.setPointerCapture(e.pointerId);win.el.classList.add('dragging');const move=ev=>{win.el.style.left=Math.max(0,Math.min(innerWidth-80,ev.clientX-dx))+'px';win.el.style.top=Math.max(0,Math.min(innerHeight-75,ev.clientY-dy))+'px'};const up=()=>{tb.removeEventListener('pointermove',move);win.el.classList.remove('dragging')};tb.addEventListener('pointermove',move);tb.addEventListener('pointerup',up,{once:true});tb.addEventListener('pointercancel',up,{once:true})})}
+function drag(win, tb) {
+  tb.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || e.target.closest('.caps') || mobile) return;
+    activate(win);
+    const el = win.el, rect = el.getBoundingClientRect();
+    const dx = e.clientX - rect.left, dy = e.clientY - rect.top;
+    const left = el.offsetLeft, top = el.offsetTop;
+    let x = left, y = top;
+    tb.setPointerCapture(e.pointerId);
+    el.classList.add('dragging');
+    const move = ev => {
+      if (ev.pointerId !== e.pointerId) return;
+      x = Math.max(0, Math.min(innerWidth - 80, ev.clientX - dx));
+      y = Math.max(0, Math.min(innerHeight - 75, ev.clientY - dy));
+      // Translate the window during the drag, laying out its contents only on drop.
+      el.style.translate = `${x - left}px ${y - top}px`;
+    };
+    tb.addEventListener('pointermove', move);
+    tb.addEventListener('lostpointercapture', () => {
+      tb.removeEventListener('pointermove', move);
+      el.style.translate = '';
+      el.style.left = x + 'px';
+      el.style.top = y + 'px';
+      el.classList.remove('dragging');
+    }, { once: true });
+  });
+}
 const loadedCSS=new Set();
 function loadCSS(id){if(loadedCSS.has(id))return;loadedCSS.add(id);const l=document.createElement('link');l.rel='stylesheet';l.href=`/apps/${id}.css`;document.head.append(l)}
 function welcomeDef(){return {id:'welcome',title:'Welcome to Kartik XP',icon:'about',size:[460,193],dialog:true,mount(root,ctx){root.innerHTML='<div class="body"><div class="msg"><span class="bigicon"></span><div class="msgtext"><p class="lead">Hi, I’m Kartik — I build AI, full-stack &amp; cloud projects.<br>Want to see my résumé?</p><p class="role"><b>Kartik Sakhuja</b> ("Kartik")<br>AI &amp; Computer Vision · Full-Stack Development · Cloud &amp; Data</p></div></div><div class="row"><label class="chk" role="checkbox" tabindex="0"><span class="box"></span>Show this at startup</label><div class="btns"><button class="xpbtn default">Open résumé</button><button class="xpbtn">Show me projects</button></div></div></div>';root.querySelector('.bigicon').append(iconCanvas('resume',3,{shadow:true,bevel:true}));const chk=root.querySelector('.chk');function sync(){chk.classList.toggle('off',localStorage.getItem('kz.welcome')==='0')}sync();chk.onclick=()=>{localStorage.setItem('kz.welcome',localStorage.getItem('kz.welcome')==='0'?'1':'0');sync()};const bs=root.querySelectorAll('.xpbtn');bs[0].onclick=()=>ctx.openApp('resume');bs[1].onclick=()=>ctx.openApp('projects');return {}}}}
@@ -118,9 +148,29 @@ async function open(id,args=null){
   try{win.instance=await def.mount(win.root,ctx)||{};win.instance?.onResize?.(el.clientWidth-8,el.clientHeight-38)}catch(e){console.error(e);win.root.textContent='This program could not open.'}
   return win;
 }
-addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent||!e.data)return;if(e.data.kz==='open')open(e.data.id,e.data.args);if(e.data.kz==='render-active'){if(e.data.active)worldVideo.play().catch(()=>{});else worldVideo.pause()}if(e.data.kz==='music-control'){if(e.data.command==='mute')Sound.setMuted(!Sound.isMuted());else window.dispatchEvent(new CustomEvent('kz-music-command',{detail:e.data.command}))}});
+addEventListener('message', e => {
+  if (e.origin !== location.origin || e.source !== parent || !e.data) return;
+  if (e.data.kz === 'open') open(e.data.id, e.data.args);
+  if (e.data.kz === 'render-active') {
+    if (e.data.active) worldVideo.play().catch(() => {});
+    else worldVideo.pause();
+  }
+  if (e.data.kz === 'music-control') {
+    if (e.data.command === 'mute') Sound.setMuted(!Sound.isMuted());
+    else window.dispatchEvent(new CustomEvent('kz-music-command', { detail: e.data.command }));
+  }
+});
 addEventListener('kz-poweroff',()=>{worldVideo.pause();for(const w of windows.values()){w.instance?.unmount?.()}windows.clear()});
 addEventListener('keydown',e=>{if(e.key==='Escape'){menu.hidden=true;volume.hidden=true;todMenu.hidden=true}});
+// Build the icon canvases and Start menu during standby. Begin the visible
+// sequence only when the visitor actually opens the laptop.
+if (standby) {
+  await new Promise(resolve => addEventListener('kz-start', resolve, { once: true }));
+  document.body.hidden = false;
+}
+document.documentElement.classList.add('kz-fast-booting');
+worldVideo.play().catch(() => {});
+setTimeout(() => document.documentElement.classList.remove('kz-fast-booting'), 850);
 const initial=q.get('open');if(initial)open(initial);else if(localStorage.getItem('kz.welcome')!=='0')open('welcome');
 window.__kzReady=true;
 if(parent!==window)parent.postMessage({kz:'ready'},location.origin);

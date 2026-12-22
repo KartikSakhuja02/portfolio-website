@@ -18,7 +18,7 @@ html.kz-fast, html.kz-fast body { background: #2265bd; }
 .fast-label { position: absolute; left: 50%; transform: translateX(-50%); bottom: 0; font: 16px/1.2 Tahoma,Verdana,sans-serif; white-space: nowrap; color: white; padding: 1px 5px 2px; text-shadow: 1px 1px 0 #000, 0 0 2px #000, 0 0 5px #000; transition: transform .2s; }
 .fast-icon:hover .fast-label, .fast-icon:focus-visible .fast-label { transform: translateX(-50%) translateY(-2px) scale(1.06); }
 #fast-windows { position: fixed; inset: 0 0 40px; z-index: 4; pointer-events: none; }
-.fast-window { position: absolute; pointer-events: auto; padding: 0; border: 0; border-radius: 8px 8px 1px 1px; box-shadow: 0 12px 36px rgba(0,15,70,.38); animation: fast-window-open .3s cubic-bezier(.2,.8,.2,1) both; }
+.fast-window { position: absolute; pointer-events: auto; padding: 0; border: 0; border-radius: 8px 8px 1px 1px; box-shadow: 0 12px 36px rgba(0,15,70,.38); animation: fast-window-open .3s cubic-bezier(.2,.8,.2,1) backwards; }
 @keyframes fast-window-open { from { opacity: 0; transform: perspective(850px) translateY(20px) rotateX(7deg) scale(.9); } to { opacity: 1; transform: perspective(850px) translateY(0) rotateX(0) scale(1); } }
 .fast-window .kz-face { width: 100%; height: 100%; }
 .fast-window[hidden] { display: none; }

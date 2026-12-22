@@ -96,3 +96,19 @@ dialog h1 { margin: 0; font-size: 32px; letter-spacing: -.04em; }
 @media (prefers-reduced-motion: reduce) { #camera, #screen iframe, #toast { transition: none; } }
 .software-renderer .backdrop { background: #1b100b; filter: none; }
 .software-renderer .glass-button { backdrop-filter: none; }
+/* A modal lives in the browser's top layer. Blur the scene underneath it once
+   instead of sampling the whole viewport again on every dialog repaint. */
+@supports selector(body:has(dialog:modal)) {
+  .software-renderer body:has(dialog:modal) { filter: blur(8px); }
+  .software-renderer dialog:modal::backdrop { backdrop-filter: none; }
+}
+.software-renderer #camera { will-change: auto; }
+.software-renderer body.inside :is(#lamp-pool, #lamp-emitter, #fairy-glows, #board-led) { visibility: hidden; }
+/* Keep multiply through the fade out, then release the blend layer. */
+.software-renderer body:not(.night) #window-night {
+  mix-blend-mode: normal;
+  transition: opacity 1.2s, mix-blend-mode 0s 1.2s allow-discrete;
+}
+@media (prefers-reduced-motion: reduce) {
+  .software-renderer body:not(.night) #window-night { transition: none; }
+}

@@ -156,13 +156,14 @@
 
   <script type="module">
     const q = new URLSearchParams(location.search);
-    let software = false;
-    if (!q.has('force3d') && !q.has('shot')) {
+    // The studio has already probed WebGL on this device.
+    let software = window.frameElement?.dataset.renderer === 'software';
+    if (!software && !q.has('force3d') && !q.has('shot')) {
       try {
         const gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true, powerPreference: 'high-performance' });
         const ext = gl?.getExtension('WEBGL_debug_renderer_info');
         const name = gl && String(ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
-        software = !gl || /swiftshader|llvmpipe|softpipe|software rasterizer/i.test(name);
+        software = !gl || /swiftshader|llvmpipe|softpipe|software rasterizer|microsoft basic render driver|\bwarp\b/i.test(name);
         gl?.getExtension('WEBGL_lose_context')?.loseContext();
       } catch { software = true; }
     }

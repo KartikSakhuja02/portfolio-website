@@ -44,7 +44,17 @@ body.night { --night-light: .84; }
 body.fairies-off { --fairy-ambient: .92; }
 .room-effect { position: absolute; pointer-events: none; z-index: 2; }
 body.inside .room-effect { opacity: 0 !important; }
-#lamp-pool { left: -180px; top: 330px; width: 1200px; height: 550px; mix-blend-mode: screen; background: radial-gradient(ellipse at 44% 70%, rgba(var(--lamp-rgb), calc(var(--lamp-level) * .3)), rgba(var(--lamp-rgb), calc(var(--lamp-level) * .07)) 48%, transparent 73%); }
+#lamp-pool, .software-renderer #screen::after {
+  left: -180px; top: 330px; width: 1200px; height: 550px; mix-blend-mode: screen;
+  background: radial-gradient(ellipse at 44% 70%, rgba(var(--lamp-rgb), calc(var(--lamp-level) * .3)), rgba(var(--lamp-rgb), calc(var(--lamp-level) * .07)) 48%, transparent 73%);
+}
+.room-lighting, .software-renderer #screen { isolation: isolate; }
+/* Keep the part of the lamp reflection that reaches the laptop glass. */
+.software-renderer body:not(.inside) #screen::after {
+  content: ''; position: absolute; pointer-events: none; z-index: 2;
+  left: 0; top: 86px; width: 472px; height: 223px;
+  background-size: 1200px 550px; background-position: -728px 0; background-repeat: no-repeat;
+}
 #lamp-emitter { left: 306px; top: 99px; width: 256px; height: 158px; overflow: visible; }
 #lamp-emitter ellipse { fill: none; stroke: rgb(var(--lamp-rgb)); stroke-width: 13; opacity: calc(.25 + var(--lamp-level) * .75); filter: drop-shadow(0 0 7px rgba(var(--lamp-rgb), .8)); transition: stroke .3s, opacity .2s; }
 .dimmed #lamp-emitter ellipse { stroke: #625b4f; opacity: .9; filter: none; }

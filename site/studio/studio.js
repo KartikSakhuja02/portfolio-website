@@ -14,7 +14,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let inside = false, frame = null, ready = false, pending = null;
 let powered = true;
 let startupSoundPending = false;
-let fallbackTimer = 0, toastTimer = 0, lastPointer = null;
+let fallbackTimer = 0, toastTimer = 0;
 let objects = null;
 let objectFocus = null, flight = 0;
 let depth = null, depthPromise = null;
@@ -22,6 +22,12 @@ let cameraFlight = null;
 const softwareRenderer = document.documentElement.classList.contains('software-renderer');
 let motionLayer = null;
 if (softwareRenderer) {
+  // Isolate the two blend modes from the moving desktop. Chrome can rasterize
+  // the photograph and lighting together, then reuse them through the zoom.
+  const lighting = document.createElement('div');
+  lighting.className = 'room-lighting';
+  lighting.append(camera.querySelector('.room-photo'), document.getElementById('lamp-pool'), document.getElementById('window-night'));
+  camera.prepend(lighting);
   motionLayer = document.createElement('div');
   motionLayer.id = 'room-motion-layer';
   for (const id of ['coffee-steam', 'board-led', 'constellation']) motionLayer.append(document.getElementById(id));
@@ -127,8 +133,12 @@ function layout(pointer = null) {
 layout();
 addEventListener('resize', () => { layout(); objects?.updateVisibility(); });
 camera.addEventListener('transitionend', event => { if (event.propertyName === 'transform') objects?.updateVisibility(); });
-addEventListener('pointermove', event => { lastPointer = { x: event.clientX, y: event.clientY }; if (!inside) layout(lastPointer); }, { passive: true });
-document.documentElement.addEventListener('pointerleave', () => { lastPointer = null; if (!inside) layout(); });
+if (!softwareRenderer && !reduced) {
+  addEventListener('pointermove', event => {
+    if (!inside && !objectFocus && !mobile()) layout({ x: event.clientX, y: event.clientY });
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => { if (!inside) layout(); });
+}
 
 function sendTarget() {
   if (!powered || !pending || !frame || !ready) return;
@@ -154,15 +164,28 @@ function markReady() {
   } catch { /* same-origin desktop only */ }
   sendTarget();
 }
-function ensureDesktop() {
-  if (!powered || frame) return;
+function ensureDesktop(preload = false) {
+  if (!powered) return;
+  if (frame) {
+    if (!preload && frame.hasAttribute('data-standby')) {
+      frame.removeAttribute('data-standby');
+      frame.contentWindow.dispatchEvent(new Event('kz-start'));
+      waitForDesktop();
+    }
+    return;
+  }
   frame = document.createElement('iframe');
+  if (softwareRenderer) frame.dataset.renderer = 'software';
+  if (preload) frame.dataset.standby = '';
   frame.src = '/?desktop=1&room=1';
   frame.title = "Kartik's interactive portfolio desktop";
   frame.allow = 'autoplay; encrypted-media; fullscreen; clipboard-write';
   frame.inert = !inside;
   frame.tabIndex = -1;
   screen.prepend(frame);
+  if (!preload) waitForDesktop();
+}
+function waitForDesktop() {
   // Same-origin ready messages are the primary handshake; slow machines keep their preview until usable.
   fallbackTimer = setTimeout(() => {
     try { if (frame.contentWindow.__kzReady) markReady(); } catch { /* wait for ready message */ }
@@ -176,7 +199,7 @@ function enter(target = null) {
   if (!powered) { toast('The laptop is off. Press its power button to start it.'); document.getElementById('laptop-power').focus({preventScroll:true}); return; }
   resetObjectFocus();
   if (target) pending = target;
-  if (softwareRenderer && !frame) startupSoundPending = true;
+  if (softwareRenderer && (!frame || frame.hasAttribute('data-standby'))) startupSoundPending = true;
   ensureDesktop();
   dialog.close();
   inside = true;
@@ -289,16 +312,12 @@ if (!softwareRenderer) {
   const warm = () => setTimeout(ensureDesktop, 1000);
   if (photo.complete) warm(); else photo.addEventListener('load', warm, { once: true });
 } else {
-  const warmVideo = () => setTimeout(() => {
-    let tod = 'day';
-    try { const saved = localStorage.getItem('kz.tod'); if (saved === 'sunset' || saved === 'night') tod = saved; } catch {}
-    const link = document.createElement('link');
-    link.rel = 'prefetch';
-    link.as = 'video';
-    link.href = `/media/world-room${tod === 'day' ? '' : '-' + tod}.webm`;
-    document.head.append(link);
-  }, 1200);
-  if (photo.complete) warmVideo(); else photo.addEventListener('load', warmVideo, { once: true });
+  // Load the actual frame once, keeping the preview, boot animation and sound
+  // tied to entry. Avoid fetching a second copy of the video via prefetch.
+  const warm = () => setTimeout(() => {
+    if (!document.hidden && !navigator.connection?.saveData) ensureDesktop(true);
+  }, 1700);
+  if (photo.complete) warm(); else photo.addEventListener('load', warm, { once: true });
 }
 import { installHiring } from './hiring.js';
 installHiring();
