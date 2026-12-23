@@ -40,7 +40,4 @@ Production requires `ADMIN_PASSWORD`, `SESSION_SECRET` and either `SITE_DATA_DIR
 Pushes to `main` deploy through the existing EC2 webhook and timer setup. The production entry point is `npm start` from `site/`.
 
 ## Credits
-
-The desktop engine, voxel artwork and games are adapted from [Kayzee XP by Kshitiz Mittal](https://github.com/lefotugrapher/kayzee-xp). Kartik's profile content, personal workspace, modern desktop themes and integrations are maintained in this repository.
-
 Windows imagery and audio have their own [media credits and sources](site/media/windows/CREDITS.md). Personal room artwork was generated using Kartik's laptop photo as a reference. The soundtrack uses Kartik's selected public Spotify playlist.
