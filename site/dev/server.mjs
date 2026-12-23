@@ -36,7 +36,8 @@ if (PROD) {
 
 // Same rewrites as vercel.json.
 const REWRITES = [
-  [/^\/hi\/[^/]+\/?$/, '/room/index.html'], // per-recruiter links: the room page reads the slug from the path
+  [/^\/hi\/[^/]+\/?$/, '/studio/index.html'], // the current studio reads the recruiter slug from the path
+  [/^\/room\/?$/, '/studio/index.html'], // compatibility for previously shared entrance links
 ];
 
 const MIME = {

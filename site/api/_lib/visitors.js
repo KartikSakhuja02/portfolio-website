@@ -20,6 +20,7 @@ const APP_IDS = new Set([
   'about', 'resume', 'projects', 'browser', 'media', 'contact', 'music', 'notepad', 'recycle', 'paint',
   'mines', 'solitaire', 'pinball', 'guestbook', 'games', 'welcome', 'display',
   'lightbox', 'fastlane', 'cv-download',
+  'github', 'leetcode', 'update', 'wallpaper',
 ]);
 const PROJECT_RE = /^project:[a-z0-9][a-z0-9-]{0,59}$/;
 export const isAppId = (v) => typeof v === 'string' && (APP_IDS.has(v) || PROJECT_RE.test(v));

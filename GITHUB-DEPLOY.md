@@ -12,7 +12,7 @@ git commit -m "Describe the change"
 git push origin main
 ```
 
-Once the push reaches GitHub, the signed webhook normally starts deployment within seconds. The backup timer catches missed deliveries within about a minute. Refresh `https://ksakhuja.in`; hard refresh with **Ctrl+Shift+R** if the browser still has cached assets. The `origin` remote is your new repository. The original template is retained as the `template` remote for attribution, not deployment.
+Once the push reaches GitHub, the signed webhook normally starts deployment within seconds. The backup timer catches missed deliveries within about a minute. Refresh `https://ksakhuja.in`; hard refresh with **Ctrl+Shift+R** if the browser still has cached assets. The `origin` remote is your new repository. Source credits are recorded in the README.
 
 Pushing another branch does not deploy it. Merge it to `main` when it is ready.
 

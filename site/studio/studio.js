@@ -1,6 +1,7 @@
 // A photo-based workspace. The image, hotspots and live desktop share the same coordinates.
 import { installObjects } from './objects.js';
 import * as PowerSound from '../lib/sound.js';
+import {installVisits} from './visits.js';
 const W = 1672, H = 941;
 const GLASS = { x: 548, y: 244, w: 570, h: 309 };
 const camera = document.getElementById('camera');
@@ -20,6 +21,7 @@ let objects = null;
 let objectFocus = null, flight = 0;
 let depth = null, depthPromise = null;
 let cameraFlight = null;
+let recruiterTarget = null, visits = null;
 const softwareRenderer = document.documentElement.classList.contains('software-renderer');
 let motionLayer = null;
 if (softwareRenderer) {
@@ -199,6 +201,8 @@ function waitForDesktop() {
 function enter(target = null) {
   if (!powered) { toast('The laptop is off. Press its power button to start it.'); document.getElementById('laptop-power').focus({preventScroll:true}); return; }
   resetObjectFocus();
+  target ||= recruiterTarget;
+  recruiterTarget = null;
   if (target) pending = target;
   if (firstEntry) {
     firstEntry = false;
@@ -211,6 +215,7 @@ function enter(target = null) {
   ensureDesktop();
   dialog.close();
   inside = true;
+  visits?.entered();
   frame.inert = false;
   objects?.beforeEnter();
   document.body.classList.add('inside');
@@ -335,3 +340,4 @@ if (!softwareRenderer) {
 }
 import { installHiring } from './hiring.js';
 installHiring();
+visits=installVisits({enter,setTarget(target){recruiterTarget=target;},isInside:()=>inside,desktopWindow:()=>frame?.contentWindow});

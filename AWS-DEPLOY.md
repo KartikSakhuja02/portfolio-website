@@ -40,7 +40,7 @@ Edit or remove conflicting website A/AAAA/CNAME records for `@` and `www`. Leave
 
 ## 5. Upload the current local site
 
-The work in this folder is not committed to GitHub, and its `origin` points to the original template author's repository. Package the **local `site` folder** so the personalized code, room image, resume, and project pages are included. In **PowerShell**:
+For the initial upload to a new instance, package the local `site` folder. The current repository is `KartikSakhuja02/portfolio-website`. Once the instance is running, use [automatic deployments](GITHUB-DEPLOY.md) for subsequent updates. In **PowerShell**:
 
 ```powershell
 Set-Location 'C:\Users\karti\OneDrive\Documents\Portfolio'

@@ -157,6 +157,7 @@ function welcomeDef(){return {id:'welcome',title:'Welcome to Kartik XP',icon:'ab
 function gamesDef(){return {id:'games',title:'Games',icon:'games',size:[470,350],mount(root,ctx){root.classList.add('kz-explorer');const ids=['mines','solitaire','pinball','snake','reversi','typer','inbox'];const names=['Mines','Solitaire','Pinball','Snake','Reversi','Type Racer','Inbox'];const view=document.createElement('div');view.className='kz-ex-view';ids.forEach((id,i)=>{const b=document.createElement('button');b.className='kz-ex-item';b.append(iconImg(id,40),document.createTextNode(names[i]));b.onclick=()=>ctx.openApp(id);view.append(b)});root.append(view);return {}}}}
 async function open(id,args=null){
   if(id==='bin')id='recycle';
+  if(parent!==window)parent.postMessage({kz:'app',id:id==='browser'&&args?.projectId?'project:'+args.projectId:id},location.origin);
   const old=windows.get(id);if(old){Sound.play('restore');restore(old);return old}
   let def;
   try { def=id==='welcome'?welcomeDef():id==='games'?gamesDef():(await import(`./apps/${id}.js`)).default; if(!def||typeof def.mount!=='function')throw Error('Program unavailable'); if(id!=='welcome'&&id!=='games'&&def.css!==false)loadCSS(id); }

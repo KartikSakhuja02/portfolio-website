@@ -4,7 +4,8 @@
   "trailingSlash": false,
   "rewrites": [
     { "source": "/admin", "destination": "/admin/index.html" },
-    { "source": "/hi/:slug", "destination": "/room" }
+    { "source": "/hi/:slug", "destination": "/studio/index.html" },
+    { "source": "/room", "destination": "/studio/index.html" }
   ],
   "functions": {
     "api/**/*.js": { "includeFiles": "{data/site.json,admin/embed.js}", "maxDuration": 15 }
