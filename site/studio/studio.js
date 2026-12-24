@@ -6,9 +6,10 @@ import {createPortrait} from '../lib/portrait.js';
 const W = 1672, H = 941;
 const GLASS = { x: 548, y: 244, w: 570, h: 309 };
 const camera = document.getElementById('camera');
-const wallPortrait=createPortrait({size:240});
+const portraitFrame = document.getElementById('portrait-frame');
+const wallPortrait=createPortrait({size:360});
 document.querySelector('#portrait-frame .portrait-mat').append(wallPortrait.element);
-document.getElementById('portrait-frame').addEventListener('focus',()=>wallPortrait.reveal());
+portraitFrame.addEventListener('focus',()=>wallPortrait.reveal());
 const screen = document.getElementById('screen');
 const launch = document.getElementById('enter-screen');
 const controls = document.getElementById('desktop-controls');
@@ -48,6 +49,16 @@ if (softwareRenderer) {
 }
 function loadDepth() {
   return depthPromise ||= import('./desk-3d.js').then(async module => (depth = await module.createDesk3D())).catch(error => { depthPromise = null; throw error; });
+}
+
+function setPortraitView(active) {
+  portraitFrame.setAttribute('aria-expanded', String(active));
+  portraitFrame.setAttribute('aria-label', active ? 'Brush over the portrait to reveal colour' : "Zoom in on Kartik's portrait");
+  // Leave only the portrait and Back control interactive during the close-up.
+  for (const el of document.querySelectorAll('.object-hotspot, #screen, #laptop-power, #room-header, #room-footer, #room-discovery')) {
+    el.inert = active;
+  }
+  if (active) document.getElementById('object-back').focus({ preventScroll: true });
 }
 
 async function focusObject(id) {
@@ -99,8 +110,9 @@ async function focusObject(id) {
     document.body.classList.remove('camera-travelling');
     return true;
   }
-  objectFocus = { x: target.offsetLeft + target.offsetWidth / 2, y: target.offsetTop + target.offsetHeight / 2, w: target.offsetWidth, h: target.offsetHeight };
+  objectFocus = { id, x: target.offsetLeft + target.offsetWidth / 2, y: target.offsetTop + target.offsetHeight / 2, w: target.offsetWidth, h: target.offsetHeight };
   document.body.classList.add('object-focused', 'camera-travelling');
+  if (id === 'portrait') setPortraitView(true);
   layout();
   if (!reduced) await new Promise(resolve => setTimeout(resolve, 850));
   if (ticket !== flight) return false;
@@ -108,6 +120,7 @@ async function focusObject(id) {
   return true;
 }
 function resetObjectFocus() {
+  if (objectFocus?.id === 'portrait') setPortraitView(false);
   ++flight; cameraFlight?.forEach(animation => animation.cancel()); cameraFlight = null; camera.style.transition = ''; if (motionLayer) motionLayer.style.transition = ''; objectFocus = null;
   depth?.stop();
   document.body.classList.remove('object-focused', 'camera-travelling');
@@ -122,7 +135,9 @@ function pose() {
   }
   if (objectFocus) {
     const base = Math.max(vw / W, vh / H);
-    const scale = Math.min(base * 2.2, Math.max(base * 1.35, Math.min(vw * .7 / objectFocus.w, vh * .65 / objectFocus.h)));
+    const scale = objectFocus.id === 'portrait'
+      ? Math.min(3.4, vw * .78 / objectFocus.w, vh * .66 / objectFocus.h)
+      : Math.min(base * 2.2, Math.max(base * 1.35, Math.min(vw * .7 / objectFocus.w, vh * .65 / objectFocus.h)));
     return { scale, x: vw / 2 - objectFocus.x * scale, y: vh / 2 - objectFocus.y * scale };
   }
   const scale = mobile()

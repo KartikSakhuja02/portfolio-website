@@ -4,7 +4,7 @@ import { constellationPanel } from './constellation.js';
 
 const ITEMS = [
   { id: 'laptop', name: 'Laptop', detail: 'Your way into the portfolio' },
-  { id: 'portrait', name: 'My photograph', detail: 'Brush to reveal · get to know me' },
+  { id: 'portrait', name: 'My photograph', detail: 'Zoom in and brush to reveal' },
   { id: 'lamp', name: 'Ring lamp', detail: 'Tap for colour · hold for brightness' },
   { id: 'coffee', name: 'Coffee cup', detail: 'A thirty-second pause' },
   { id: 'board', name: 'Raspberry Pi', detail: 'Forty pins, endless ideas' },
@@ -53,7 +53,7 @@ export function installObjects({ enter, toast, focusObject, resetObjectFocus, is
   }
   function hideTooltip() { tooltip.hidden = true; tooltipTarget = null; }
   function showTooltip(button, event = null) {
-    if (isInside() || event?.pointerType === 'touch') return;
+    if (isInside() || body.classList.contains('object-focused') || event?.pointerType === 'touch') return;
     // Keep the hint above the frame, clear of the moving brush.
     if (button.dataset.object === 'portrait' && event) {
       if (tooltipTarget === button) return;
@@ -97,8 +97,9 @@ export function installObjects({ enter, toast, focusObject, resetObjectFocus, is
   function activate(id, from) {
     if (id === 'laptop') { discover(id); closeMenu(); enter(); }
     else if (id === 'portrait') {
-      discover(id); closeMenu(); hideTooltip();
-      focusObject(id).then(arrived=>{if(arrived)enter({id:'about'});});
+      if (body.classList.contains('object-focused')) return;
+      discover(id); closeMenu(); hideTooltip(); lamp.hide();
+      focusObject(id);
     }
     else if (id === 'lamp') lamp.cycle();
     else if (PANELS[id]) openPanel(id, from);
