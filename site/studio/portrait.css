@@ -1,0 +1,18 @@
+/* A shallow timber frame fixed to the wall in the room's image coordinates. */
+#portrait-frame {
+  position:absolute;left:1175px;top:122px;width:151px;height:167px;z-index:3;
+  padding:12px 12px 17px;border:0;border-radius:1px;transform:rotate(-1.2deg);
+  background:linear-gradient(135deg,#ae7543 0%,#613d24 17%,#85512d 48%,#3b2519 100%);
+  box-shadow:1px 1px 0 #cd996272,inset 2px 2px 2px #e7b4766b,inset -3px -3px 2px #25160d,4px 7px 7px #21120788,9px 12px 18px #24140755;
+  cursor:pointer;filter:brightness(calc(var(--photo-light, 1) * var(--night-light, 1) * var(--fairy-ambient, 1)));
+}
+#portrait-frame::before {
+  content:'';position:absolute;inset:5px;border:1px solid #2b1a0daa;box-shadow:inset 1px 1px 0 #d6a16b66;pointer-events:none;
+}
+#portrait-frame .portrait-mat {display:block;padding:8px 7px 12px;background:linear-gradient(135deg,#d2ba92,#b69b75);box-shadow:inset 1px 2px 3px #291a1099;}
+#portrait-frame canvas {aspect-ratio:1;box-shadow:0 0 0 1px #655039;}
+#portrait-frame::after {
+  content:'';position:absolute;inset:12px 12px 17px;pointer-events:none;
+  background:linear-gradient(125deg,#ffcf8712,transparent 50%,#29150420);box-shadow:inset 0 1px 2px #41261955;
+}
+body.inside #portrait-frame {pointer-events:none;}

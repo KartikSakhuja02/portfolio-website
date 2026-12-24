@@ -2,9 +2,13 @@
 import { installObjects } from './objects.js';
 import * as PowerSound from '../lib/sound.js';
 import {installVisits} from './visits.js';
+import {createPortrait} from '../lib/portrait.js';
 const W = 1672, H = 941;
 const GLASS = { x: 548, y: 244, w: 570, h: 309 };
 const camera = document.getElementById('camera');
+const wallPortrait=createPortrait({size:240});
+document.querySelector('#portrait-frame .portrait-mat').append(wallPortrait.element);
+document.getElementById('portrait-frame').addEventListener('focus',()=>wallPortrait.reveal());
 const screen = document.getElementById('screen');
 const launch = document.getElementById('enter-screen');
 const controls = document.getElementById('desktop-controls');

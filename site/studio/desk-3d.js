@@ -46,6 +46,19 @@ export async function createDesk3D() {
     `);
   };
   const surface=new T.Mesh(geometry,material);scene.add(surface);
+  // Carry the wall photograph into desk close-ups as part of the same room.
+  const portrait=document.querySelector('#portrait-frame canvas');
+  if(portrait){
+    const frameCanvas=document.createElement('canvas');frameCanvas.width=302;frameCanvas.height=334;
+    const g=frameCanvas.getContext('2d');g.scale(2,2);
+    const wood=g.createLinearGradient(0,0,151,167);wood.addColorStop(0,'#ae7543');wood.addColorStop(.2,'#613d24');wood.addColorStop(.5,'#85512d');wood.addColorStop(1,'#3b2519');
+    g.fillStyle=wood;g.fillRect(0,0,151,167);g.strokeStyle='#c18d5a';g.lineWidth=1;g.strokeRect(1,1,149,165);g.strokeStyle='#2b1a0d';g.strokeRect(5,5,141,157);
+    g.fillStyle='#c2a880';g.fillRect(12,12,127,138);g.drawImage(portrait,19,20,113,113);
+    const glaze=g.createLinearGradient(12,12,139,150);glaze.addColorStop(0,'#ffcf8712');glaze.addColorStop(1,'#29150420');g.fillStyle=glaze;g.fillRect(12,12,127,138);
+    const texture=new T.CanvasTexture(frameCanvas);texture.colorSpace=T.SRGBColorSpace;
+    const frameMesh=new T.Mesh(new T.PlaneGeometry(151,167),new T.MeshBasicMaterial({map:texture}));
+    frameMesh.position.copy(point(1250.5,205.5,2));frameMesh.rotation.z=T.MathUtils.degToRad(1.2);scene.add(frameMesh);
+  }
   const host=document.createElement('section');host.id='desk-3d';host.hidden=true;host.setAttribute('aria-label','A closer view of the same room');
   renderer.domElement.tabIndex=0;renderer.domElement.setAttribute('aria-label','Room perspective view. Drag gently or use arrow keys to shift the viewpoint.');host.append(renderer.domElement);
   const vignette=document.createElement('div');vignette.className='depth-vignette';host.append(vignette);

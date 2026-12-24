@@ -31,6 +31,8 @@ The local admin page is available at `/admin`. Its development password is `kart
 
 The accelerated desktop uses WebGL. Software graphics uses recorded animation from the same scene with interactive DOM windows. These paths retain the app and sound controls. Personalized links at `/hi/<slug>` and older `/room` links open the current studio.
 
+Kartik's photograph appears in a timber wall frame and in About Me. Moving a pointer or finger over either portrait reveals colour through a fading brush over a halftone print. The shared Canvas 2D effect caches the print, limits its drawing size and stops after the trail fades. Keyboard focus reveals the portrait, and reduced-motion mode uses an immediate colour reveal. The wall frame follows the room lighting and opens About Me after a camera approach.
+
 ## Deployment and configuration
 
 See [AWS setup](AWS-DEPLOY.md), [automatic deployments](GITHUB-DEPLOY.md) and [Spotify configuration](site/SPOTIFY-SETUP.md).

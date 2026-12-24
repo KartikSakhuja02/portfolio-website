@@ -35,6 +35,7 @@ export function installLamp({ discover, onChange }) {
     // Keep continuous brightness changes local to the elements that use them.
     for (const source of lightSources) source.style.setProperty('--lamp-level', on ? brightness : 0);
     photo.style.setProperty('--photo-light', on ? .66 + brightness * .38 : .58);
+    document.getElementById('portrait-frame')?.style.setProperty('--photo-light', on ? .66 + brightness * .38 : .58);
     readout.style.setProperty('--lamp-meter', `${on ? pct : 0}%`);
     if (press?.held && level.textContent === `${pct}%` && colour.textContent === MODES[mode].name) return;
     colour.textContent = MODES[mode].name;

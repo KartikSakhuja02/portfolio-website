@@ -4,6 +4,7 @@ import { constellationPanel } from './constellation.js';
 
 const ITEMS = [
   { id: 'laptop', name: 'Laptop', detail: 'Your way into the portfolio' },
+  { id: 'portrait', name: 'My photograph', detail: 'Brush to reveal · get to know me' },
   { id: 'lamp', name: 'Ring lamp', detail: 'Tap for colour · hold for brightness' },
   { id: 'coffee', name: 'Coffee cup', detail: 'A thirty-second pause' },
   { id: 'board', name: 'Raspberry Pi', detail: 'Forty pins, endless ideas' },
@@ -90,6 +91,10 @@ export function installObjects({ enter, toast, focusObject, resetObjectFocus, is
   } });
   function activate(id, from) {
     if (id === 'laptop') { discover(id); closeMenu(); enter(); }
+    else if (id === 'portrait') {
+      discover(id); closeMenu(); hideTooltip();
+      focusObject(id).then(arrived=>{if(arrived)enter({id:'about'});});
+    }
     else if (id === 'lamp') lamp.cycle();
     else if (PANELS[id]) openPanel(id, from);
     else if (id === 'plant') {

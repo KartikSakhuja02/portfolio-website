@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="/studio/studio.css">
   <link rel="stylesheet" href="/studio/objects.css">
   <link rel="stylesheet" href="/studio/depth.css">
+  <link rel="stylesheet" href="/studio/portrait.css">
   <script type="module" src="/studio/studio.js"></script>
 </head>
 <body>
@@ -33,6 +34,7 @@
   <main id="room" aria-label="Kartik's workspace">
     <div id="camera">
       <img class="room-photo" src="/studio/kartik-room.webp" alt="A cozy evening workspace inspired by Kartik's laptop and ring lamp, with fairy lights, plants and a dusk window" width="1672" height="941" fetchpriority="high">
+      <button id="portrait-frame" data-object="portrait" data-hint="My photograph · brush to reveal, click to meet me" aria-label="Explore Kartik's portrait and open About Me"><span class="portrait-mat"></span></button>
       <div id="screen">
         <img id="desktop-preview" src="/studio/desktop-preview.jpg" alt="" aria-hidden="true">
         <div id="screen-light" aria-hidden="true"></div>
@@ -74,7 +76,7 @@
   <div id="room-music" hidden aria-label="Background music controls"><span class="room-music-disc" aria-hidden="true">♫</span><button id="room-music-open" title="Open music on the laptop"><strong id="room-music-title">Soothing Music</strong><span id="room-music-status">Paused</span></button><button id="room-music-toggle" aria-label="Play background music">▶</button><button id="room-music-mute" aria-label="Mute website">♪</button></div>
   <div id="object-tooltip" role="tooltip" hidden></div>
   <div id="lamp-readout" hidden><div><span id="lamp-colour">White</span><strong id="lamp-level">75%</strong></div><div class="lamp-meter"><i></i></div><p id="lamp-help">Tap: colour · Hold: brightness · ↑ ↓: fine-tune</p></div>
-  <div id="room-discovery"><button id="discover-room" class="glass-button" aria-expanded="false" aria-controls="room-object-list"><span aria-hidden="true">✧</span> Explore the room <span id="discovery-count">0 / 10</span></button><div id="room-object-list" hidden></div></div>
+  <div id="room-discovery"><button id="discover-room" class="glass-button" aria-expanded="false" aria-controls="room-object-list"><span aria-hidden="true">✧</span> Explore the room <span id="discovery-count">0 / 11</span></button><div id="room-object-list" hidden></div></div>
   <dialog id="object-dialog" aria-labelledby="object-title"><button id="close-object" class="dialog-close" aria-label="Close room object">×</button><p id="object-eyebrow" class="eyebrow"></p><h1 id="object-title"></h1><div id="object-content"></div></dialog>
   <dialog id="resume-dialog" aria-labelledby="resume-name">
     <button id="close-resume" class="dialog-close" aria-label="Close résumé">×</button>

@@ -2,27 +2,7 @@
 import { h, setupRoot, iconSVG } from './projects.kit.js';
 import resume from '../lib/resume-data.js';
 
-// Initials avatar; no photo or physical likeness was supplied.
-export function drawPortrait(px = 96) {
-  const c = document.createElement('canvas');
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
-  c.width = c.height = px * dpr;
-  c.style.width = c.style.height = px + 'px';
-  c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'KS initials avatar for Kartik Sakhuja');
-  const g = c.getContext('2d'); g.scale(dpr, dpr);
-  const bg = g.createLinearGradient(0, 0, 0, px);
-  bg.addColorStop(0, '#65a8ff'); bg.addColorStop(1, '#154ba8');
-  g.fillStyle = bg; g.fillRect(0, 0, px, px);
-  g.fillStyle = '#91d4ff'; g.fillRect(5, 5, px - 10, 3);
-  const letters = ['10001011111', '10010010000', '10100010000', '11000011111', '10100000001', '10010000001', '10001011111'];
-  const cell = Math.floor(px / 15), ox = (px - 11 * cell) / 2, oy = (px - 7 * cell) / 2;
-  letters.forEach((row, y) => [...row].forEach((v, x) => {
-    if (v !== '1') return;
-    g.fillStyle = '#103477'; g.fillRect(ox + x * cell + 1, oy + y * cell + 2, cell, cell);
-    g.fillStyle = '#fff5cc'; g.fillRect(ox + x * cell, oy + y * cell, cell, cell);
-  }));
-  return c;
-}
+import {createPortrait} from '../lib/portrait.js';
 
 // small original badge icons for highlight cards
 const BADGES = {
@@ -68,7 +48,10 @@ export default {
     btnContact.addEventListener('click', () => ctx.openApp('contact'));
 
     const avatar = h('div', { class: 'ab-avatar' });
-    avatar.append(drawPortrait(96));
+    const portrait=createPortrait({size:240});
+    avatar.append(portrait.element);
+    avatar.tabIndex=0;
+    avatar.addEventListener('focus',()=>portrait.reveal());
 
     root.append(
       h('div', { class: 'ab-scroll' },
@@ -101,7 +84,7 @@ export default {
     }).catch(() => {});
 
     return {
-      unmount() { alive = false; bag.dispose(); },
+      unmount() { alive = false; portrait.dispose(); bag.dispose(); },
       onFocus() {},
     };
   },
