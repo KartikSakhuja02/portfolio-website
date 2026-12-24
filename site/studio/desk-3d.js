@@ -46,6 +46,36 @@ export async function createDesk3D() {
     `);
   };
   const surface=new T.Mesh(geometry,material);scene.add(surface);
+  // Anchor the new decorations to the same coordinates as their room hotspots.
+  function decorate(canvas,x,y,width,height,z) {
+    const map=new T.CanvasTexture(canvas);
+    map.colorSpace=T.SRGBColorSpace;
+    const mesh=new T.Mesh(new T.PlaneGeometry(width,height),new T.MeshBasicMaterial({map,transparent:true,depthWrite:false}));
+    mesh.position.copy(point(x+width/2,y+height/2,z));
+    mesh.scale.setScalar(1-mesh.position.z/C);
+    scene.add(mesh);
+    return map;
+  }
+  const clock=document.getElementById('wall-clock');
+  const dial=clock.querySelector('canvas');
+  const clockMap=decorate(dial,clock.offsetLeft,clock.offsetTop,clock.offsetWidth,clock.offsetHeight,3);
+  dial.addEventListener('tick',()=>{
+    clockMap.needsUpdate=true;
+    if(current==='books')requestRender();
+  });
+  const cup=document.querySelector('#trophy img');
+  if(cup.complete && cup.naturalWidth){
+    const plaque=document.createElement('canvas');
+    plaque.width=264;plaque.height=212;
+    const g=plaque.getContext('2d');g.scale(2,2);
+    g.shadowColor='#2d130784';g.shadowBlur=6;g.shadowOffsetX=6;g.shadowOffsetY=8;
+    g.drawImage(cup,27.5,0,75,89);
+    const wood=g.createLinearGradient(0,88,0,99);
+    wood.addColorStop(0,'#bb733a');wood.addColorStop(.3,'#482512');wood.addColorStop(1,'#683416');
+    g.fillStyle=wood;g.fillRect(4,88,121,11);
+    // Clear the 35-unit book spines even at the shelf's bottom edge.
+    decorate(plaque,300,252,132,106,39);
+  }
   // Carry the wall photograph into desk close-ups as part of the same room.
   const portrait=document.querySelector('#portrait-frame canvas');
   if(portrait){
@@ -88,6 +118,7 @@ export async function createDesk3D() {
     requestRender();
   }
   async function approach(id){if(!ITEMS[id])return false;stop(true);const ticket=++token,item=ITEMS[id];current=id;active=true;settled=null;host.hidden=false;host.dataset.object=id;host.dataset.state='moving';
+    clockMap.needsUpdate=true;
     document.body.classList.add('depth-view');title.textContent=item.title;hint.textContent='';light();size();camera.position.copy(home);look.copy(homeLook);offset=0;
 
     const target=point(item.x,item.y);const distance=C/item.zoom;

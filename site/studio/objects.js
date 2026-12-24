@@ -1,21 +1,26 @@
 import { installLamp } from './lamp.js';
-import { el, notebookPanel, piPanel, coffeePanel, booksPanel } from './panels.js';
+import { el, notebookPanel, piPanel, coffeePanel, booksPanel, trophyPanel } from './panels.js';
 import { constellationPanel } from './constellation.js';
+import { installRoomLife } from './room-life.js';
+import { installAchievements } from './achievements.js';
 
 const ITEMS = [
   { id: 'laptop', name: 'Laptop', detail: 'Your way into the portfolio' },
   { id: 'portrait', name: 'My photograph', detail: 'Zoom in and brush to reveal' },
   { id: 'lamp', name: 'Ring lamp', detail: 'Tap for colour · hold for brightness' },
+  { id: 'clock', name: 'Wall clock', detail: 'Pune time, weather and lighting' },
+  { id: 'trophy', name: 'Gold trophy', detail: 'First place · INNOVATEX 2026' },
   { id: 'coffee', name: 'Coffee cup', detail: 'A thirty-second pause' },
   { id: 'board', name: 'Raspberry Pi', detail: 'Forty pins, endless ideas' },
   { id: 'notebook', name: 'Rough book', detail: 'A page you can write on' },
   { id: 'books', name: 'Bookshelf', detail: 'Learning and milestones' },
   { id: 'plant', name: 'Plant', detail: 'Good things take time' },
-  { id: 'window', name: 'Window', detail: 'Switch between dusk and night' },
+  { id: 'window', name: 'Window', detail: 'Cycle through four times of day' },
   { id: 'lights', name: 'Fairy lights', detail: 'A little extra atmosphere' },
   { id: 'constellation', name: 'Idea constellation', detail: 'Follow the stars behind my work' },
 ];
 const PANELS = {
+  trophy: ['FIRST PLACE  /  SOLO ENTRY', 'INNOVATEX 2026', trophyPanel],
   notebook: ['A PLACE FOR UNFINISHED THOUGHTS', 'The rough book', notebookPanel],
   board: ['SMALL BOARD. BIG IDEAS.', 'My Raspberry Pi corner', piPanel],
   coffee: ['A LITTLE BREATHING ROOM', 'Coffee break?', coffeePanel],
@@ -33,11 +38,13 @@ export function installObjects({ enter, toast, focusObject, resetObjectFocus, is
   const hotspots = [...document.querySelectorAll('[data-object]')];
   const found = new Set();
   try {
-    const previous = JSON.parse(sessionStorage.getItem('kartik.studio.discovered.v1'));
+    const previous = JSON.parse(localStorage.getItem('kartik.studio.discovered.v1') || sessionStorage.getItem('kartik.studio.discovered.v1'));
     if (Array.isArray(previous)) previous.forEach(id => { if (ITEMS.some(item => item.id === id)) found.add(id); });
   } catch {}
   let cleanup = null, trigger = null, tooltipTarget = null, waterings = 0, opening = 0;
   const menuButtons = new Map();
+  const achievements = installAchievements(found, ITEMS.length);
+  const life = installRoomLife({toast, discover, checkLight:achievements.light});
   function paintDiscovery() {
     document.getElementById('discovery-count').textContent = `${found.size} / ${ITEMS.length}`;
     for (const item of ITEMS) {
@@ -46,10 +53,9 @@ export function installObjects({ enter, toast, focusObject, resetObjectFocus, is
     hotspots.forEach(button => button.classList.toggle('discovered', found.has(button.dataset.object)));
   }
   function discover(id) {
-    const wasComplete = found.size === ITEMS.length;
     found.add(id); paintDiscovery();
-    try { sessionStorage.setItem('kartik.studio.discovered.v1', JSON.stringify([...found])); } catch {}
-    if (!wasComplete && found.size === ITEMS.length) toast('You found every little corner. Thanks for making yourself at home.');
+    try { localStorage.setItem('kartik.studio.discovered.v1', JSON.stringify([...found])); } catch {}
+    achievements.objects();
   }
   function hideTooltip() { tooltip.hidden = true; tooltipTarget = null; }
   function showTooltip(button, event = null) {
@@ -84,7 +90,7 @@ export function installObjects({ enter, toast, focusObject, resetObjectFocus, is
     discover(id); content.replaceChildren(); dialog.dataset.object = id;
     document.getElementById('object-eyebrow').textContent = panel[0];
     document.getElementById('object-title').textContent = panel[1];
-    cleanup = panel[2](content, { enter }) || null;
+    cleanup = panel[2](content, { enter, achievements }) || null;
     if (!dialog.open) {
       if (body.classList.contains('depth-view')) { dialog.setAttribute('aria-modal','false'); dialog.show(); }
       else { dialog.setAttribute('aria-modal','true'); dialog.showModal(); }
@@ -102,6 +108,10 @@ export function installObjects({ enter, toast, focusObject, resetObjectFocus, is
       focusObject(id);
     }
     else if (id === 'lamp') lamp.cycle();
+    else if (id === 'clock') {
+      closeMenu(); hideTooltip(); lamp.hide(); discover(id);
+      if (from.dataset.objectChoice) life.clock();
+    }
     else if (PANELS[id]) openPanel(id, from);
     else if (id === 'plant') {
       discover(id); body.classList.remove('plant-watered');
@@ -110,10 +120,7 @@ export function installObjects({ enter, toast, focusObject, resetObjectFocus, is
       const messages = ['A little water, a little patience. Good things grow.', 'Still growing. Just like the ideas on this desk.', 'That is plenty of water. How about giving the notebook an idea instead?'];
       toast(messages[Math.min(waterings++, messages.length - 1)]);
     } else if (id === 'window') {
-      const night = body.classList.toggle('night'); discover(id);
-      const b = document.getElementById('window'); b.setAttribute('aria-pressed', String(night));
-      b.setAttribute('aria-label', night ? 'Switch the window to dusk' : 'Switch the window to night');
-      toast(night ? 'The late-night shift. Keep a little room for wonder.' : 'Back to that last light of the evening.');
+      closeMenu(); hideTooltip(); life.cycle();
     } else if (id === 'lights') {
       const off = body.classList.toggle('fairies-off'); discover(id);
       const b = document.getElementById('fairy-lights'); b.setAttribute('aria-pressed', String(!off));
@@ -124,7 +131,7 @@ export function installObjects({ enter, toast, focusObject, resetObjectFocus, is
   for (const item of ITEMS) {
     const b = el('button', 'room-object-item'); b.type = 'button'; b.dataset.objectChoice = item.id;
     const copy = el('span'); copy.append(el('strong', '', item.name), el('small', '', item.detail));
-    b.append(el('span', 'object-choice-dot'), copy); menu.append(b); menuButtons.set(item.id, b);
+    b.append(el('span', 'object-choice-dot'), copy); document.getElementById('room-items').append(b); menuButtons.set(item.id, b);
     if (item.id === 'lamp') lamp.bind(b);
     else b.addEventListener('click', () => activate(item.id, b));
   }

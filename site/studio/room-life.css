@@ -1,0 +1,121 @@
+/* The daylight stops at the bezel. Keep the live desktop's colours intact. */
+#daylight { inset:0; background:var(--spill); pointer-events:none; z-index:0; }
+body[data-phase="sunrise"] {
+  --night-light:1.06;
+  --spill:radial-gradient(ellipse at 99% 25%, #ffd8a149, transparent 62%), linear-gradient(114deg,#593c6014,transparent 60%);
+  --glass:linear-gradient(#9f86bb82, #ffbf8ba8 48%, #f7b8783d 77%, #ffbb801c);
+}
+body[data-phase="afternoon"] {
+  --night-light:1.16;
+  --spill:radial-gradient(ellipse at 98% 24%,#eaf6ff36,transparent 66%),linear-gradient(115deg,#b8d5ff06,#c5e2ff12);
+  --glass:linear-gradient(#6fbff8ca, #cef0ffe0 48%, #b5d4e742 75%, #adcaf42c);
+}
+body[data-phase="afternoon"] .room-photo { filter:brightness(calc(var(--photo-light) * var(--night-light) * var(--fairy-ambient))) saturate(.75); }
+body[data-phase="sunset"] { --glass:linear-gradient(transparent 24%,#ff704333 54%,transparent 86%); }
+body[data-phase="midnight"] {
+  --night-light:.86;
+  --spill:radial-gradient(ellipse at 97% 13%, #10235b40, transparent 58%);
+  --glass:linear-gradient(#040c26be, #1b1844a8 46%, #0b102757 72%, #0d17442b);
+}
+/* Each aperture is clipped separately so water and light never cross the wooden frame. */
+.window-glass {
+  position:absolute; left:1440px; top:0; width:232px; height:400px; overflow:hidden; pointer-events:none;
+  clip-path:path("M9 0H81L80 57L9 68Z M105 0H225L224 36L104 54Z M9 90L80 80L73 373L10 364Z M104 76L222 62L211 393L96 376Z");
+  background:var(--glass);
+}
+[data-phase="midnight"] .window-glass::before {
+  content:""; position:absolute; left:45px; top:44px; width:2px; height:2px; border-radius:50%;
+  background:#fff4cc; box-shadow:74px 41px #fff,123px -19px #c8d3ff,98px 71px #f8f2df,31px 138px #c7d7ff,146px 121px #fff,63px 197px #d1dafa;
+}
+.rain-film { position:absolute; inset:0; background:linear-gradient(#34537136,#2231501c); }
+.rain-film i {
+  position:absolute; aspect-ratio:.82; border-radius:52% 46% 52% 55%; background:linear-gradient(160deg,#0e162989,#a8c9ea35 62%,#ffeddeae);
+  box-shadow:inset .5px 1px #fff8, 0 1px 1px #111b375c;
+}
+.rain-film i.runner { width:4px !important; height:7px; animation:trickle linear infinite; }
+.runner::before { content:""; position:absolute; bottom:70%; left:1px; width:1.5px; height:42px; background:linear-gradient(transparent,#d2e5ff52); }
+@keyframes trickle {
+  0% { transform:translate(0,0); opacity:0; }
+  9% { opacity:.9; }
+  24%,33% { transform:translate(1px,17px); }
+  54%,66% { transform:translate(-2px,71px); }
+  82% { transform:translate(1px,144px); opacity:.88; }
+  100% { transform:translate(0,204px); opacity:0; }
+}
+body:is(.inside,.object-focused) .runner { animation-play-state:paused; }
+@media (prefers-reduced-motion:reduce) { .rain-film i.runner { animation:none; } .runner::before { display:none; } }
+
+/* A brass-rimmed clock with a recessed face, in photo coordinates. */
+#wall-clock, #trophy {
+  padding:0; filter:brightness(calc(var(--photo-light) * var(--night-light) * var(--fairy-ambient)));
+  z-index:6;
+}
+#wall-clock {
+  left:555px; top:119px; width:99px; height:99px; border-radius:50%;
+  box-shadow:2px 5px 4px #210e06a8,6px 9px 14px #30160a80;
+}
+#wall-clock .clock-face { display:block; width:100%; height:100%; }
+#wall-clock::before,#trophy::before { z-index:6; }
+#trophy { left:328px; top:252px; width:92px; height:98px; }
+#trophy img { display:block; width:75px; margin:0 auto 9px; filter:drop-shadow(4px 4px 3px #2d130784) blur(.4px); }
+#trophy::after {
+  content:""; position:absolute; left:-24px; right:-5px; bottom:-1px; height:11px; border-radius:1px;
+  background:linear-gradient(#bb733a 0%,#744121 23%,#482512 33%,#683416 80%,#331605);
+  box-shadow:0 5px 6px #291204ae;
+}
+#object-dialog[data-object="trophy"] { max-width:535px; }
+.trophy-story { display:flex; align-items:center; gap:24px; margin:20px 0; }
+.trophy-story img { width:26%; filter:drop-shadow(1px 7px 6px #65280640); }
+.trophy-story h2 { font:21px Georgia,serif; margin:0; }
+.trophy-host { font-size:11px; color:#805b34; line-height:1.6; }
+@media(max-width:480px) { .trophy-story { display:block; } .trophy-story img { float:right; margin:0 0 14px 15px; } }
+
+#pune-panel,#project-news,.badge-note {
+  position:fixed; border-radius:12px; color:#fff1da; border:1px solid #f6c99847;
+  box-shadow:0 10px 32px #160b0640; background:#241a12f7; margin:0; padding:0;
+}
+#pune-panel {
+  inset:auto 30px 80px auto; width:min(335px,calc(100% - 32px)); max-height:calc(100dvh - 100px);
+  padding:22px; font-size:12px; overflow:auto;
+}
+#pune-panel button,#project-news button,.discovery-switch button { background:none; color:inherit; border:none; }
+#pune-panel [popovertarget],#project-news button { position:absolute; right:5px; top:5px; width:34px; height:34px; font-size:21px; color:#fce6cd; }
+.room-caption { font-size:10px; letter-spacing:.15em; color:#f3c284; margin:0 0 6px; }
+#pune-time { font:36px Georgia,serif; font-variant-numeric:tabular-nums; }
+#pune-panel p { position:relative; margin:0 0 6px; pointer-events:none; }
+#pune-date { color:#d0bda4; }
+#pune-panel #pune-weather { font-size:11px; margin:18px 0; }
+.pune-view { position:absolute; top:0; right:0; width:140px; height:134px; overflow:hidden; mask-image:linear-gradient(to right, transparent,black 60%),linear-gradient(black 55%,transparent); mask-composite:intersect; }
+.pune-view .window-glass { left:0; transform:scale(.61); transform-origin:0 0; background-image:var(--glass),url('/studio/kartik-room.webp'); background-size:auto,1672px 941px; background-position:0 0,-1440px 0; }
+.lighting-title { display:flex; align-items:center; justify-content:space-between; border-top:1px solid #fff1cf21; padding:14px 0 10px; }
+#pune-panel [data-light] { font-size:11px; padding:6px 9px; border:1px solid #ecd3bc40; border-radius:5px; }
+#pune-panel [data-light="auto"]::before { content:""; display:inline-block; width:6px; height:6px; border-radius:50%; background:#b19e84; margin-right:6px; }
+#pune-panel [data-light="auto"][aria-pressed="true"]::before { background:#b3e897; box-shadow:0 0 6px #94df82; }
+.lighting-options { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+#pune-panel .lighting-options button { padding:5px 3px 8px; font-size:10px; }
+.lighting-options button::before { content:""; display:block; height:28px; border-radius:3px; margin:0 1px 7px; background:var(--sample); }
+[data-light="sunrise"] { --sample:linear-gradient(#977baa,#ffcf98); }
+[data-light="afternoon"] { --sample:linear-gradient(#629cd4,#dae8f5); }
+[data-light="sunset"] { --sample:linear-gradient(#764666,#ff9951); }
+[data-light="midnight"] { --sample:radial-gradient(circle at 70% 35%,#fff7cf 0 3px,transparent 4px),linear-gradient(#0f1631,#354273); }
+#pune-panel [data-light]:is(.current,:hover,[aria-pressed="true"]) { border-color:#e8bd7e; background:#d6a66517; }
+#pune-panel a { display:inline-block; margin-top:15px; font-size:10px; color:#c7ac8d; }
+#pune-panel a:hover { text-decoration:underline; }
+#project-news { z-index:13; top:96px; left:34px; max-width:min(260px,calc(100vw - 40px)); }
+#project-news a { display:block; padding:12px 44px 12px 16px; }
+#project-news strong { font-size:13px; display:block; margin-top:4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#project-news a:hover strong { text-decoration:underline; }
+body:is(.inside,.object-focused,.show-hotspots) #project-news { display:none; }
+@media(max-width:680px) { #pune-panel { right:16px; bottom:20px; } #project-news { left:20px; top:126px; } }
+
+#room-object-list { padding-top:0; }
+.discovery-switch { position:sticky; z-index:1; top:0; padding:8px 0; background:#241b13; display:flex; gap:5px; border-bottom:1px solid #f3c28430; }
+.discovery-switch button { font-size:11px; padding:9px; flex:1; border-radius:5px; white-space:nowrap; color:#d7c0a5; }
+.discovery-switch button[aria-pressed="true"] { background:#f3c28426; color:#fff1da; }
+#badge-count { color:#f3c284; margin-left:4px; }
+.badge-row { padding:14px 9px; }
+.badge-row small { line-height:1.55; font-size:10px; }
+.badge-medal { flex:none; display:grid; place-items:center; width:29px; height:29px; border:1px dashed #eac78a57; border-radius:50%; color:#bc9b6b; font:15px Georgia,serif; }
+.earned .badge-medal { background:#e7b774; color:#4e3119; border:3px double #785328; }
+.earned strong { color:#f6ca87; }
+.badge-note { inset:14px auto auto 50%; transform:translateX(-50%); width:max-content; max-width:90vw; font-size:12px; padding:12px 18px; pointer-events:none; color:#ffdca6; }

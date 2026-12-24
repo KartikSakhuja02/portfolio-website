@@ -8,7 +8,7 @@ const STARS = [
   { x: 43, y: 47, name: 'Curiosity', title: 'The thread through all of it', text: 'AI, hardware, cloud and the web are different ways to follow the same question: what could I build with this?', detail: 'Keep learning. Keep building.', app: 'projects', cta: 'See all projects' },
 ];
 
-export function constellationPanel(host, { enter }) {
+export function constellationPanel(host, { enter, achievements }) {
   host.append(el('p', 'object-intro', 'Follow a star. Discover a connection. These are the threads that run through my work.'));
   const layout = el('div', 'constellation-layout'), sky = el('div', 'constellation-sky');
   sky.setAttribute('role', 'group'); sky.setAttribute('aria-label', 'Five connected interests. Select each star to explore.');
@@ -35,6 +35,7 @@ export function constellationPanel(host, { enter }) {
     story.append(action);
     progress.textContent = seen.size === STARS.length ? '5 / 5 · Different interests. One curious mind. You connected the whole sky.' : `${seen.size} / 5 connections explored`;
     sky.classList.toggle('complete', seen.size === STARS.length);
+    if (seen.size === STARS.length) achievements.award('sky');
   }
   STARS.forEach((star, index) => {
     const b = el('button', 'constellation-star'); b.type = 'button'; b.style.left = star.x + '%'; b.style.top = star.y + '%';

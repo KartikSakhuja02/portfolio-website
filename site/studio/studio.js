@@ -30,11 +30,11 @@ let recruiterTarget = null, visits = null;
 const softwareRenderer = document.documentElement.classList.contains('software-renderer');
 let motionLayer = null;
 if (softwareRenderer) {
-  // Isolate the two blend modes from the moving desktop. Chrome can rasterize
+  // Isolate the lighting from the moving desktop. Chrome can rasterize
   // the photograph and lighting together, then reuse them through the zoom.
   const lighting = document.createElement('div');
   lighting.className = 'room-lighting';
-  lighting.append(camera.querySelector('.room-photo'), document.getElementById('lamp-pool'), document.getElementById('window-night'));
+  lighting.append(camera.querySelector('.room-photo'), document.getElementById('lamp-pool'), document.getElementById('daylight'));
   camera.prepend(lighting);
   motionLayer = document.createElement('div');
   motionLayer.id = 'room-motion-layer';

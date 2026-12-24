@@ -40,7 +40,6 @@ body.object-focused #room-header > * { pointer-events: none; }
 #room-header > * { pointer-events: auto; }
 body.inside #room-header > * { pointer-events: none; }
 body.dimmed #camera { filter: none; }
-body.night { --night-light: .84; }
 body.fairies-off { --fairy-ambient: .92; }
 .room-effect { position: absolute; pointer-events: none; z-index: 2; }
 body.inside .room-effect { opacity: 0 !important; }
@@ -66,9 +65,6 @@ body.inside .room-effect { opacity: 0 !important; }
 @keyframes coffee-steam { 0% { opacity: 0; transform: translateY(8px) scaleX(.6); } 22% { opacity: .7; } 100% { opacity: 0; transform: translate(9px, -45px) scaleX(1.5); } }
 #board-led { left: 1251px; top: 594px; width: 8px; height: 7px; border-radius: 50%; background: #b7ff8b; box-shadow: 0 0 12px 4px #8aea4e70; animation: pi-led 3s ease-in-out infinite; }
 @keyframes pi-led { 0%, 82%, 100% { opacity: .5; } 85%, 91%, 95% { opacity: 1; } 88%, 93% { opacity: .2; } }
-#window-night { left: 1440px; top: 0; width: 232px; height: 480px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 86%); opacity: 0; background: linear-gradient(#071335f5, #18122cba); mix-blend-mode: multiply; transition: opacity 1.2s; }
-.night #window-night { opacity: 1; }
-.night #window-night::after { content: ''; position: absolute; left: 45px; top: 44px; width: 2px; height: 2px; background: #f8f2df; box-shadow: 74px 22px #fff, 123px -19px #c8d3ff, 98px 71px #f8f2df, 31px 138px #c7d7ff, 146px 121px #fff, 63px 197px #d1dafa; }
 #fairy-glows { inset: 0; transition: opacity .4s; }
 .fairy-bulb { position: absolute; width: 14px; height: 16px; margin: -7px 0 0 -7px; background: #fff1bb8a; border-radius: 50%; box-shadow: 0 0 13px 5px #ffbc585e; transition: background .4s, box-shadow .4s; }
 .fairies-off .fairy-bulb { opacity: 0; box-shadow: none; }
@@ -176,7 +172,7 @@ body.inside #room-discovery, body.inside #lamp-readout, body.inside #object-tool
   .notebook-meta { flex-wrap: wrap; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .room-photo, #window-night, #lamp-emitter ellipse { transition: none; }
+  .room-photo, #lamp-emitter ellipse { transition: none; }
   #coffee-steam i, #board-led, .plant-watered #plant::after, .breathing .breath-orb { animation: none; }
   #coffee-steam i { opacity: .2; }
 }

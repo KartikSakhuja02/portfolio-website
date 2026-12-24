@@ -47,7 +47,7 @@ export function notebookPanel(host, { enter }) {
   return () => { clearTimeout(clearTimer); save(); };
 }
 
-export function piPanel(host, { enter }) {
+export function piPanel(host, { enter, achievements }) {
   host.append(el('p', 'pi-quote', '“I loved working with Raspberry Pi, so it earned a permanent spot on my desk.”'));
   const layout = el('div', 'pi-layout'), pcb = el('div', 'pi-pcb');
   pcb.append(el('div', 'pcb-label', 'GPIO / 40-PIN HEADER'), el('p', 'pcb-orientation', 'PIN 1 AT TOP LEFT · physical pin numbers'));
@@ -58,6 +58,7 @@ export function piPanel(host, { enter }) {
   const pinButtons = [];
   function select(pin) {
     const [number, name, type, fn] = pin;
+    achievements.pin(number);
     heading.textContent = `Pin ${number} · ${name}`; feature.textContent = fn; description.textContent = PIN_NOTES[type];
     details.dataset.type = type;
     pinButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pin === String(number))));
@@ -81,7 +82,7 @@ export function piPanel(host, { enter }) {
   layout.append(pcb, story); host.append(layout); select(PINS[2]);
 }
 
-export function coffeePanel(host, { enter }) {
+export function coffeePanel(host, { enter, achievements }) {
   document.body.classList.add('coffee-active');
   host.append(el('p', 'object-intro', 'Save your work. Stretch your fingers. The bugs can wait thirty seconds.'));
   const pause = el('div', 'coffee-pause');
@@ -96,6 +97,7 @@ export function coffeePanel(host, { enter }) {
     timer.textContent = String(Math.ceil(remaining / 1000));
     if (running) phase.textContent = (30000 - remaining) % 10000 < 4000 ? 'Breathe in…' : 'Breathe out…';
     if (!remaining && running) {
+      achievements.award('coffee');
       clearInterval(interval); running = false; left = 0; pause.classList.remove('breathing');
       phase.textContent = 'A little lighter. Ready when you are.'; status.textContent = 'Coffee break complete.'; start.textContent = 'Take another pause';
     }
@@ -115,6 +117,19 @@ export function coffeePanel(host, { enter }) {
   actions.append(start, button('Soothing music on the laptop ↗', () => enter({ id: 'music' }), 'object-button quiet'));
   host.append(pause, actions);
   return () => { clearInterval(interval); document.body.classList.remove('coffee-active'); };
+}
+
+export function trophyPanel(host, {enter}) {
+  const award = resume.achievements.find(item=>item.title.includes('INNOVATEX'));
+  const cup = el('img');
+  cup.src = '/studio/innovatex.svg'; cup.alt = '';
+  const card = el('div','trophy-story');
+  const copy = el('div');
+  copy.append(el('h2','','One entry, 100+ teams'),
+    el('p','object-intro','I entered on my own. I analysed the use case, built a Tableau dashboard and presented my solution. I brought home first place.'),
+    el('p','trophy-host',award.org));
+  card.append(cup,copy);
+  host.append(card, button('See my résumé',()=>enter({id:'resume'})));
 }
 
 export function booksPanel(host, { enter }) {

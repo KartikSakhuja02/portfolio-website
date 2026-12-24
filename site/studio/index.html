@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="/studio/objects.css">
   <link rel="stylesheet" href="/studio/depth.css">
   <link rel="stylesheet" href="/studio/portrait.css">
+  <link rel="stylesheet" href="/studio/room-life.css">
   <script type="module" src="/studio/studio.js"></script>
 </head>
 <body>
@@ -48,7 +49,12 @@
       <svg id="lamp-emitter" class="room-effect" aria-hidden="true" viewBox="0 0 256 158"><ellipse cx="128" cy="79" rx="109" ry="40" transform="rotate(-21 128 79)"/></svg>
       <div id="coffee-steam" class="room-effect" aria-hidden="true"><i></i><i></i><i></i></div>
       <div id="board-led" class="room-effect" aria-hidden="true"></div>
-      <div id="window-night" class="room-effect" aria-hidden="true"></div>
+      <div id="daylight" class="room-effect" aria-hidden="true"></div>
+      <div class="window-glass room-effect" aria-hidden="true"></div>
+      <button id="wall-clock" class="object-hotspot" data-object="clock" data-hint="Pune time" aria-label="Pune time and lighting" popovertarget="pune-panel">
+        <canvas class="clock-face" width="256" height="256" aria-hidden="true"></canvas>
+      </button>
+      <button id="trophy" class="object-hotspot" data-object="trophy" data-hint="INNOVATEX 2026 · First place" aria-label="Inspect the INNOVATEX 2026 trophy"><img src="/studio/innovatex.svg" alt=""></button>
       <div id="fairy-glows" class="room-effect" aria-hidden="true"></div>
       <button id="lamp-head" class="object-hotspot" data-object="lamp" data-hint="Ring lamp · tap to change colour, hold to dim" tabindex="-1" aria-label="Ring lamp: tap for colour, hold for brightness"></button>
       <button id="lamp" class="object-hotspot" data-object="lamp" data-hint="Lamp switch · tap for colour, hold to dim" aria-label="Ring lamp: tap for colour, hold for brightness" aria-describedby="lamp-help"></button>
@@ -57,7 +63,7 @@
       <button id="board" class="object-hotspot" data-object="board" data-hint="Raspberry Pi · explore all 40 pins" aria-label="Explore the Raspberry Pi and its GPIO pins"></button>
       <button id="coffee" class="object-hotspot" data-object="coffee" data-hint="Coffee break · take thirty seconds" aria-label="Take a coffee break"></button>
       <button id="books" class="object-hotspot" data-object="books" data-hint="The bookshelf · learning and milestones" aria-label="Explore Kartik's education and certifications"></button>
-      <button id="window" class="object-hotspot" data-object="window" data-hint="Dusk or late night?" aria-label="Switch the window to night" aria-pressed="false"></button>
+      <button id="window" class="object-hotspot" data-object="window" data-hint="Change the room lighting" aria-label="Change the room lighting"></button>
       <button id="fairy-lights" class="object-hotspot" data-object="lights" data-hint="Fairy lights · a little extra glow" aria-label="Turn off the fairy lights" aria-pressed="true"></button>
       <button id="constellation" class="object-hotspot" data-object="constellation" data-hint="A small constellation of big ideas" aria-label="Explore Kartik's idea constellation"><span aria-hidden="true">✧</span></button>
     </div>
@@ -76,7 +82,30 @@
   <div id="room-music" hidden aria-label="Background music controls"><span class="room-music-disc" aria-hidden="true">♫</span><button id="room-music-open" title="Open music on the laptop"><strong id="room-music-title">Soothing Music</strong><span id="room-music-status">Paused</span></button><button id="room-music-toggle" aria-label="Play background music">▶</button><button id="room-music-mute" aria-label="Mute website">♪</button></div>
   <div id="object-tooltip" role="tooltip" hidden></div>
   <div id="lamp-readout" hidden><div><span id="lamp-colour">White</span><strong id="lamp-level">75%</strong></div><div class="lamp-meter"><i></i></div><p id="lamp-help">Tap: colour · Hold: brightness · ↑ ↓: fine-tune</p></div>
-  <div id="room-discovery"><button id="discover-room" class="glass-button" aria-expanded="false" aria-controls="room-object-list"><span aria-hidden="true">✧</span> Explore the room <span id="discovery-count">0 / 11</span></button><div id="room-object-list" hidden></div></div>
+  <aside id="pune-panel" popover aria-label="Pune time and lighting">
+    <div class="pune-view" aria-hidden="true"><div class="window-glass"></div></div>
+    <button type="button" aria-label="Close clock" popovertarget="pune-panel" popovertargetaction="hide">×</button>
+    <p class="room-caption">PUNE, INDIA · IST</p>
+    <time id="pune-time"></time>
+    <p id="pune-date"></p>
+    <p id="pune-weather"></p>
+    <div class="lighting-title">Room lighting <button data-light="auto">Live</button></div>
+    <div class="lighting-options">
+      <button data-light="sunrise">Sunrise</button><button data-light="afternoon">Afternoon</button>
+      <button data-light="sunset">Sunset</button><button data-light="midnight">Midnight</button>
+    </div>
+    <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather by Open-Meteo ↗</a>
+  </aside>
+  <aside id="project-news" hidden aria-label="New on GitHub">
+    <a target="_blank" rel="noopener"><span class="room-caption">NEW ON GITHUB ↗</span><strong></strong></a>
+    <button aria-label="Dismiss GitHub notification">×</button>
+  </aside>
+  <div id="room-discovery"><button id="discover-room" class="glass-button" aria-expanded="false" aria-controls="room-object-list"><span aria-hidden="true">✧</span> Explore the room <span id="discovery-count">0 / 13</span></button>
+    <div id="room-object-list" hidden>
+      <div class="discovery-switch"><button aria-controls="room-items" aria-pressed="true">Objects</button><button aria-controls="room-badges" aria-pressed="false">Achievements <span id="badge-count"></span></button></div>
+      <div id="room-items"></div><div id="room-badges" hidden></div>
+    </div>
+  </div>
   <dialog id="object-dialog" aria-labelledby="object-title"><button id="close-object" class="dialog-close" aria-label="Close room object">×</button><p id="object-eyebrow" class="eyebrow"></p><h1 id="object-title"></h1><div id="object-content"></div></dialog>
   <dialog id="resume-dialog" aria-labelledby="resume-name">
     <button id="close-resume" class="dialog-close" aria-label="Close résumé">×</button>

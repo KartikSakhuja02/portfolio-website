@@ -104,11 +104,3 @@ dialog h1 { margin: 0; font-size: 32px; letter-spacing: -.04em; }
 }
 .software-renderer #camera { will-change: auto; }
 .software-renderer body.inside :is(#lamp-pool, #lamp-emitter, #fairy-glows, #board-led) { visibility: hidden; }
-/* Keep multiply through the fade out, then release the blend layer. */
-.software-renderer body:not(.night) #window-night {
-  mix-blend-mode: normal;
-  transition: opacity 1.2s, mix-blend-mode 0s 1.2s allow-discrete;
-}
-@media (prefers-reduced-motion: reduce) {
-  .software-renderer body:not(.night) #window-night { transition: none; }
-}

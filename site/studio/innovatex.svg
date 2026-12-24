@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 152">
+  <defs>
+    <linearGradient id="metal">
+      <stop stop-color="#482108"/><stop offset=".04" stop-color="#ce7320"/><stop offset=".12" stop-color="#ffcf66"/>
+      <stop offset=".21" stop-color="#fff2b0"/><stop offset=".29" stop-color="#dc8623"/><stop offset=".43" stop-color="#9d490a"/>
+      <stop offset=".53" stop-color="#542407"/><stop offset=".64" stop-color="#8e440b"/><stop offset=".83" stop-color="#ffb839"/>
+      <stop offset=".9" stop-color="#ffdf7c"/><stop offset=".97" stop-color="#a24e11"/><stop offset="1" stop-color="#58230b"/>
+    </linearGradient>
+    <linearGradient id="glint" x2=".12" y2="1">
+      <stop stop-color="#fff9cf" stop-opacity=".85"/><stop offset=".22" stop-color="#ffcc69" stop-opacity=".12"/>
+      <stop offset=".48" stop-color="#2f1300" stop-opacity=".45"/><stop offset=".53" stop-color="#371000" stop-opacity=".55"/>
+      <stop offset=".78" stop-color="#ffae22" stop-opacity=".24"/><stop offset=".94" stop-color="#ffce57" stop-opacity=".8"/><stop offset="1" stop-color="#b85a12" stop-opacity=".3"/>
+    </linearGradient>
+    <linearGradient id="onyx">
+      <stop stop-color="#130905"/><stop offset=".09" stop-color="#79462b"/><stop offset=".15" stop-color="#311809"/>
+      <stop offset=".86" stop-color="#190d08"/><stop offset=".9" stop-color="#412315"/><stop offset="1" stop-color="#100806"/>
+    </linearGradient>
+    <linearGradient id="brass" x2=".9" y2=".5">
+      <stop stop-color="#b07335"/><stop offset=".35" stop-color="#ffda83"/><stop offset=".75" stop-color="#ba7c32"/><stop offset="1" stop-color="#e4ac51"/>
+    </linearGradient>
+    <path id="handle" d="M34 24C19 23 22 15 13 15C-4 15 2 52 28 62Q40 66 39 72L44 70C43 60 33 60 23 51C8 38 6 21 14 21C18 21 19 30 34 32Z"/>
+    <path id="bowl" d="M26 10H102C98 20 102 56 81 72L69 80H59L47 72C26 56 30 20 26 10"/>
+  </defs>
+  <g fill="url(#metal)" stroke="#693004" stroke-width=".65">
+    <use href="#handle"/><use href="#handle" transform="translate(128 0) scale(-1 1)"/>
+    <path d="M54 76H74Q63 97 87 106H41Q65 97 54 76"/>
+    <path d="M37 107Q64 98 91 107V112H37Z"/>
+    <rect x="52" y="80" width="24" height="5" rx="2"/>
+    <rect x="55" y="87" width="18" height="3" rx="1"/>
+    <use href="#bowl"/><use href="#bowl" fill="url(#glint)"/>
+    <ellipse cx="64" cy="9" rx="40" ry="5" fill="#773507" stroke="#ffde7d" stroke-width="2"/>
+    <path d="M24 9Q64 17 104 9V14Q64 22 24 14Z"/>
+    <path d="M29 20Q64 26 99 20" fill="none" stroke="#ffe299" stroke-width="1.5"/>
+    <circle cx="64" cy="46" r="17" fill="url(#brass)" stroke-width="1.4"/>
+    <circle cx="64" cy="46" r="14.5" fill="none"/>
+    <path d="M64 34L67 42L76 43L69 49L71 57L64 52L57 57L59 49L52 43L61 42Z"/>
+    <path d="M29 112H99L105 144H23Z" fill="url(#onyx)"/>
+    <rect x="27" y="110" width="74" height="5" rx="1" fill="url(#onyx)"/>
+    <rect x="34" y="119" width="60" height="20" rx="1" fill="url(#brass)"/>
+    <rect x="18" y="143" width="92" height="7" rx="2" fill="url(#onyx)"/>
+  </g>
+  <g text-anchor="middle" fill="#3f2007" font-family="Georgia,serif" font-weight="bold">
+    <text x="64" y="128" font-size="8">INNOVATEX</text><text x="64" y="136" font-size="7" letter-spacing="1">2026</text>
+  </g>
+</svg>
