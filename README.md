@@ -4,6 +4,12 @@ Interactive portfolio at [ksakhuja.in](https://ksakhuja.in), hosted on AWS EC2 w
 
 The entrance is a personal workspace with an interactive laptop, lighting controls, a Raspberry Pi guide and a writable notebook. The laptop contains projects, the original résumé PDF, GitHub and LeetCode profiles, music and games. Visitors can choose XP, Windows 10 or Windows 11 styling, browse Windows wallpapers and select their own background.
 
+## Command Prompt
+
+Open [Command Prompt](https://ksakhuja.in/?desktop=1&open=cmd) from the desktop or Start menu in any Windows theme. Type `help` or click a blue command. Try `projects` followed by `open 1`, `cloud-status` to time a request to the portfolio API, or `hire-me` to open Contact Me.
+
+Tab completes a command and the up and down arrows recall previous commands. The app accepts predefined portfolio commands and keeps history in memory until the window closes.
+
 ## Run locally
 
 Use Node.js 24.

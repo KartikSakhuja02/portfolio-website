@@ -1,0 +1,18 @@
+export default {
+  rows: [
+    '.BBBBBBBBBBBBBB.',
+    'BHHHHHHHHHHHHHHB',
+    'BWWBBBBBBBBBWWRB',
+    'BBBBBBBBBBBBBBBB',
+    'WKKKKKKKKKKKKKKG',
+    'WKKWKKKKKKKKKKKG',
+    'WKKKWKKKKKKKKKKG',
+    'WKKKKWKKKKKKKKKG',
+    'WKKKWKKKKKKKKKKG',
+    'WKKWKKKCCCCCKKKG',
+    'WKKKKKKKKKKKKKKG',
+    'WKKKKKKKKKKKKKKG',
+    'GGGGGGGGGGGGGGGG',
+  ],
+  palette: { B:'#1647b9', H:'#6eafff', W:'#ffffff', R:'#ff673a', K:'#10141b', G:'#b8c6d9', C:'#85f8af' },
+};

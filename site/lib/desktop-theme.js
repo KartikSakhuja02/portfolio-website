@@ -21,7 +21,7 @@ export function installDesktopTheme() {
   wallpaper.id = 'version-wallpaper'; wallpaper.setAttribute('aria-hidden','true'); document.body.prepend(wallpaper);
   const nav = document.createElement('nav');
   nav.id = 'version-shortcuts'; nav.setAttribute('aria-label','Desktop shortcuts');
-  for (const [id, label] of [['resume','My Resume'],['projects','My Projects'],['about','About Me'],['contact','Contact Me'],['github','GitHub'],['leetcode','LeetCode'],['music','Soothing Music'],['games','Games'],['recycle','Recycle Bin'],['update','Windows Update']]) {
+  for (const [id, label] of [['resume','My Resume'],['projects','My Projects'],['about','About Me'],['contact','Contact Me'],['github','GitHub'],['leetcode','LeetCode'],['music','Soothing Music'],['games','Games'],['recycle','Recycle Bin'],['update','Windows Update'],['cmd','Command Prompt']]) {
     const button = document.createElement('button');
     button.dataset.app = id;
     button.type = 'button'; button.append(iconImg(id,48), document.createTextNode(label));

@@ -3,7 +3,7 @@ import * as Sound from './sound.js';
 import {iconImg} from './icons.js';
 
 const APPS = [
-  ['about','About Me'],['contact','Contact Me'],['games','Games'],['github','GitHub'],
+  ['about','About Me'],['contact','Contact Me'],['cmd','Command Prompt'],['games','Games'],['github','GitHub'],
   ['leetcode','LeetCode'],['projects','My Projects'],['resume','My Resume'],
   ['wallpaper','Background & sounds'],['notepad','Notepad'],['paint','Paint'],['recycle','Recycle Bin'],
   ['music','Soothing Music'],['update','Settings'],
@@ -97,7 +97,7 @@ export function installModernShell() {
     if(term){
       body.append(element('h2','','Search results'));
       const list=element('div','modern-search-results');
-      for(const [id,name] of APPS)if(name.toLowerCase().includes(term)||id.includes(term))list.append(appButton(id,'modern-list-app'));
+      for(const [id,name] of APPS)if(name.toLowerCase().includes(term)||id.includes(term)||(id==='cmd'&&'terminal'.includes(term)))list.append(appButton(id,'modern-list-app'));
       if(!list.children.length)list.append(element('p','modern-empty','No apps found. Try “resume”, “projects”, or “music”.'));
       body.append(list);return;
     }
@@ -105,7 +105,7 @@ export function installModernShell() {
       const rail=element('aside','modern-rail');
       for(const id of ['about','resume','wallpaper','update']){const b=appButton(id,'modern-rail-app');b.title=label(id);rail.append(b);}
       const list=element('div','modern-all-list');
-      list.append(element('h2','modern-list-title','Recently added'),appButton('github','modern-list-app'),appButton('leetcode','modern-list-app'));
+      list.append(element('h2','modern-list-title','Recently added'),appButton('cmd','modern-list-app'),appButton('github','modern-list-app'),appButton('leetcode','modern-list-app'));
       drawList(APPS.map(a=>a[0]).sort((a,b)=>label(a).localeCompare(label(b))),list);
       const tiles=element('div','modern-tiles');
       for(const [heading,ids]of [['Productivity',['resume','projects','notepad','contact']],['Explore',['github','leetcode','music','games']]]){
@@ -124,7 +124,7 @@ export function installModernShell() {
       else{
         const grid=element('div','modern-app-grid');
         for(const id of ['resume','projects','github','contact','about','leetcode','music','games','notepad','paint','recycle','update'])grid.append(appButton(id,'modern-grid-app'));
-        grid.append(appButton('wallpaper','modern-grid-app'));body.append(grid);
+        grid.append(appButton('cmd','modern-grid-app'),appButton('wallpaper','modern-grid-app'));body.append(grid);
         const recommended=element('section','modern-recommended');
         recommended.append(element('h2','','Recommended'));
         const files=element('div','modern-recent-files');

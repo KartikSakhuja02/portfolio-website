@@ -1,0 +1,58 @@
+.kz-client > .app-root.app-cmd {
+  overflow: hidden;
+  background: #0c0c0c;
+  color: #e3e3e3;
+  font: 15px/1.45 Consolas, "Lucida Console", monospace;
+  container-type: inline-size;
+  --cmd-accent: #80caff;
+  --cmd-green: #91e7b0;
+}
+.app-cmd .cmd-console {
+  height: 100%; box-sizing: border-box; padding: 17px 20px 24px;
+  cursor: text; overflow: auto; overflow-wrap: anywhere; overscroll-behavior: contain;
+  user-select: text; -webkit-user-select: text; scrollbar-color: #525252 #161616;
+}
+.app-cmd ::selection { color: #111; background: #eee; }
+.app-cmd .cmd-intro { display: flex; gap: 20px; align-items: center; }
+.app-cmd .cmd-logo { margin: 0; color: var(--cmd-accent); font: 12px/1 Consolas, monospace; user-select: none; }
+.app-cmd .cmd-name { font-weight: bold; color: white; font-size: 1.2em; }
+.app-cmd .cmd-muted { color: #a0a5af; }
+.app-cmd .cmd-guide { margin: 1.15em 0 .6em; }
+.app-cmd .cmd-list { display: grid; grid-template-columns: auto 1fr; column-gap: 3ch; row-gap: 3px; align-items: baseline; }
+.app-cmd .cmd-list > span, .app-cmd .cmd-detail { color: #bbc2ca; }
+.app-cmd .cmd-detail { padding: 0 0 .65em 3ch; }
+.app-cmd .cmd-console button {
+  appearance: none; background: transparent; border: 0; padding: 0; text-align: left;
+  justify-self: start; color: var(--cmd-accent); cursor: pointer; font: inherit;
+}
+.app-cmd .cmd-console button:hover, .app-cmd .cmd-console button:focus-visible {
+  color: #fff; text-decoration: underline; text-underline-offset: 3px;
+}
+.app-cmd .cmd-success, .app-cmd strong { color: var(--cmd-green); font-weight: normal; }
+.app-cmd .cmd-error { color: #ffaca4; }
+.app-cmd .cmd-prompt, .app-cmd .cmd-echo {
+  color: #f2f2f2; margin: 1.05em 0 0; white-space: pre-wrap;
+}
+.app-cmd .cmd-prompt { display: flex; align-items: baseline; }
+.app-cmd .cmd-prompt input {
+  flex: 1; min-width: 0; border: 0; background: transparent; border-radius: 0;
+  padding: 0; margin: 0; color: inherit; outline: none; font: inherit; caret-color: white;
+}
+.app-cmd .cmd-result:not(:empty) { margin-top: .3em; }
+.app-cmd .cmd-result .cmd-list { margin-bottom: .65em; }
+.app-cmd .cmd-progress::before {
+  content: "██████████"; display: inline-block; clip-path: inset(0);
+  animation: cmd-fill .6s steps(10) both;
+}
+@keyframes cmd-fill { from {clip-path: inset(0 100% 0 0);} }
+@media (prefers-reduced-motion: reduce) { .app-cmd .cmd-progress::before { animation: none; } }
+@container (max-width: 530px) {
+  .app-cmd .cmd-console { padding: 12px; font-size: 13px; }
+  .app-cmd .cmd-intro { gap: 12px; }
+  .app-cmd .cmd-logo { font-size: 9px; }
+  .app-cmd .cmd-list { column-gap: 1.5ch; row-gap: 7px; }
+}
+@container (max-width: 340px) {
+  .app-cmd .cmd-logo { display: none; }
+  .app-cmd .cmd-list { grid-template-columns: minmax(0, 15ch) 1fr; }
+}

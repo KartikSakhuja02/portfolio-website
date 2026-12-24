@@ -218,6 +218,7 @@ const ICONS_HERO = [
   { key: 'leetcode', label: 'LeetCode', at: [820, 790], clear: 100, px: 144, rot: [0.10, -0.34, 0.04] },
   { key: 'about', label: 'About Me', at: [1306, 708], clear: 34, px: 164, rot: [0.10, -0.62, 0.0] },
   { key: 'bin', label: 'Recycle Bin', at: [190, 914], ground: true, px: 170, rot: [0.03, -0.30, 0.0] },
+  { key: 'cmd', label: 'Command Prompt', at: [585, 755], clear: 105, px: 131, rot: [0.10, -0.31, 0.04] },
 ];
 // portrait / phone: two columns the thumb can reach (authored in a 390 x 844 frame)
 const ICONS_GRID = [
@@ -231,8 +232,9 @@ const ICONS_GRID = [
   { key: 'about', label: 'About Me', at: [292, 540], clear: 40, px: 94, rot: [0.10, -0.62, 0.0] },
   { key: 'leetcode', label: 'LeetCode', at: [292, 746], clear: 60, px: 88, rot: [0.10, -0.34, 0.04] },
   { key: 'bin', label: 'Recycle Bin', at: [96, 772], ground: true, px: 102, rot: [0.03, -0.30, 0.0] },
+  { key: 'cmd', label: 'CMD', at: [196, 708], L: D + 600, px: 62, rot: [0.10, -0.31, 0.04] },
 ];
-const ICON_APP = { github: 'github', update: 'update', music: 'music', resume: 'resume', games: 'games', contact: 'contact', projects: 'projects', leetcode: 'leetcode', about: 'about', bin: 'recycle' };
+const ICON_APP = { cmd: 'cmd', github: 'github', update: 'update', music: 'music', resume: 'resume', games: 'games', contact: 'contact', projects: 'projects', leetcode: 'leetcode', about: 'about', bin: 'recycle' };
 const ICONS = (GRID ? ICONS_GRID.map((ic) => {
   const gx = VW / 390, gy = VH / 844, gs = Math.min(1.6, Math.max(0.8, Math.min(gx, gy)));
   return { ...ic, at: [ic.at[0] * gx, ic.at[1] * gy], px: ic.px * gs };

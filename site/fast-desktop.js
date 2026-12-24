@@ -36,13 +36,15 @@ const placements = mobile ? [
   ['music','Soothing Music',48,43,105,150], ['resume','My Resume',235,53,107,151],
   ['games','Games',51,232,101,140], ['contact','Contact Me',239,227,110,135],
   ['projects','My Projects',18,409,125,160], ['about','About Me',225,455,114,140],
+  ['cmd','Command Prompt',141,640,75,105],
   ['leetcode','LeetCode',216,656,115,126],
   ['github','GitHub',138,230,92,120], ['update','Windows Update',141,420,94,125],
-  ['recycle','Recycle Bin',44,603,126,135]
+  ['recycle','Recycle Bin',12,603,128,135]
 ] : room ? [
   ['music','Soothing Music',255,76,124,128], ['resume','My Resume',820,0,137,177],
   ['games','Games',1060,0,151,161], ['contact','Contact Me',1103,173,148,120],
   ['projects','My Projects',172,278,148,152], ['about','About Me',957,405,155,159],
+  ['cmd','Command Prompt',347,428,133,126],
   ['leetcode','LeetCode',596,420,130,136],
   ['github','GitHub',476,150,120,130], ['update','Windows Update',640,65,130,130],
   ['recycle','Recycle Bin',85,423,215,157]
@@ -50,6 +52,7 @@ const placements = mobile ? [
   ['music','Soothing Music',348,166,156,166], ['resume','My Resume',1211,62,172,234],
   ['games','Games',1588,80,139,197], ['contact','Contact Me',1638,338,155,142],
   ['projects','My Projects',205,493,166,220], ['about','About Me',1406,675,154,235],
+  ['cmd','Command Prompt',485,728,150,158],
   ['leetcode','LeetCode',756,750,154,182],
   ['github','GitHub',710,340,130,140], ['update','Windows Update',940,200,150,150],
   ['recycle','Recycle Bin',219,688,190,275]
@@ -57,11 +60,11 @@ const placements = mobile ? [
 const iconNav = document.getElementById('fast-icons');
 const labels = new Map();
 for (const [id,label,x,y,w,h] of placements) {
-  const b=document.createElement('button'); b.className='fast-icon'+(id==='resume'?' selected':'')+(['leetcode','github','update'].includes(id)?' fast-icon-new':''); b.type='button';
+  const b=document.createElement('button'); b.className='fast-icon'+(id==='resume'?' selected':'')+(['leetcode','github','update','cmd'].includes(id)?' fast-icon-new':''); b.type='button';
   b.setAttribute('aria-label',label); b.title=label;
   Object.assign(b.style,{left:`${x/design.w*100}%`,top:`${y/design.h*100}%`,width:`${w/design.w*100}%`,height:`${h/design.h*100}%`});
-  b.innerHTML=`<span class="fast-label"></span>`; b.querySelector('span').textContent=label;
-  if(['leetcode','github','update'].includes(id)) b.prepend(iconImg(id, mobile?52:82));
+  b.innerHTML=`<span class="fast-label"></span>`; b.querySelector('span').textContent=mobile&&id==='cmd'?'CMD':label;
+  if(['leetcode','github','update','cmd'].includes(id)) b.prepend(iconImg(id, mobile?52:82));
   b.addEventListener('click',()=>{ Sound.play('click'); open(id); });
   b.addEventListener('dblclick',()=>{ Sound.play('open'); open(id); });
   iconNav.append(b); labels.set(id,b);
@@ -75,7 +78,7 @@ for(const [slot,icon] of [['tod',timeOfDay==='night'?'moon':timeOfDay==='sunset'
 bar.querySelector('[data-t="vol"]').append(iconCanvas('speaker',2,{shadow:false}));
 const tasks=bar.querySelector('.tasks'), start=bar.querySelector('#start'), menu=document.getElementById('fast-start-menu');
 const names={welcome:'Welcome to Kartik XP',games:'Games',recycle:'Recycle Bin',wallpaper:'Background & sounds'};
-const startIds=['resume','projects','leetcode','github','update','wallpaper','about','contact','music','games','notepad','paint','recycle'];
+const startIds=['resume','projects','leetcode','github','update','wallpaper','about','contact','music','games','cmd','notepad','paint','recycle'];
 for(const id of startIds){const b=document.createElement('button');b.type='button';b.className='fast-start-item';b.append(iconImg(id,26),document.createTextNode(names[id]||labels.get(id)?.title||id));b.onclick=()=>{Sound.play('click');menu.hidden=true;open(id)};menu.querySelector('.fast-start-items').append(b)}
 start.onclick=()=>{Sound.play('click');menu.hidden=!menu.hidden;start.setAttribute('aria-expanded',String(!menu.hidden))};
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#fast-start-menu,#start')) menu.hidden=true;if(!e.target.closest('#fast-volume,.tray [data-t="vol"]')) document.getElementById('fast-volume').hidden=true;if(!e.target.closest('#fast-tod,.tray [data-t="tod"]'))document.getElementById('fast-tod').hidden=true});
@@ -99,7 +102,14 @@ todMenu.onchange=e=>{
   todMenu.hidden=true;
 };
 
-function activate(win){ if(active&&active!==win) active.el.classList.add('inactive');active=win;win.el.classList.remove('inactive');win.el.style.zIndex=String(++z);for(const w of windows.values())w.task?.classList.toggle('active',w===win&&w.visible); }
+function activate(win){
+  if(active&&active!==win) active.el.classList.add('inactive');
+  active=win;
+  win.el.classList.remove('inactive');
+  win.el.style.zIndex=String(++z);
+  for(const w of windows.values())w.task?.classList.toggle('active',w===win&&w.visible);
+  if(win.id==='cmd' && !win.root.contains(document.activeElement)) win.instance?.onFocus?.();
+}
 function modernMotion(win, closing, done) {
   win.motion?.cancel();
   if(getVersion()==='xp'||matchMedia('(prefers-reduced-motion: reduce)').matches){done?.();return;}
@@ -158,7 +168,11 @@ function gamesDef(){return {id:'games',title:'Games',icon:'games',size:[470,350]
 async function open(id,args=null){
   if(id==='bin')id='recycle';
   if(parent!==window)parent.postMessage({kz:'app',id:id==='browser'&&args?.projectId?'project:'+args.projectId:id},location.origin);
-  const old=windows.get(id);if(old){Sound.play('restore');restore(old);return old}
+  const old=windows.get(id);
+  if(old){
+    if(args?.projectId) old.instance?.onArgs?.(args);
+    Sound.play('restore');restore(old);return old;
+  }
   let def;
   try { def=id==='welcome'?welcomeDef():id==='games'?gamesDef():(await import(`./apps/${id}.js`)).default; if(!def||typeof def.mount!=='function')throw Error('Program unavailable'); if(id!=='welcome'&&id!=='games'&&def.css!==false)loadCSS(id); }
   catch(e){console.error(e);return null}

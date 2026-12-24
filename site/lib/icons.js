@@ -5,6 +5,7 @@ import inboxIcon from '../apps/inbox.icon.js';
 import reversiIcon from '../apps/reversi.icon.js';
 import typerIcon from '../apps/typer.icon.js';
 import leetcodeIcon from '../apps/leetcode.icon.js';
+import cmdIcon from '../apps/cmd.icon.js';
 import githubIcon from '../apps/github.icon.js';
 import updateIcon from '../apps/update.icon.js';
 
@@ -14,6 +15,7 @@ const BUILD = {
   wallpaper: S.buildPaint, notepad: S.buildNotepad, paint: S.buildPaint, browser: S.buildBrowser, media: S.buildMedia,
   mines: S.buildMines, solitaire: S.buildSolitaire, pinball: S.buildPinball, folder: S.buildFolderPlain,
   snake: () => S.buildFromRows(snakeIcon), inbox: () => S.buildFromRows(inboxIcon), reversi: () => S.buildFromRows(reversiIcon), typer: () => S.buildFromRows(typerIcon),
+  cmd: () => S.buildFromRows(cmdIcon),
   leetcode: () => S.buildFromRows(leetcodeIcon),
   github: () => S.buildFromRows(githubIcon), update: () => S.buildFromRows(updateIcon),
   sun: S.buildSun, net: S.buildNet, speaker: S.buildSpeaker, fx: S.buildFx,

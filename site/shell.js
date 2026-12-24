@@ -14,7 +14,7 @@ const h = (tag, cls, text) => { const e = document.createElement(tag); if (cls) 
 
 const NAMES = {
   about: 'About Me', resume: 'My Resume', projects: 'My Projects', music: 'Soothing Music', contact: 'Contact Me',
-  games: 'Games', recycle: 'Recycle Bin', notepad: 'Notepad', paint: 'Paint', browser: 'Kartik Explorer',
+  cmd: 'Command Prompt', games: 'Games', recycle: 'Recycle Bin', notepad: 'Notepad', paint: 'Paint', browser: 'Kartik Explorer',
   media: 'Media Player', mines: 'Mines', solitaire: 'Solitaire', pinball: 'Pinball',
 };
 
@@ -80,7 +80,7 @@ export function createShell(stage, wm) {
   function runCommand(raw) {
     const x = String(raw || '').trim().toLowerCase().replace(/\s+/g, ' ');
     if (!x) return false;
-    const alias = { cv: 'resume', 'my resume': 'resume', work: 'projects', portfolio: 'projects', 'my projects': 'projects', spotify: 'music', play: 'games',
+    const alias = { terminal: 'cmd', 'cmd.exe': 'cmd', 'command prompt': 'cmd', cv: 'resume', 'my resume': 'resume', work: 'projects', portfolio: 'projects', 'my projects': 'projects', spotify: 'music', play: 'games',
                     email: 'contact', mail: 'contact', sign: 'guestbook', me: 'about', kartik: 'about', bin: 'recycle', draw: 'paint', notes: 'notepad' };
     const id = alias[x] || x;
     if (x === 'hire' || x === 'hire me' || x === 'hire kartik') { openApp('contact'); setTimeout(() => balloon('Excellent choice', 'The form is open. Say hello.'), 500); return true; }
@@ -484,6 +484,7 @@ export function createShell(stage, wm) {
     games.addEventListener('click', (e) => { e.stopPropagation(); openGames(); });
     right.appendChild(h('div', 'sm-sep'));
     item(right, 'paint', 'Paint');
+    item(right, 'cmd', 'Command Prompt');
     item(right, 'notepad', 'Notepad');
     item(right, 'guestbook', 'Guestbook', undefined, false, 'notepad');
     right.appendChild(h('div', 'sm-sep'));
