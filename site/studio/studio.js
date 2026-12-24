@@ -142,6 +142,7 @@ addEventListener('resize', () => { layout(); objects?.updateVisibility(); });
 camera.addEventListener('transitionend', event => { if (event.propertyName === 'transform') objects?.updateVisibility(); });
 if (!softwareRenderer && !reduced) {
   addEventListener('pointermove', event => {
+    if (event.target === wallPortrait.element) return;
     if (!inside && !objectFocus && !mobile()) layout({ x: event.clientX, y: event.clientY });
   }, { passive: true });
   document.documentElement.addEventListener('pointerleave', () => { if (!inside) layout(); });
@@ -332,7 +333,14 @@ document.getElementById('room-music-mute').addEventListener('click',()=>frame?.c
 // Prewarm the desktop after the photo is visible; never autoplay music.
 const photo = document.querySelector('.room-photo');
 if (!softwareRenderer) {
-  const warm = () => setTimeout(ensureDesktop, 1000);
+  // Avoid compiling the laptop's shaders in the middle of a portrait stroke.
+  function warmWhenIdle() {
+    if (frame || !powered) return;
+    if (wallPortrait.active) setTimeout(warmWhenIdle, 200);
+    else ensureDesktop();
+  }
+  // Let the initial camera move settle and give the first hover priority.
+  const warm = () => setTimeout(warmWhenIdle, 2600);
   if (photo.complete) warm(); else photo.addEventListener('load', warm, { once: true });
 } else {
   // Load the actual frame once, keeping the preview, boot animation and sound

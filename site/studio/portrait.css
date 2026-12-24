@@ -1,6 +1,7 @@
 /* A shallow timber frame fixed to the wall in the room's image coordinates. */
 #portrait-frame {
-  position:absolute;left:1175px;top:122px;width:151px;height:167px;z-index:3;
+  /* The fairy-light hotspot overlaps the upper left of the print. */
+  position:absolute;left:1175px;top:122px;width:151px;height:167px;z-index:6;
   padding:12px 12px 17px;border:0;border-radius:1px;transform:rotate(-1.2deg);
   background:linear-gradient(135deg,#ae7543 0%,#613d24 17%,#85512d 48%,#3b2519 100%);
   box-shadow:1px 1px 0 #cd996272,inset 2px 2px 2px #e7b4766b,inset -3px -3px 2px #25160d,4px 7px 7px #21120788,9px 12px 18px #24140755;

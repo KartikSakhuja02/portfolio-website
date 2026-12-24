@@ -54,6 +54,11 @@ export function installObjects({ enter, toast, focusObject, resetObjectFocus, is
   function hideTooltip() { tooltip.hidden = true; tooltipTarget = null; }
   function showTooltip(button, event = null) {
     if (isInside() || event?.pointerType === 'touch') return;
+    // Keep the hint above the frame, clear of the moving brush.
+    if (button.dataset.object === 'portrait' && event) {
+      if (tooltipTarget === button) return;
+      event = null;
+    }
     if (tooltipTarget !== button) {
       tooltipTarget = button;
       tooltip.textContent = button.dataset.hint;
