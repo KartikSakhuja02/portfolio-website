@@ -113,7 +113,7 @@ export function installObjects({ enter, toast, focusObject, resetObjectFocus, is
   for (const item of ITEMS) {
     const b = el('button', 'room-object-item'); b.type = 'button'; b.dataset.objectChoice = item.id;
     const copy = el('span'); copy.append(el('strong', '', item.name), el('small', '', item.detail));
-    b.append(el('span', 'object-choice-dot'), copy, el('span', 'object-choice-arrow', '↗')); menu.append(b); menuButtons.set(item.id, b);
+    b.append(el('span', 'object-choice-dot'), copy); menu.append(b); menuButtons.set(item.id, b);
     if (item.id === 'lamp') lamp.bind(b);
     else b.addEventListener('click', () => activate(item.id, b));
   }
